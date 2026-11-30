@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/lam-chu-xung-dot.html">
+<meta name="description" content="Phiên bản dành cho HRM: xử lý chuỗi xung đột nơi làm việc và nhận phản hồi cho từng lựa chọn.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conflict Mastery Simulator - HRM's Expert Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        h1, h2, h3, .brand-font { font-family: 'Oswald', sans-serif; }
+        
+        /* Animations */
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        .animate-slide-up { animation: slideUp 0.5s ease-out; }
+        .animate-bounce-in { animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Interactive Elements */
+        .scenario-card { transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1); }
+        .scenario-card:hover { border-color: rgba(251, 191, 36, 0.5); box-shadow: 0 0 20px rgba(251, 191, 36, 0.1); }
+        
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+        .option-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%; background: rgba(255,255,255,0.05); transition: width 0.3s; }
+        .option-btn:hover::after { width: 100%; }
+        .option-btn:hover { transform: translateX(5px); border-color: #fbbf24; }
+
+        .hint-btn { transition: all 0.3s; }
+        .hint-btn:hover { color: #fbbf24; transform: rotate(15deg); }
+
+        /* Modal */
+        .feedback-modal { animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .hidden-content { display: none !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
+
+    <!-- Header -->
+    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-700 p-4 flex justify-between items-center shadow-lg z-20 fixed w-full top-0">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-amber-500/20">
+                <i class="fa-solid fa-chess-knight"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-white tracking-wide uppercase">Conflict Mastery</h1>
+                <p class="text-xs text-amber-400 font-medium tracking-wider">HRM'S EXPERT SIMULATION</p>
+            </div>
+        </div>
+        <div class="flex gap-6 items-center">
+            <div class="bg-slate-800/80 px-4 py-2 rounded-full border border-slate-600 flex items-center gap-3 shadow-inner">
+                <i class="fa-solid fa-gem text-amber-400 animate-pulse"></i> 
+                <span class="text-xs font-bold text-slate-400 uppercase">Điểm số</span>
+                <span id="score" class="text-xl font-bold text-white tabular-nums">0</span>
+            </div>
+            <div class="bg-slate-800/80 px-4 py-2 rounded-full border border-slate-600 flex items-center gap-3 shadow-inner">
+                <i class="fa-solid fa-bars-progress text-teal-400"></i>
+                <span class="text-xs font-bold text-slate-400 uppercase">Tiến độ</span>
+                <span id="progress" class="text-xl font-bold text-white tabular-nums">0/12</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto pt-24 pb-10 px-4 md:px-8 relative" id="main-container">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="min-h-[80vh] flex flex-col justify-center items-center text-center animate-fade-in">
+            <div class="inline-block p-2 rounded-full bg-slate-800 mb-6 border border-slate-700">
+                <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Phiên bản chuyên gia</span>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight">Chào mừng,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-pink-500">HRM!</span></h2>
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Bạn đang bước vào hệ thống mô phỏng chuyên sâu với <b>12 tình huống thực chiến</b>. Đây là những "điểm nóng" tinh vi nhất trong quản trị Hybrid & Đa thế hệ mà ít người nhận ra.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12 w-full">
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:bg-slate-800 transition group cursor-default">
+                    <div class="w-16 h-16 bg-teal-500/20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-mug-hot text-3xl text-teal-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Bẫy "Văn hóa Ngoài lề"</h3>
+                    <p class="text-slate-400 text-sm">Xử lý khi các quyết định quan trọng được đưa ra tại bàn ăn trưa hoặc hành lang.</p>
+                </div>
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:bg-slate-800 transition group cursor-default">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-bell-slash text-3xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Quyền Ngắt Kết Nối</h3>
+                    <p class="text-slate-400 text-sm">Xung đột ranh giới công việc - cuộc sống trong thời đại "Always On".</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white transition-all duration-200 bg-amber-600 font-pj rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-600 hover:bg-amber-500">
+                <span class="absolute top-0 right-0 w-5 h-5 -mt-2 -mr-2 rounded-full bg-red-500 animate-ping"></span>
+                Bắt đầu thử thách <i class="fa-solid fa-arrow-right ml-3 group-hover:translate-x-2 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- Scenario Container -->
+        <div id="scenario-container" class="hidden-content max-w-5xl mx-auto min-h-[70vh] flex flex-col justify-center animate-slide-up">
+            <!-- Content injected via JS -->
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden-content max-w-4xl mx-auto text-center mt-10 animate-fade-in pb-20">
+            <div id="final-icon" class="text-9xl mb-8 animate-bounce-in drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]"></div>
+            <h2 class="text-5xl font-bold mb-4 text-white" id="final-title"></h2>
+            <p class="text-2xl text-slate-300 mb-10" id="final-message"></p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 text-left">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-lg font-bold text-amber-400 mb-4 border-b border-slate-600 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-star"></i> Điểm mạnh của HRM
+                    </h3>
+                    <ul class="space-y-3 text-slate-300 text-sm" id="strengths-list">
+                        <!-- Injected JS -->
+                    </ul>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-lg font-bold text-blue-400 mb-4 border-b border-slate-600 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i> Khu vực cần cải thiện
+                    </h3>
+                    <ul class="space-y-3 text-slate-300 text-sm" id="improvements-list">
+                         <!-- Injected JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4">
+                 <button onclick="location.reload()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate"></i> Thử lại
+                </button>
+                <button onclick="printCertificate()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-8 rounded-xl transition flex items-center gap-2 shadow-lg shadow-amber-900/20">
+                    <i class="fa-solid fa-certificate"></i> Nhận chứng chỉ
+                </button>
+            </div>
+            <p id="cert-msg" class="hidden text-green-400 mt-4 italic">Đã lưu chứng chỉ về máy!</p>
+        </div>
+
+    </main>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-overlay" class="fixed inset-0 bg-slate-900/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-600 feedback-modal relative">
+            <!-- Header -->
+            <div id="feedback-header" class="p-8 border-b border-slate-700 flex items-center gap-5 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 pattern-grid-lg"></div> <!-- texture -->
+                <!-- Icon & Title injected -->
+            </div>
+            
+            <!-- Body -->
+            <div class="p-8 max-h-[60vh] overflow-y-auto">
+                <p id="feedback-text" class="text-xl text-slate-200 leading-relaxed mb-8 font-light"></p>
+                
+                <div class="bg-slate-900/80 p-5 rounded-xl border-l-4 border-amber-500 flex gap-4">
+                    <div class="text-amber-500 text-2xl pt-1"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-wider mb-1">Kiến thức cốt lõi:</p>
+                        <p id="feedback-source" class="text-amber-400 italic font-medium"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 bg-slate-900 flex justify-between items-center">
+                <div class="text-slate-500 text-sm italic">"Quản trị xung đột là nghệ thuật."</div>
+                <button onclick="nextScenario()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg transform hover:-translate-y-1">
+                    Tiếp tục <i class="fa-solid fa-chevron-right ml-2 text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hint-bubble" class="hidden absolute bg-amber-100 text-amber-900 p-4 rounded-xl shadow-xl border border-amber-300 max-w-xs text-sm z-40 animate-bounce-in">
+        <div class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Gợi ý cho HRM:</div>
+        <p id="hint-text"></p>
+        <div class="absolute -bottom-2 left-6 w-4 h-4 bg-amber-100 border-b border-r border-amber-300 transform rotate-45"></div>
+    </div>
+
+    <script>
+        // --- EXPERT DATA (12 SCENARIOS) ---
+        const scenarios = [
+            // SCENARIO 1: PROXIMITY BIAS
+            {
+                id: 1,
+                category: "THIÊN KIẾN (BIAS)",
+                subCategory: "Proximity Bias - Thiên kiến Gần gũi",
+                icon: "fa-brain",
+                color: "text-rose-400",
+                bgHeader: "bg-rose-900/20",
+                title: "Vị Trí Trưởng Dự Án",
+                description: "Dự án 'Alpha' cần người dẫn dắt. Hai ứng viên ngang tài ngang sức, nhưng bối cảnh khác nhau:",
+                candidates: [
+                    { name: "Minh", status: "Tại Văn Phòng", icon: "fa-building", detail: "Ngồi cạnh phòng bạn. Đi sớm về muộn. Hay trò chuyện cà phê.", isTrap: true },
+                    { name: "Lan", status: "Làm Từ Xa", icon: "fa-house-laptop", detail: "Ở Đà Nẵng. KPI vượt 120%. Chỉ chat và email, ít gặp mặt.", isTrap: false }
+                ],
+                hint: "Slide 10: Đừng để 'sự hiện diện vật lý' làm lu mờ 'kết quả thực tế'. Ai tạo ra Output tốt hơn?",
+                question: "Trực giác mách bảo chọn Minh vì 'dễ quản lý'. Lý trí HRM chọn ai?",
+                options: [
+                    {
+                        text: "Chọn Minh. Cần người ở gần để chỉ đạo nhanh chóng, tránh độ trễ thông tin.",
+                        correct: false,
+                        feedbackTitle: "Rơi vào bẫy 'Xa mặt cách lòng'!",
+                        feedbackText: "Bạn đã rơi vào 'Thiên kiến Gần gũi' (Slide 8). Ưu ái Minh vì 'nhìn thấy' cậu ấy sẽ khiến Lan (người có KPI tốt hơn) cảm thấy bất công và rời bỏ tổ chức.",
+                        source: "Slide 7, 8, 10: Tránh tạo ra 'Tầng lớp thống trị' (tại VP) và 'Tầng lớp yếu thế' (từ xa)."
+                    },
+                    {
+                        text: "Chọn Lan. Dựa trên dữ liệu KPI vượt trội. Thiết lập quy trình check-in online rõ ràng.",
+                        correct: true,
+                        feedbackTitle: "Quyết định công bằng!",
+                        feedbackText: "Tuyệt vời! Bạn đánh giá dựa trên Output thay vì Presence. Trao quyền cho Lan gửi thông điệp: Hiệu suất quan trọng hơn vị trí địa lý.",
+                        source: "Slide 10: Phá vỡ vòng lặp luẩn quẩn của thiên kiến gần gũi."
+                    }
+                ]
+            },
+            // SCENARIO 2: DIGITAL COMMUNICATION
+            {
+                id: 2,
+                category: "GIAO TIẾP (COMMUNICATION)",
+                subCategory: "Digital Gap - Khoảng cách Số",
+                icon: "fa-comments",
+                color: "text-blue-400",
+                bgHeader: "bg-blue-900/20",
+                title: "Tin Nhắn Gây Sốc",
+                description: "Bạn gửi email tâm huyết dài 2 trang cho Tuấn (Gen Z). 5 phút sau, Tuấn rep qua chat:",
+                messageBox: { sender: "Tuấn (Gen Z)", content: "Đã nhận. 👍" },
+                hint: "Gen Z: Ngắn = Hiệu quả. Boomer: Ngắn = Cộc lốc. Hãy nhìn vào ý định (Intent).",
+                question: "Bạn cảm thấy 'sôi máu' vì thiếu tôn trọng. Xử lý sao?",
+                options: [
+                    {
+                        text: "Gọi Tuấn vào, nhắc nhở về văn hóa chuyên nghiệp. Yêu cầu trả lời lại bằng email.",
+                        correct: false,
+                        feedbackTitle: "Xung đột thế hệ bùng nổ!",
+                        feedbackText: "Tuấn sẽ thấy bị vi quản lý. Với Gen Z, 👍 nghĩa là 'Đã hiểu và đồng ý'. Bạn đang áp đặt chuẩn mực cũ (Slide 18).",
+                        source: "Slide 11 & 18: Sự phụ thuộc vào giao tiếp điện tử làm mất đi tín hiệu phi ngôn ngữ."
+                    },
+                    {
+                        text: "Hít sâu. Hiểu đây là phong cách 'Instant Messaging' của Gen Z. Thả tim và chờ kết quả.",
+                        correct: true,
+                        feedbackTitle: "Lãnh đạo Thấu cảm!",
+                        feedbackText: "Chính xác! Bạn phân biệt được Ý ĐỊNH (Hiệu quả) và CÁCH THỂ HIỆN (Cộc lốc). Bạn đã vượt qua điểm ma sát về giao tiếp.",
+                        source: "Slide 18: Điểm ma sát #1 - Phong cách giao tiếp là nguồn gây hiểu lầm."
+                    }
+                ]
+            },
+            // SCENARIO 3: HIDDEN CONFLICT
+            {
+                id: 3,
+                category: "XUNG ĐỘT NGẦM",
+                subCategory: "Exclusion - Sự cô lập",
+                icon: "fa-users-slash",
+                color: "text-amber-400",
+                bgHeader: "bg-amber-900/20",
+                title: "Cuộc Họp 'Một Chiều'",
+                description: "Họp Hybrid: 5 người tại phòng họp cười đùa, ăn bánh. 3 người Online tắt cam, im lặng suốt 45 phút.",
+                hint: "Slide 12: Xung đột Hybrid thường âm ỉ dưới bề mặt (tắt cam, thờ ơ).",
+                question: "HRM, bạn ngửi thấy mùi gì ở đây?",
+                options: [
+                    {
+                        text: "Bình thường. Chắc họ không có ý kiến. Tập trung vào nhóm đang hào hứng.",
+                        correct: false,
+                        feedbackTitle: "Bỏ qua 'Tảng băng chìm'!",
+                        feedbackText: "Sự im lặng là tiếng thét của sự cô lập. Nhóm Online đang cảm thấy là 'công dân hạng hai'. Nếu không can thiệp, họ sẽ rời đi.",
+                        source: "Slide 12: Xung đột ngầm (Email công kích, thờ ơ, tắt cam)."
+                    },
+                    {
+                        text: "Dừng cuộc họp. Mời riêng từng bạn Online phát biểu trước. Yêu cầu team Offline lắng nghe.",
+                        correct: true,
+                        feedbackTitle: "Nhạy bén!",
+                        feedbackText: "Đúng! Bạn đã phá vỡ sự thống trị của nhóm Offline, kéo nhóm Online trở lại cuộc chơi.",
+                        source: "Slide 26: Quản lý sự công bằng trên trục Địa điểm."
+                    }
+                ]
+            },
+            // SCENARIO 4: GENERATIONAL FEEDBACK
+            {
+                id: 4,
+                category: "PHÁT TRIỂN (GROWTH)",
+                subCategory: "Feedback Loop - Vòng lặp phản hồi",
+                icon: "fa-seedling",
+                color: "text-green-400",
+                bgHeader: "bg-green-900/20",
+                title: "Kỳ Vọng Của Gen Z",
+                description: "Hùng (Gen Z) nộp đơn nghỉ việc vì 'không thấy phát triển', dù công ty có quy trình Review tăng lương 1 năm/lần rất chuẩn.",
+                hint: "1 năm với Gen Z quá dài. Họ cần 'Instant Gratification' (Thỏa mãn tức thì).",
+                question: "Lỗ hổng nằm ở đâu?",
+                options: [
+                    {
+                        text: "Thuyết phục Hùng kiên nhẫn đợi đến kỳ đánh giá cuối năm.",
+                        correct: false,
+                        feedbackTitle: "Lệch pha kỳ vọng!",
+                        feedbackText: "Gen Z lớn lên với nút 'Like' tức thì. Chờ 1 năm là quá sức chịu đựng. Bạn đang dùng tư duy Boomer để giữ chân Gen Z.",
+                        source: "Slide 21: 62% phản hồi thất bại do khác biệt thế hệ. Gen Z cần phản hồi liên tục."
+                    },
+                    {
+                        text: "Chuyển sang 'Micro-Feedback'. Check-in 15 phút/tuần để coaching nóng.",
+                        correct: true,
+                        feedbackTitle: "Tư duy đổi mới!",
+                        feedbackText: "Xuất sắc! Thay vì 'Đánh giá hiệu suất', bạn chuyển sang 'Đối thoại phát triển'. Đây là chìa khóa giữ chân nhân tài trẻ.",
+                        source: "Slide 21: Gen Z mong đợi phản hồi thời gian thực và định hướng phát triển."
+                    }
+                ]
+            },
+            // SCENARIO 5: RTO POLICY
+            {
+                id: 5,
+                category: "CHÍNH SÁCH (POLICY)",
+                subCategory: "RTO - Return To Office",
+                icon: "fa-building-user",
+                color: "text-purple-400",
+                bgHeader: "bg-purple-900/20",
+                title: "Mệnh Lệnh Quay Lại",
+                description: "CEO yêu cầu: 'Bắt buộc đi làm 3 ngày/tuần để tăng gắn kết'. Gen Z phản đối: 'Việc của em làm ở đâu cũng được, tại sao bắt lên ngồi điểm danh?'.",
+                hint: "RTO thường bị hiểu là 'thiếu tin tưởng'. Đừng dùng mệnh lệnh, hãy dùng mục đích.",
+                question: "HRM xử lý làn sóng phản đối này thế nào?",
+                options: [
+                    {
+                        text: "Ra thông báo: Đây là quy định công ty, ai không tuân thủ sẽ bị trừ KPI văn hóa.",
+                        correct: false,
+                        feedbackTitle: "Tạo ra sự chống đối!",
+                        feedbackText: "74% lãnh đạo nhân sự coi RTO là nguồn xung đột. Ép buộc (Mandate) mà không có lý do chính đáng sẽ bị nhân viên coi là 'thiếu tin tưởng' (Slide 14).",
+                        source: "Slide 14: Chính sách RTO thường là nguồn gây xung đột, không phải giải pháp."
+                    },
+                    {
+                        text: "Định nghĩa lại 'Ngày lên văn phòng': Chỉ lên để Brainstorm, Team building, không lên để ngồi Zoom một mình.",
+                        correct: true,
+                        feedbackTitle: "Chiến lược 'Có chủ đích'!",
+                        feedbackText: "Tuyệt vời. Bạn biến RTO từ 'Điểm danh' thành 'Kết nối có mục đích'. Nhân viên thấy giá trị của việc gặp mặt, giảm thiểu cảm giác bị ép buộc.",
+                        source: "Slide 14: RTO cần được thiết kế để xây dựng niềm tin, không phá vỡ nó."
+                    }
+                ]
+            },
+            // SCENARIO 6: TECH GAP
+            {
+                id: 6,
+                category: "CÔNG NGHỆ (TECH)",
+                subCategory: "Digital Fluency Gap",
+                icon: "fa-laptop-code",
+                color: "text-cyan-400",
+                bgHeader: "bg-cyan-900/20",
+                title: "Cuộc Chiến Công Cụ",
+                description: "Team Marketing (Gen Z) muốn dùng Notion/Slack. Trưởng phòng (Boomer) bắt in báo cáo giấy và dùng Excel vì 'dễ kiểm soát'.",
+                hint: "Khoảng cách công nghệ tạo ra ma sát và bất bình đẳng trong hiệu suất (Slide 20).",
+                question: "HRM đứng giữa, bạn làm gì?",
+                options: [
+                    {
+                        text: "Yêu cầu Gen Z tuân thủ quy trình của sếp. Sếp chịu trách nhiệm cuối cùng nên cần sự thoải mái.",
+                        correct: false,
+                        feedbackTitle: "Kìm hãm sự phát triển!",
+                        feedbackText: "Bạn đang để 'Khoảng cách công nghệ' cản trở hiệu suất. Gen Z sẽ cảm thấy công ty lạc hậu. Boomer sẽ ngày càng tụt hậu (Slide 20).",
+                        source: "Slide 20: Khoảng cách về sự lưu loát kỹ thuật số tạo ra ma sát."
+                    },
+                    {
+                        text: "Tổ chức 'Reverse Mentoring' (Cố vấn ngược): Gen Z hướng dẫn sếp dùng Notion, đổi lại sếp dạy Gen Z về tư duy chiến lược.",
+                        correct: true,
+                        feedbackTitle: "Biến xung đột thành cơ hội!",
+                        feedbackText: "Thông minh! Bạn không chỉ giải quyết vấn đề công cụ mà còn gắn kết hai thế hệ, xóa bỏ định kiến 'người già bảo thủ' và 'người trẻ hiếu thắng'.",
+                        source: "Slide 17: Tận dụng điểm mạnh của từng thế hệ (Gen Z: Digital native; Boomer: Kinh nghiệm)."
+                    }
+                ]
+            },
+            // SCENARIO 7: HIERARCHY
+            {
+                id: 7,
+                category: "THỨ BẬC (HIERARCHY)",
+                subCategory: "Structural vs. Flat",
+                icon: "fa-sitemap",
+                color: "text-orange-400",
+                bgHeader: "bg-orange-900/20",
+                title: "Vượt Cấp Báo Cáo",
+                description: "Một nhân viên Gen Z nảy ra ý tưởng mới, nhắn tin trực tiếp (DM) cho CEO. Quản lý trực tiếp (Gen X) rất giận vì cảm thấy bị qua mặt.",
+                hint: "Gen Z thích cấu trúc phẳng và cửa mở. Gen X/Boomer coi trọng quy trình và tôn ti trật tự.",
+                question: "Bạn giải quyết mâu thuẫn này ra sao?",
+                options: [
+                    {
+                        text: "Kỷ luật Gen Z vì vi phạm quy tắc báo cáo. Phải tôn trọng tôn ti trật tự.",
+                        correct: false,
+                        feedbackTitle: "Dập tắt sự sáng tạo!",
+                        feedbackText: "Bạn đang bảo vệ cấu trúc cũ nhưng làm mất đi sự nhiệt huyết. Gen Z không cố ý 'lật đổ', họ chỉ muốn 'hiệu quả nhanh' (Slide 19).",
+                        source: "Slide 19: Điểm ma sát #2 - Quan điểm về thứ bậc (Cấu trúc vs Phẳng)."
+                    },
+                    {
+                        text: "Giải thích cho Gen Z hiểu vai trò của Quản lý trong việc 'đánh bóng' ý tưởng. Khuyên Quản lý cởi mở hơn với văn hóa phẳng.",
+                        correct: true,
+                        feedbackTitle: "Vai trò Cầu nối!",
+                        feedbackText: "Chính xác. Bạn giáo dục Gen Z về 'Stakeholder Management' mà không dập tắt lửa của họ, đồng thời giúp Gen X thích nghi với văn hóa mới.",
+                        source: "Slide 19: Cần dung hòa giữa mong đợi cấu trúc và sự hợp tác phẳng."
+                    }
+                ]
+            },
+            // SCENARIO 8: AMPLIFICATION EFFECT
+            {
+                id: 8,
+                category: "KHUẾCH ĐẠI (AMPLIFICATION)",
+                subCategory: "The Perfect Storm",
+                icon: "fa-cloud-bolt",
+                color: "text-red-500",
+                bgHeader: "bg-red-900/20",
+                title: "Cú Đêm vs Gà Sớm",
+                description: "Nhân viên Gen Z (Remote, làm việc đêm). Quản lý Boomer (Tại VP, đi làm sớm). Quản lý phàn nàn: 'Sáng nào tôi nhắn tin cũng không thấy nó trả lời, rất lười biếng'.",
+                hint: "Thiên kiến thế hệ + Thiên kiến gần gũi + Lệch múi giờ = Cơn bão xung đột.",
+                question: "Đây là tình huống nguy hiểm nhất (Slide 24). Bạn làm gì?",
+                options: [
+                    {
+                        text: "Yêu cầu Gen Z phải online lúc 8h sáng để đồng bộ với sếp.",
+                        correct: false,
+                        feedbackTitle: "Rơi vào bẫy 'Đồng bộ hóa'!",
+                        feedbackText: "Ép buộc đồng bộ giờ giấc trong môi trường Hybrid giết chết sự linh hoạt. Bạn đang để 'Thiên kiến gần gũi' của sếp chi phối (Slide 25).",
+                        source: "Slide 25: Sự hiểu lầm được khuếch đại bởi thiên kiến gần gũi của người quản lý."
+                    },
+                    {
+                        text: "Chuyển sang 'Giao tiếp không đồng bộ' (Async). Đánh giá dựa trên Deadline, không phải giờ online.",
+                        correct: true,
+                        feedbackTitle: "Bậc thầy Ma trận!",
+                        feedbackText: "Xuất sắc! Bạn đã giải quyết được 'Hiệu ứng khuếch đại'. Bạn tôn trọng nhịp sinh học của Gen Z và dạy Boomer cách quản lý theo kết quả.",
+                        source: "Slide 26: Quản lý sự công bằng trên cả hai trục (Thế hệ & Địa điểm)."
+                    }
+                ]
+            },
+            // SCENARIO 9: INFORMAL EXCLUSION (NEW)
+            {
+                id: 9,
+                category: "XUNG ĐỘT NGẦM",
+                subCategory: "The Watercooler Effect",
+                icon: "fa-mug-hot",
+                color: "text-teal-500",
+                bgHeader: "bg-teal-900/20",
+                title: "Quyết Định Bên Bàn Ăn",
+                description: "Trong bữa trưa ngẫu hứng, nhóm tại văn phòng đã chốt luôn kế hoạch cho sự kiện công ty. Nhóm remote chỉ biết tin khi mọi thứ đã an bài.",
+                hint: "Thông tin không chính thức là đặc quyền của 'Tầng lớp thống trị' tại văn phòng (Slide 7).",
+                question: "Đây là một dạng loại trừ (Exclusion) tinh vi. HRM xử lý sao?",
+                options: [
+                    {
+                        text: "Bảo nhóm remote: 'Chỉ là bữa trưa thôi, đừng nhạy cảm quá'.",
+                        correct: false,
+                        feedbackTitle: "Bình thường hóa sự bất công!",
+                        feedbackText: "Bạn đang cho phép 'Tầng lớp thống trị' lấn át. Nhóm remote sẽ cảm thấy bị ra rìa và mất tiếng nói trong các quyết định quan trọng.",
+                        source: "Slide 7: Nhóm tại VP tiếp cận các cuộc trò chuyện không chính thức nhiều hơn."
+                    },
+                    {
+                        text: "Hủy bỏ quyết định đó. Yêu cầu bàn bạc lại trong cuộc họp chính thức có đủ mặt mọi người hoặc qua văn bản.",
+                        correct: true,
+                        feedbackTitle: "Thiết lập lại công bằng!",
+                        feedbackText: "Quyết liệt và cần thiết! Bạn đang xây dựng nguyên tắc: 'Nếu một người không ở trong phòng, quyết định chưa được thông qua'.",
+                        source: "Slide 26: Cần một cẩm nang linh hoạt để quản lý sự công bằng."
+                    }
+                ]
+            },
+            // SCENARIO 10: RIGHT TO DISCONNECT (NEW)
+            {
+                id: 10,
+                category: "RANH GIỚI (BOUNDARIES)",
+                subCategory: "Always-On Culture",
+                icon: "fa-bell-slash",
+                color: "text-indigo-400",
+                bgHeader: "bg-indigo-900/20",
+                title: "Tin Nhắn Lúc Nửa Đêm",
+                description: "Một quản lý cấp cao (Workaholic) thường xuyên gửi email và tin nhắn chỉ đạo lúc 10h tối. Nhân viên (đặc biệt là Gen Z) cảm thấy áp lực phải trả lời ngay.",
+                hint: "Sự linh hoạt của Hybrid không có nghĩa là làm việc 24/7. Cần bảo vệ sức khỏe tinh thần.",
+                question: "Văn hóa này đang gây kiệt sức (Burnout). Bạn can thiệp thế nào?",
+                options: [
+                    {
+                        text: "Nhắc nhân viên: 'Sếp gửi giờ đó nhưng mai trả lời cũng được', không cần quy định cứng nhắc.",
+                        correct: false,
+                        feedbackTitle: "Giải pháp nửa vời!",
+                        feedbackText: "Dù bạn nói vậy, nhân viên vẫn cảm thấy áp lực ngầm (Implicit Pressure). Quyền lực của sếp khiến họ không dám lờ đi.",
+                        source: "Slide 7: Chênh lệch quyền lực trong môi trường Hybrid."
+                    },
+                    {
+                        text: "Ban hành quy tắc 'Gửi chậm' (Schedule Send). Yêu cầu quản lý cài đặt email tự động gửi vào 8h sáng hôm sau.",
+                        correct: true,
+                        feedbackTitle: "Bảo vệ ranh giới!",
+                        feedbackText: "Tuyệt vời. Bạn dùng công nghệ để giải quyết vấn đề văn hóa. Điều này bảo vệ thời gian nghỉ ngơi của nhân viên mà không cấm sếp làm việc khuya.",
+                        source: "Slide 22: Chiến lược giữ chân nhân tài và phòng ngừa xung đột."
+                    }
+                ]
+            },
+            // SCENARIO 11: CAMERA POLICY (NEW)
+            {
+                id: 11,
+                category: "NIỀM TIN (TRUST)",
+                subCategory: "Surveillance vs. Autonomy",
+                icon: "fa-video",
+                color: "text-pink-500",
+                bgHeader: "bg-pink-900/20",
+                title: "Cảnh Sát Camera",
+                description: "Để đảm bảo nhân viên remote đang làm việc, Trưởng phòng yêu cầu 'Bắt buộc bật camera 100% trong giờ làm việc'. Nhân viên phản đối vì cảm thấy bị theo dõi.",
+                hint: "Niềm tin là đơn vị tiền tệ của Hybrid. Giám sát quá mức (Micromanagement) phá hủy niềm tin.",
+                question: "HRM đứng về phía nào?",
+                options: [
+                    {
+                        text: "Ủng hộ Trưởng phòng. Cần có biện pháp kiểm soát để tránh lười biếng khi làm xa.",
+                        correct: false,
+                        feedbackTitle: "Phá vỡ niềm tin!",
+                        feedbackText: "Đây là biểu hiện của sự thiếu tin tưởng trầm trọng (Slide 14). Nhân viên sẽ tìm cách đối phó thay vì cống hiến.",
+                        source: "Slide 14: Nhân viên diễn giải sự kiểm soát là dấu hiệu thiếu tin tưởng."
+                    },
+                    {
+                        text: "Bác bỏ quy định. Thay vào đó, tập trung vào kết quả đầu ra (Output) và các cột mốc kiểm tra tiến độ.",
+                        correct: true,
+                        feedbackTitle: "Quản trị hiện đại!",
+                        feedbackText: "Chính xác. Bạn chuyển từ quản lý 'Sự hiện diện' sang quản lý 'Hiệu suất'. Camera chỉ nên bật trong các cuộc họp cần tương tác.",
+                        source: "Slide 10: Tránh củng cố thiên kiến rằng NV từ xa kém tận tâm."
+                    }
+                ]
+            },
+            // SCENARIO 12: TOXIC SUB-CULTURE (NEW)
+            {
+                id: 12,
+                category: "VĂN HÓA (CULTURE)",
+                subCategory: "Shadow Chats",
+                icon: "fa-mask",
+                color: "text-gray-400",
+                bgHeader: "bg-gray-800/50",
+                title: "Nhóm Chat Kín",
+                description: "Bạn phát hiện một nhóm nhân viên trẻ lập group chat riêng 'Hội những người khổ vì quy trình', chuyên chế giễu các quy định cũ kỹ của công ty.",
+                hint: "Đây là 'Xung đột ngầm' đã chuyển sang giai đoạn độc hại (Toxic). Đừng cấm đoán, hãy chuyển hóa.",
+                question: "HRM xử lý 'thế giới ngầm' này ra sao?",
+                options: [
+                    {
+                        text: "Yêu cầu giải tán nhóm chat. Kỷ luật người cầm đầu vì thái độ tiêu cực.",
+                        correct: false,
+                        feedbackTitle: "Chữa triệu chứng, bỏ gốc rễ!",
+                        feedbackText: "Họ sẽ chỉ lập nhóm chat khác kín đáo hơn (Telegram, Zalo). Sự bất mãn vẫn còn đó và sẽ bùng nổ.",
+                        source: "Slide 12: Xung đột tiềm ẩn âm ỉ dưới bề mặt."
+                    },
+                    {
+                        text: "Mời đại diện nhóm tham gia 'Hội đồng Cải tiến'. Biến sự phàn nàn thành đề xuất thay đổi quy trình.",
+                        correct: true,
+                        feedbackTitle: "Lãnh đạo chuyển hóa!",
+                        feedbackText: "Đỉnh cao! Bạn đã biến năng lượng tiêu cực thành tích cực. Gen Z muốn được lắng nghe và thay đổi hiện trạng (Slide 17).",
+                        source: "Slide 17: Gen Z có tư duy doanh nhân và muốn tác động xã hội."
+                    }
+                ]
+            }
+        ];
+
+        // --- STATE ---
+        let currentState = {
+            idx: 0,
+            score: 0,
+            correctCount: 0,
+            hintsUsed: 0,
+            history: []
+        };
+
+        // --- FUNCTIONS ---
+        function startGame() {
+            document.getElementById('welcome-screen').classList.add('hidden-content');
+            document.getElementById('scenario-container').classList.remove('hidden-content');
+            loadScenario(0);
+        }
+
+        function loadScenario(index) {
+            const container = document.getElementById('scenario-container');
+            const data = scenarios[index];
+            
+            // Update Header UI
+            document.getElementById('progress').innerText = `${index + 1}/${scenarios.length}`;
+            
+            // Hide previous hints
+            document.getElementById('hint-bubble').classList.add('hidden');
+
+            let contentHTML = `
+                <div class="bg-slate-800 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden scenario-card animate-slide-up relative">
+                    <!-- Background Pattern -->
+                    <div class="absolute top-0 right-0 p-10 opacity-5">
+                        <i class="fa-solid ${data.icon} text-9xl"></i>
+                    </div>
+
+                    <!-- Header Section -->
+                    <div class="${data.bgHeader} p-8 border-b border-slate-700/50 flex flex-col md:flex-row md:items-center gap-6 relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center ${data.color} text-3xl shadow-lg border border-slate-600 shrink-0">
+                            <i class="fa-solid ${data.icon}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="text-xs font-bold uppercase tracking-widest ${data.color} bg-slate-900/50 px-2 py-1 rounded border border-slate-600">${data.category}</span>
+                                <span class="text-xs text-slate-400 font-medium hidden md:inline-block"><i class="fa-solid fa-angle-right mx-1"></i> ${data.subCategory}</span>
+                            </div>
+                            <h2 class="text-3xl font-bold text-white tracking-tight">${data.title}</h2>
+                        </div>
+                        <button onclick="showHint(${index}, this)" class="hint-btn text-slate-400 hover:text-amber-400 text-sm font-medium flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-slate-700/50 transition">
+                            <i class="fa-regular fa-lightbulb text-lg"></i> Cần gợi ý?
+                        </button>
+                    </div>
+
+                    <!-- Body Section -->
+                    <div class="p-8 md:p-10 relative z-10">
+                        <p class="text-xl text-slate-300 mb-8 leading-relaxed font-light">
+                            ${data.description}
+                        </p>
+
+                        ${renderDynamicContent(data)}
+
+                        <div class="bg-slate-900/50 rounded-xl p-6 border-l-4 border-amber-500 mb-8">
+                            <h3 class="text-lg font-bold text-amber-400 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-question"></i> Câu hỏi dành cho HRM:
+                            </h3>
+                            <p class="text-white text-lg">${data.question}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4">
+                            ${data.options.map((opt, idx) => `
+                                <button onclick="checkAnswer(${index}, ${idx})" class="option-btn text-left p-6 rounded-2xl bg-slate-700 hover:bg-slate-600 border border-slate-600 hover:border-amber-500 group relative">
+                                    <div class="flex items-start gap-5">
+                                        <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-400 group-hover:text-amber-500 group-hover:border-amber-500 font-bold shrink-0 transition-colors shadow-inner text-lg">
+                                            ${String.fromCharCode(65 + idx)}
+                                        </div>
+                                        <div>
+                                            <span class="text-lg text-slate-200 group-hover:text-white font-medium block">${opt.text}</span>
+                                        </div>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = contentHTML;
+        }
+
+        function renderDynamicContent(data) {
+            if (data.messageBox) {
+                return `
+                    <div class="max-w-lg mx-auto mb-10 transform rotate-1 hover:rotate-0 transition duration-500">
+                        <div class="flex flex-col items-end">
+                            <p class="text-xs text-slate-400 mb-1 mr-1">${data.messageBox.sender}</p>
+                            <div class="bg-blue-600 text-white p-4 rounded-2xl rounded-tr-none shadow-lg text-lg relative">
+                                ${data.messageBox.content}
+                                <div class="absolute top-0 -right-2 w-4 h-4 bg-blue-600 clip-path-triangle"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (data.candidates) {
+                return `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        ${data.candidates.map(c => `
+                            <div class="bg-slate-700/30 p-5 rounded-2xl border border-slate-600 hover:bg-slate-700/50 transition">
+                                <div class="flex items-center gap-4 mb-3 pb-3 border-b border-slate-600/50">
+                                    <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center border border-slate-600">
+                                        <i class="fa-solid ${c.icon} text-xl text-amber-500"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-white">${c.name}</h3>
+                                        <div class="text-xs font-bold uppercase tracking-wider ${c.status.includes('Xa') ? 'text-purple-400' : 'text-teal-400'}">${c.status}</div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">${c.detail}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            return '';
+        }
+
+        function showHint(index, btn) {
+            const hintBubble = document.getElementById('hint-bubble');
+            const hintText = document.getElementById('hint-text');
+            
+            hintText.innerText = scenarios[index].hint;
+            
+            const rect = btn.getBoundingClientRect();
+            hintBubble.style.top = (rect.top - 100) + 'px';
+            if(window.innerWidth < 768) {
+                hintBubble.style.left = '20px';
+                hintBubble.style.right = '20px';
+                hintBubble.style.maxWidth = 'none';
+            } else {
+                hintBubble.style.left = (rect.left - 150) + 'px';
+            }
+            
+            hintBubble.classList.remove('hidden');
+            
+            if(!btn.classList.contains('used')) {
+                btn.classList.add('used', 'text-amber-500');
+                btn.innerHTML = '<i class="fa-regular fa-lightbulb"></i> Đã xem gợi ý';
+                currentState.hintsUsed++;
+            }
+        }
+
+        function checkAnswer(scenarioIndex, optionIndex) {
+            const scenario = scenarios[scenarioIndex];
+            const option = scenario.options[optionIndex];
+            const overlay = document.getElementById('feedback-overlay');
+            const header = document.getElementById('feedback-header');
+            const isCorrect = option.correct;
+
+            if (isCorrect) {
+                currentState.score += 100;
+                currentState.correctCount++;
+                currentState.history.push({id: scenario.id, result: 'correct', topic: scenario.subCategory});
+            } else {
+                currentState.history.push({id: scenario.id, result: 'wrong', topic: scenario.subCategory});
+            }
+            
+            animateValue("score", parseInt(document.getElementById('score').innerText), currentState.score, 500);
+
+            const iconClass = isCorrect ? 'fa-circle-check' : 'fa-circle-xmark';
+            const colorClass = isCorrect ? 'text-green-400' : 'text-red-400';
+            const bgClass = isCorrect ? 'from-green-500/10 to-emerald-500/10' : 'from-red-500/10 to-rose-500/10';
+
+            header.className = `p-8 border-b border-slate-700 flex items-center gap-5 relative overflow-hidden bg-gradient-to-r ${bgClass}`;
+            
+            header.innerHTML = `
+                <div class="w-16 h-16 rounded-full bg-slate-800 border-4 border-slate-700 flex items-center justify-center text-4xl ${colorClass} shadow-xl z-10 shrink-0">
+                    <i class="fa-solid ${iconClass}"></i>
+                </div>
+                <div class="z-10">
+                    <div class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">${isCorrect ? 'Tuyệt vời!' : 'Rất tiếc...'}</div>
+                    <h3 class="text-3xl font-bold text-white">${option.feedbackTitle}</h3>
+                </div>
+            `;
+
+            document.getElementById('feedback-text').innerHTML = option.feedbackText;
+            document.getElementById('feedback-source').innerText = option.source;
+
+            overlay.classList.remove('hidden');
+        }
+
+        function nextScenario() {
+            document.getElementById('feedback-overlay').classList.add('hidden');
+            currentState.idx++;
+
+            if (currentState.idx < scenarios.length) {
+                loadScenario(currentState.idx);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('scenario-container').classList.add('hidden-content');
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.classList.remove('hidden-content');
+
+            const title = document.getElementById('final-title');
+            const msg = document.getElementById('final-message');
+            const icon = document.getElementById('final-icon');
+            const strengths = document.getElementById('strengths-list');
+            const improvements = document.getElementById('improvements-list');
+
+            // RANKING LOGIC (Max 1200)
+            let rank = "";
+            let rankColor = "";
+            
+            if (currentState.score === 1200) {
+                rank = "HUYỀN THOẠI LÃNH ĐẠO";
+                rankColor = "text-amber-400";
+                icon.innerHTML = '<i class="fa-solid fa-crown text-amber-400"></i>';
+                msg.innerText = "HRM, bạn đã đạt điểm tuyệt đối! Tư duy ma trận của bạn thật xuất sắc.";
+            } else if (currentState.score >= 800) {
+                rank = "LÃNH ĐẠO TIỀM NĂNG";
+                rankColor = "text-blue-400";
+                icon.innerHTML = '<i class="fa-solid fa-award text-blue-400"></i>';
+                msg.innerText = "Làm tốt lắm HRM! Bạn đã nắm vững hầu hết các nguyên tắc, chỉ cần chú ý một vài điểm mù nhỏ.";
+            } else {
+                rank = "LÃNH ĐẠO TẬP SỰ";
+                rankColor = "text-slate-400";
+                icon.innerHTML = '<i class="fa-solid fa-person-chalkboard text-slate-400"></i>';
+                msg.innerText = "Môi trường Hybrid rất khắc nghiệt. Hãy ôn lại bài giảng và thử lại nhé!";
+            }
+
+            title.innerText = rank;
+            title.className = `text-5xl font-bold mb-4 ${rankColor}`;
+
+            strengths.innerHTML = "";
+            improvements.innerHTML = "";
+            
+            currentState.history.forEach(item => {
+                if(item.result === 'correct') {
+                    strengths.innerHTML += `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span>Làm chủ: <b>${item.topic}</b></span></li>`;
+                } else {
+                    improvements.innerHTML += `<li class="flex items-start gap-2"><i class="fa-solid fa-arrow-trend-up text-blue-400 mt-1"></i> <span>Cần xem lại: <b>${item.topic}</b></span></li>`;
+                }
+            });
+
+            if(currentState.history.every(i => i.result === 'correct')) {
+                improvements.innerHTML = `<li class="text-slate-500 italic">Không có điểm yếu nào!</li>`;
+            }
+            if(currentState.history.every(i => i.result === 'wrong')) {
+                strengths.innerHTML = `<li class="text-slate-500 italic">Cần nỗ lực nhiều hơn.</li>`;
+            }
+        }
+
+        function animateValue(id, start, end, duration) {
+            if (start === end) return;
+            var range = end - start;
+            var current = start;
+            var increment = end > start ? 10 : -10;
+            var stepTime = Math.abs(Math.floor(duration / (range / increment)));
+            var obj = document.getElementById(id);
+            var timer = setInterval(function() {
+                current += increment;
+                obj.innerHTML = current;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    obj.innerHTML = end;
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        function printCertificate() {
+            const btn = document.querySelector('button[onclick="printCertificate()"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tạo...';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Hoàn tất';
+                btn.classList.replace('bg-amber-600', 'bg-green-600');
+                document.getElementById('cert-msg').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

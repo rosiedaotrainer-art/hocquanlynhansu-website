@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/thiet-ke-thuong-bien-doi.html">
+<meta name="description" content="Bốn nguyên tắc thiết kế thưởng biến đổi (STI) qua các thử thách tương tác.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Variable Compensation - Gamification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF9800',
+                            green: '#009688',
+                            blue: '#5C6BC0',
+                            dark1: '#1a237e',
+                            dark2: '#12185b', 
+                            dark3: '#283593'  
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'highlight-flash': 'flashBackground 2s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        flashBackground: {
+                            '0%, 100%': { backgroundColor: 'transparent' },
+                            '10%, 50%': { backgroundColor: 'rgba(255, 152, 0, 0.3)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #12185b;
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .glass-panel {
+            background: rgba(40, 53, 147, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(92, 107, 192, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .option-card {
+            transition: all 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateX(5px);
+            border-color: #FF9800;
+            background: rgba(255, 152, 0, 0.1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a237e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #5C6BC0;
+            border-radius: 10px;
+        }
+
+        /* Styling for glossary terms within text */
+        .term-highlight {
+            color: #FF9800;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 4px;
+            cursor: help;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-radius: 4px;
+            padding: 0 4px;
+            background-color: rgba(255, 152, 0, 0.05);
+        }
+        .term-highlight:hover {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ffffff;
+        }
+
+        /* SVG Icon sizes */
+        .svg-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        .svg-icon-lg {
+            width: 48px;
+            height: 48px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body class="font-oswald bg-[#12185b] text-white selection:bg-brand-orange selection:text-white flex flex-col h-screen overflow-hidden">
+
+    <!-- Header -->
+    <header class="glass-panel py-4 px-6 md:px-12 flex justify-between items-center z-10 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-orange to-brand-green flex items-center justify-center font-bold text-xl shadow-lg">
+                <svg class="svg-icon text-white" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.8l7.2 14.2H4.8L12 5.8z"/><path d="M11 16h2v2h-2zm0-7h2v5h-2z"/></svg>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-brand-blue uppercase">Design Compensation</h1>
+                <p class="text-xs text-gray-400 tracking-widest uppercase">Executive Decision Simulator</p>
+            </div>
+        </div>
+        <div id="header-stats" class="hidden md:flex items-center gap-6">
+            <div class="text-center">
+                <p class="text-xs text-brand-blue uppercase tracking-widest">Điểm UX/Chiến lược</p>
+                <p class="text-2xl font-bold text-brand-orange"><span id="score-display">0</span> <span class="text-sm text-gray-400">/ 800</span></p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (Dynamic) -->
+    <main id="app-container" class="flex-1 overflow-y-auto custom-scrollbar relative p-4 md:p-8 flex items-center justify-center">
+        <!-- Content injected by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a237e] py-3 text-center border-t border-brand-blue/30 shrink-0 relative z-10">
+        <p class="text-sm text-gray-300 tracking-wider font-light">
+            Học Liệu cho đào tạo. Bản quyền thuộc <span class="font-semibold text-brand-orange">Rosie Đào Hạnh Giang</span> CEO Build Talents
+        </p>
+    </footer>
+
+    <!-- Floating Action Button for Glossary -->
+    <button onclick="openGlossary()" class="fixed bottom-16 right-6 md:bottom-20 md:right-10 bg-brand-blue hover:bg-brand-orange text-white p-4 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all duration-300 z-40 group flex items-center gap-2">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zM21 18.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out font-bold tracking-widest uppercase text-sm">Từ Điển Thuật Ngữ</span>
+    </button>
+
+    <!-- Glossary Slide-over Panel -->
+    <div id="glossary-backdrop" onclick="closeGlossary()" class="fixed inset-0 bg-[#0a0f3d]/80 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+    
+    <div id="glossary-panel" class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-[#12185b] border-l-2 border-brand-orange/50 shadow-[-10px_0_30px_rgba(0,0,0,0.5)] transform translate-x-full transition-transform duration-300 z-[60] flex flex-col">
+        <div class="p-6 border-b border-brand-blue/30 flex justify-between items-center bg-[#1a237e] shrink-0">
+            <h3 class="text-2xl font-bold text-brand-orange uppercase tracking-widest flex items-center gap-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Từ Điển L&D
+            </h3>
+            <button onclick="closeGlossary()" class="text-gray-400 hover:text-white bg-white/10 p-2 rounded-full transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 custom-scrollbar space-y-4" id="glossary-content">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+
+    <!-- Feedback Modal Overlay (Hidden initially) -->
+    <div id="feedback-modal" class="fixed inset-0 bg-[#0a0f3d]/90 backdrop-blur-sm z-[50] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="feedback-content" class="glass-panel max-w-2xl w-full p-8 rounded-2xl border-t-4 transform scale-95 transition-transform duration-300 text-center">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        // --- GLOSSARY DATA ---
+        const glossaryData = {
+            'cap': { 
+                title: 'Thưởng trần (Cap)', 
+                desc: 'Mức giới hạn tối đa (trần) của khoản thưởng biến đổi mà một nhân viên có thể nhận được, bất kể hiệu suất cá nhân vượt chỉ tiêu bao nhiêu. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Sử dụng Cap để bảo vệ quỹ tiền mặt của công ty khỏi các rủi ro chi trả quá mức hoặc "Cơn gió thuận" (Windfalls) không lường trước từ thị trường.' 
+            },
+            'profit-gate': { 
+                title: 'Cổng lợi nhuận (Profit Gate / Gate)', 
+                desc: 'Một điều kiện tiên quyết mang tính "kích hoạt". Ví dụ: Công ty phải đạt lợi nhuận > 0 thì quỹ thưởng kinh doanh mới được mở. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Đảm bảo sự liên kết (Alignment). Tránh tình trạng nhân viên nhận thưởng ngập mặt cho thành tích cá nhân trong khi tổng thể tổ chức đang báo lỗ và cổ đông đang mất tiền.' 
+            },
+            'lti': { 
+                title: 'Thưởng dài hạn (LTI - Long-Term Incentive)', 
+                desc: 'Gói đãi ngộ được thiết kế để chi trả sau một khoảng thời gian dài (thường từ 3-5 năm). Hình thức phổ biến: Cổ phiếu thưởng (RSU), Quyền chọn mua cổ phiếu (ESOP/Options), hoặc tiền mặt giữ lại. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Được gọi là "Còng tay vàng" (Golden Handcuffs) để giữ chân nhân tài cấp cao và định hướng họ vào sự phát triển bền vững thay vì thao túng số liệu ngắn hạn.' 
+            },
+            'tsr': { 
+                title: 'Tổng TSSL cổ đông (TSR - Total Shareholder Return)', 
+                desc: 'Thước đo hiệu suất toàn diện nhất dành cho CEO và Ban Giám đốc, được tính bằng [Sự tăng giá của cổ phiếu + Cổ tức trả cho cổ đông] chia cho giá cổ phiếu ban đầu. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Neo thưởng dài hạn vào TSR (đặc biệt là TSR tương đối so với đối thủ cùng ngành) đảm bảo Lãnh đạo chỉ giàu lên khi Cổ đông thực sự giàu lên.' 
+            },
+            'base-salary': { 
+                title: 'Lương cứng (Base Salary)', 
+                desc: 'Khoản thu nhập cố định, mang tính đảm bảo, chi trả cho phần "thời gian" và "năng lực/trách nhiệm cốt lõi" của vị trí công việc. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Lương cứng giúp nhân viên yên tâm làm việc và giữ chân họ trước đối thủ, nhưng Lương cứng <strong class="text-red-400">KHÔNG</strong> thúc đẩy hiệu suất đột phá.' 
+            },
+            'line-of-sight': { 
+                title: 'Tầm nhìn (Line-of-Sight)', 
+                desc: 'Mức độ "mắt thấy tai nghe" của nhân viên về việc hành vi hàng ngày của họ tác động trực tiếp đến chỉ số tính thưởng như thế nào. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> KPI càng xa tầm với (VD: Bắt nhân viên vận kho chịu trách nhiệm cho Doanh thu công ty), Line-of-sight càng mờ mịt, động lực thực thi sẽ giảm về 0.' 
+            },
+            'otif': { 
+                title: 'Giao hàng đúng và đủ (OTIF - On-Time In-Full)', 
+                desc: 'Chỉ số phổ biến trong Chuỗi cung ứng (Supply Chain). Đo lường tỷ lệ phần trăm các đơn đặt hàng được giao đúng hạn và đầy đủ số lượng nguyên vẹn cho khách hàng. Là một ví dụ chuẩn mực về KPI có Line-of-Sight rõ ràng cho nhân viên kho vận.' 
+            },
+            'self-funded': { 
+                title: 'Tự tài trợ (Self-funded / Affordability)', 
+                desc: 'Nguyên tắc tài chính tối thượng: "Lấy mỡ nó rán nó". Quỹ thưởng biến đổi phải được sinh ra từ chính phần thặng dư/doanh thu gia tăng mà nhân sự đó tạo ra. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Tuyệt đối không lấy Vốn lưu động cốt lõi (tiền nhà đầu tư, tiền dự trữ) ra để chi trả thưởng biến đổi.' 
+            },
+            'cash-collected': { 
+                title: 'Thực thu (Cash-collected)', 
+                desc: 'Chỉ ghi nhận số tiền đã thực sự "chảy vào tài khoản ngân hàng" của công ty, trái ngược với "Doanh thu ghi nhận trên giấy tờ" khi vừa ký hợp đồng. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Trả thưởng Sales dựa trên Thực thu giúp công ty quản trị rủi ro dòng tiền và tránh phá sản vì khách hàng nợ đọng/hủy hợp đồng.' 
+            },
+            'clawback': { 
+                title: 'Thu hồi (Clawback Provision)', 
+                desc: 'Điều khoản pháp lý trong hợp đồng lao động cho phép công ty "Đòi lại tiền thưởng" đã chi trả trong quá khứ nếu phát hiện nhân viên gian lận số liệu, hoặc các quyết định của họ gây ra nợ xấu/hậu quả nghiêm trọng sau này. <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Rào cản đạo đức (Ethics) mạnh mẽ nhất để ngăn chặn tư duy "Đánh quả lẻ rồi bỏ chạy" (Hit-and-run).' 
+            },
+            'windfalls': { 
+                title: 'Cơn gió thuận (Windfalls)', 
+                desc: 'Những thành tích/khoản lợi nhuận "trên trời rơi xuống" do các yếu tố vĩ mô mang lại (Ví dụ: Đại dịch Covid làm tăng vọt nhu cầu khẩu trang, Đối thủ chính bất ngờ phá sản...). <br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Không thiết kế hệ thống trả thưởng vô hạn cho Windfalls vì đó không phải là nỗ lực thực sự của cá nhân, gây ra sự bất công nội bộ.' 
+            },
+            'decelerator': { 
+                title: 'Bộ giảm tốc (Decelerator)', 
+                desc: 'Cơ chế hãm phanh tỷ lệ thưởng. Trái ngược với Accelerator (Bộ tăng tốc - thưởng lũy tiến).<br><br><span class="text-brand-orange font-semibold">Chiến lược:</span> Ví dụ: Đạt 100% đến 120% KPI thì mỗi % vượt thưởng 2 triệu. Nhưng từ 121% trở lên, mỗi % vượt chỉ thưởng 500k. Dùng để quản trị ngân sách khi thị trường biến động quá thuận lợi.' 
+            }
+        };
+
+        // --- DATA STRUCTURE WITH GLOSSARY TAGS ---
+        // Added <span class="term-highlight" onclick="openGlossary('key', event)">...</span>
+        const gameData = [
+            {
+                id: 1,
+                title: "Sự liên kết",
+                enTitle: "Alignment",
+                color: "text-brand-orange",
+                bgColor: "bg-brand-orange",
+                borderColor: "border-brand-orange",
+                icon: `<svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>`,
+                desc: "Thưởng phải phản ánh chính xác sự gia tăng tài sản của cổ đông. Không trả thưởng tối đa khi công ty thua lỗ.",
+                scenarios: [
+                    {
+                        context: "Năm tài chính vừa qua, công ty ghi nhận mức lỗ ròng 5% do tác động kép của lạm phát và đứt gãy chuỗi cung ứng. Tuy nhiên, Giám đốc Kinh doanh (CSO) đệ trình bảng thành tích vượt chỉ tiêu cá nhân 120% và yêu cầu thanh toán 100% mức <span class='term-highlight' onclick='openGlossary(\"cap\", event)'>thưởng trần (Cap)</span> theo hợp đồng.",
+                        question: "Là CEO, bạn sẽ quyết định cấu trúc quỹ thưởng này như thế nào?",
+                        options: [
+                            {
+                                text: "Duyệt chi 100% thưởng trần. Việc công ty lỗ là do vĩ mô, phải bảo vệ nhân tài kinh doanh cốt lõi để giữ thị phần.",
+                                isCorrect: false,
+                                feedbackTitle: "Sai lầm chiến lược!",
+                                feedback: "Hành động này vi phạm nghiêm trọng Nguyên tắc Liên kết (Alignment). Nếu cổ đông đang mất tiền (công ty lỗ), lãnh đạo cấp cao không thể nhận mức thưởng tối đa. Lợi ích của người điều hành đã bị tách rời khỏi lợi ích cổ đông."
+                            },
+                            {
+                                text: "Kích hoạt điều khoản <span class='term-highlight' onclick='openGlossary(\"profit-gate\", event)'>'Cổng lợi nhuận' (Profit Gate)</span>. Quỹ thưởng chỉ được mở khi công ty đạt biên lợi nhuận ròng tối thiểu > 0%. Trong trường hợp này, không chi trả hoặc chỉ trả mức tối thiểu tượng trưng.",
+                                isCorrect: true,
+                                feedbackTitle: "Quyết định chuẩn xác!",
+                                feedback: "Tuyệt vời! Cơ chế 'Cổng điều kiện' (Gate) đảm bảo Sự Liên Kết. Nhân viên có thể đạt KPI cá nhân, nhưng nếu không tạo ra giá trị gia tăng cho tổ chức/cổ đông, quỹ thưởng biến đổi không được phép giải ngân tối đa."
+                            }
+                        ]
+                    },
+                    {
+                        context: "Hội đồng quản trị nhận thấy chỉ số EPS (Earning Per Share) giảm 3 năm liên tiếp, nhưng tổng thu nhập (bao gồm thưởng cổ phiếu) của Ban Giám đốc lại tăng đều đặn mỗi năm.",
+                        question: "Làm thế nào để thiết kế lại gói đãi ngộ này?",
+                        options: [
+                            {
+                                text: "Chuyển toàn bộ cấu trúc <span class='term-highlight' onclick='openGlossary(\"lti\", event)'>thưởng dài hạn (LTI)</span> sang việc neo vào chỉ số <span class='term-highlight' onclick='openGlossary(\"tsr\", event)'>TSR (Total Shareholder Return)</span> tương đối so với ngành.",
+                                isCorrect: true,
+                                feedbackTitle: "Tư duy Lãnh đạo!",
+                                feedback: "Chính xác! Bằng cách neo thưởng vào TSR so với các đối thủ cùng ngành, bạn đảm bảo Ban Giám đốc chỉ được làm giàu khi họ thực sự tạo ra giá trị vượt trội cho cổ đông so với thị trường chung."
+                            },
+                            {
+                                text: "Tăng tỷ trọng <span class='term-highlight' onclick='openGlossary(\"base-salary\", event)'>Lương cứng (Base salary)</span>, giảm thưởng cổ phiếu để tránh rủi ro biến động thị trường cho Ban Giám đốc.",
+                                isCorrect: false,
+                                feedbackTitle: "Thiếu liên kết rủi ro!",
+                                feedback: "Sai lầm. Việc này biến rủi ro kinh doanh thành rủi ro hoàn toàn thuộc về cổ đông, trong khi Ban Giám đốc được 'an toàn'. Nó phá vỡ hoàn toàn nguyên tắc Alignment."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Tầm nhìn",
+                enTitle: "Line-of-Sight",
+                color: "text-brand-blue",
+                bgColor: "bg-brand-blue",
+                borderColor: "border-brand-blue",
+                icon: `<svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>`,
+                desc: "Nhân viên phải hiểu được công việc hàng ngày của họ tác động trực tiếp đến chỉ số tính thưởng như thế nào.",
+                scenarios: [
+                    {
+                        context: "Bạn đang thiết kế sơ đồ tính thưởng cho vị trí Nhân viên Kho vận (Warehouse Staff). Hiện tại, khoản thưởng quý của họ phụ thuộc 100% vào 'Lợi nhuận gộp toàn công ty'. Kết quả khảo sát cho thấy 80% nhân viên kho không quan tâm đến chính sách này.",
+                        question: "Nguyên nhân do đâu và bạn sẽ thay đổi bằng KPI nào?",
+                        options: [
+                            {
+                                text: "Mở lớp đào tạo tài chính dành cho người không chuyên để nhân viên kho hiểu cách tính Lợi nhuận gộp.",
+                                isCorrect: false,
+                                feedbackTitle: "Lãng phí nguồn lực!",
+                                feedback: "Vấn đề không phải là họ không hiểu toán học, mà là hành động bốc xếp hàng ngày của họ quá xa vời, thiếu <span class='term-highlight' onclick='openGlossary(\"line-of-sight\", event)'>Line-of-Sight</span> để tác động lên Lợi nhuận gộp."
+                            },
+                            {
+                                text: "Đổi chỉ tiêu thành: <span class='term-highlight' onclick='openGlossary(\"otif\", event)'>'Tỷ lệ đơn hàng giao đúng/đủ (OTIF)'</span> và 'Tỷ lệ hao hụt hàng hóa'.",
+                                isCorrect: true,
+                                feedbackTitle: "Thiết kế thông minh!",
+                                feedback: "Đúng! Line-of-Sight nghĩa là nhân viên phải thấy rõ mối liên hệ nhân quả: 'Nếu tôi bốc hàng cẩn thận không vỡ, đóng gói nhanh -> Hao hụt giảm, OTIF tăng -> Tôi được nhận tiền'. Các chỉ số này nằm trong tầm kiểm soát trực tiếp của họ."
+                            }
+                        ]
+                    },
+                    {
+                        context: "Phòng IT vừa viết xong một phần mềm tính thưởng dựa trên thuật toán AI phân tích 12 biến số hành vi của nhân viên Sales. Công thức cực kỳ tối ưu cho ngân sách, nhưng nhân viên không thể tự nhẩm tính được tháng này mình sẽ được bao nhiêu tiền.",
+                        question: "Chính sách này vi phạm điều gì và cách khắc phục?",
+                        options: [
+                            {
+                                text: "Vi phạm <span class='term-highlight' onclick='openGlossary(\"line-of-sight\", event)'>Tầm nhìn (Line-of-Sight)</span>. Cần chuyển sang dạng Bảng tra cứu (Look-up Table) đơn giản: Bán mặt hàng A được X đồng, mặt hàng B được Y đồng.",
+                                isCorrect: true,
+                                feedbackTitle: "Tính minh bạch là động lực!",
+                                feedback: "Chính xác! Một chính sách Đãi ngộ biến đổi chỉ tạo ra động lực khi nhân viên có thể tự 'đếm cua trong lỗ'. Nếu công thức quá phức tạp như một hộp đen (Blackbox), nó sẽ không thúc đẩy được hành vi."
+                            },
+                            {
+                                text: "Không vi phạm gì. Trí tuệ nhân tạo sẽ đảm bảo sự công bằng tuyệt đối. Chỉ cần cam kết trả thưởng đúng hạn là đủ.",
+                                isCorrect: false,
+                                feedbackTitle: "Mất đi tính thúc đẩy!",
+                                feedback: "Sai. Sự công bằng không tạo ra động lực nếu thiếu đi 'Tầm nhìn'. Nhân viên cần biết nỗ lực hiện tại của mình (ngay lúc này) sẽ quy đổi ra phần thưởng như thế nào để quyết định có cống hiến thêm hay không."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Khả năng chi trả",
+                enTitle: "Affordability",
+                color: "text-brand-green",
+                bgColor: "bg-brand-green",
+                borderColor: "border-brand-green",
+                icon: `<svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>`,
+                desc: "Cơ chế 'Self-funded'. Tiền thưởng phải được trích từ phần thặng dư, không bao giờ lấy từ vốn lưu động cốt lõi.",
+                scenarios: [
+                    {
+                        context: "Start-up công nghệ của bạn vừa gọi vốn vòng Series A. Hội đồng quản trị đề xuất dùng 10% số vốn mới gọi được này để chia thưởng ngay cho team R&D vì đã vất vả ra mắt bản Beta thành công.",
+                        question: "Theo nguyên tắc Khả năng chi trả, quyết định này đúng hay sai?",
+                        options: [
+                            {
+                                text: "Đúng. Start-up cần dùng tiền đầu tư để tạo động lực, mua sự trung thành của kỹ sư giỏi trong giai đoạn đầu chưa có doanh thu.",
+                                isCorrect: false,
+                                feedbackTitle: "Đốt tiền sai cách!",
+                                feedback: "Sai lầm nguy hiểm. Tiền gọi vốn là 'Vốn lưu động cốt lõi' dùng để phát triển sản phẩm. Dùng vốn đầu tư để chia thưởng biến đổi sẽ làm cạn kiệt dòng tiền nhanh chóng."
+                            },
+                            {
+                                text: "Sai. Thưởng phải <span class='term-highlight' onclick='openGlossary(\"self-funded\", event)'>'Self-funded' (Tự tài trợ)</span>. Team R&D chỉ được nhận thưởng biến đổi khi bản Beta bắt đầu tạo ra doanh thu thương mại hoặc đạt ngưỡng tạo ra dòng tiền dương.",
+                                isCorrect: true,
+                                feedbackTitle: "Quản trị dòng tiền xuất sắc!",
+                                feedback: "Chính xác! Nguyên tắc Affordability quy định: Quỹ thưởng phải được sinh ra từ chính phần thặng dư mà nỗ lực đó tạo ra. Không có thặng dư (chưa có doanh thu), không có thưởng biến đổi (chỉ có lương cứng)."
+                            }
+                        ]
+                    },
+                    {
+                        context: "Phòng Sales đề xuất chính sách: Thưởng nóng 5% giá trị hợp đồng NGAY KHI khách hàng ký kết, nhằm tăng tinh thần máu lửa của đội ngũ.",
+                        question: "Rủi ro dòng tiền ở đây là gì và cách giải quyết?",
+                        options: [
+                            {
+                                text: "Rủi ro khách hàng nợ đọng hoặc hủy hợp đồng. Giải pháp: Chỉ trả thưởng dựa trên <span class='term-highlight' onclick='openGlossary(\"cash-collected\", event)'>Dòng tiền thực thu (Cash-collected)</span>, hoặc chia nhỏ đợt trả thưởng theo tiến độ thanh toán.",
+                                isCorrect: true,
+                                feedbackTitle: "Bảo vệ tài chính doanh nghiệp!",
+                                feedback: "Tuyệt vời. Trả thưởng trên 'Doanh thu ghi nhận trên giấy' trong khi chưa thu được tiền sẽ phá vỡ Khả năng chi trả của công ty, dẫn đến thiếu hụt vốn lưu động trầm trọng."
+                            },
+                            {
+                                text: "Không có rủi ro nếu có bộ phận thu hồi nợ tốt. Duyệt đề xuất để Sales chốt deal nhanh, giành thị phần từ đối thủ.",
+                                isCorrect: false,
+                                feedbackTitle: "Quá rủi ro!",
+                                feedback: "Sai. Nếu bạn chi tiền thưởng trước khi thu được tiền của khách hàng, bạn đang lấy vốn lưu động của công ty ra trả thưởng. Nếu nợ xấu xảy ra, công ty mất cả tiền vốn lẫn tiền thưởng."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Đạo đức",
+                enTitle: "Ethics",
+                color: "text-pink-500", 
+                bgColor: "bg-pink-500",
+                borderColor: "border-pink-500",
+                icon: `<svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>`,
+                desc: "Cấu trúc điểm trần (Cap) và Thu hồi (Clawback) để ngăn chặn hành vi thao túng số liệu đạt target ngắn hạn.",
+                scenarios: [
+                    {
+                        context: "Cuối tháng, nhân viên ngân hàng tín dụng cố tình 'nhắm mắt làm ngơ' các rủi ro nhỏ để duyệt một khoản vay lớn, nhằm lọt vào top 10 nhân viên xuất sắc nhận thưởng 200 triệu. 6 tháng sau, khoản vay này trở thành nợ xấu nhóm 5.",
+                        question: "Cơ chế nào trong thiết kế đãi ngộ bị thiếu hụt ở đây?",
+                        options: [
+                            {
+                                text: "Thiếu điều khoản <span class='term-highlight' onclick='openGlossary(\"clawback\", event)'>'Clawback' (Thu hồi)</span>. Hợp đồng cần ghi rõ quyền thu hồi/khấu trừ tiền thưởng nếu kết quả mang lại hệ lụy xấu trong tương lai (ví dụ 12-24 tháng sau).",
+                                isCorrect: true,
+                                feedbackTitle: "Cơ chế tự bảo vệ!",
+                                feedback: "Hoàn toàn chính xác! Clawback là rào cản đạo đức (Ethics). Nó gửi thông điệp: Bạn không thể 'hit-and-run' (đánh quả lẻ rồi bỏ chạy). Hệ quả dài hạn phải gắn liền với thu nhập của bạn."
+                            },
+                            {
+                                text: "Thiếu <span class='term-highlight' onclick='openGlossary(\"cap\", event)'>điểm trần (Cap)</span>. Cần giới hạn mức thưởng tối đa là 50 triệu để nhân viên không bị lòng tham làm mờ mắt.",
+                                isCorrect: false,
+                                feedbackTitle: "Chưa đúng trọng tâm!",
+                                feedback: "Điểm trần (Cap) chỉ giới hạn số tiền, nhưng không ngăn được hành vi duyệt hồ sơ ẩu. Clawback (Thu hồi) mới trực tiếp giải quyết vấn đề đạo đức nghề nghiệp và rủi ro dài hạn."
+                            }
+                        ]
+                    },
+                    {
+                        context: "Chính sách là thưởng 1% không giới hạn (No Cap). Do đại dịch, nhu cầu thiết bị y tế của công ty tăng đột biến 5000%. Một nhân viên bình thường bỗng nhận khoản thưởng lớn hơn lợi nhuận cả năm của công ty.",
+                        question: "Bạn xử lý thiết kế này như thế nào cho năm sau?",
+                        options: [
+                            {
+                                text: "Tôn trọng 'Luật chơi', tiếp tục giữ No Cap vì đó là may mắn của họ. Hủy bỏ chính sách sẽ làm mất niềm tin.",
+                                isCorrect: false,
+                                feedbackTitle: "Lỗi thiết kế hệ thống!",
+                                feedback: "Trả thưởng cho <span class='term-highlight' onclick='openGlossary(\"windfalls\", event)'>'Cơn gió thuận' (Windfalls)</span> thay vì nỗ lực thực sự là một sai lầm về mặt Đạo đức và Khả năng chi trả. Nó tạo ra sự bất công nghiêm trọng trong nội bộ."
+                            },
+                            {
+                                text: "Thiết lập cấu trúc Điểm trần (Cap) hoặc <span class='term-highlight' onclick='openGlossary(\"decelerator\", event)'>'Bộ giảm tốc' (Decelerator)</span>. Ví dụ: Thưởng 1% cho đến 150% Target, từ 151% trở đi, mức thưởng giảm xuống còn 0.2%.",
+                                isCorrect: true,
+                                feedbackTitle: "Quản trị sự may mắn!",
+                                feedback: "Chính xác! Thiết lập Cap hoặc Decelerator để kiểm soát các yếu tố 'Windfalls' (Sự cố bất ngờ từ thị trường). Nó ngăn chặn việc chi trả quá mức cho những kết quả không xuất phát từ năng lực thực tế."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let state = {
+            currentScreen: 'welcome', 
+            currentPrincipleIndex: null,
+            currentScenarioIndex: 0,
+            score: 0,
+            completedPrinciples: [] 
+        };
+
+        const appContainer = document.getElementById('app-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const headerStats = document.getElementById('header-stats');
+
+        // --- GLOSSARY LOGIC ---
+        
+        function buildGlossaryContent() {
+            const container = document.getElementById('glossary-content');
+            let html = '';
+            for (const [key, data] of Object.entries(glossaryData)) {
+                html += `
+                    <div id="glossary-item-${key}" class="bg-[#1a237e] border border-brand-blue/30 rounded-xl p-5 hover:border-brand-orange transition-colors">
+                        <h4 class="text-xl font-bold text-brand-orange mb-2">${data.title}</h4>
+                        <p class="text-gray-200 font-light leading-relaxed text-sm">${data.desc}</p>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function openGlossary(termKey = null, event = null) {
+            if (event) {
+                event.stopPropagation(); // Prevent triggering other clicks (like answer selection)
+            }
+            
+            const backdrop = document.getElementById('glossary-backdrop');
+            const panel = document.getElementById('glossary-panel');
+            
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            }, 10);
+
+            if (termKey) {
+                // Scroll to specific term and highlight it
+                setTimeout(() => {
+                    const el = document.getElementById(`glossary-item-${termKey}`);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        el.classList.add('animate-highlight-flash', 'border-brand-orange');
+                        setTimeout(() => {
+                            el.classList.remove('animate-highlight-flash', 'border-brand-orange');
+                        }, 2000);
+                    }
+                }, 350); // wait for slide animation
+            }
+        }
+
+        function closeGlossary() {
+            const backdrop = document.getElementById('glossary-backdrop');
+            const panel = document.getElementById('glossary-panel');
+            
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function updateScore(points) {
+            state.score += points;
+            scoreDisplay.innerText = state.score;
+            scoreDisplay.classList.add('scale-150', 'text-white');
+            setTimeout(() => {
+                scoreDisplay.classList.remove('scale-150', 'text-white');
+            }, 300);
+        }
+
+        function renderWelcome() {
+            headerStats.classList.add('hidden');
+            appContainer.innerHTML = `
+                <div class="glass-panel p-8 md:p-12 rounded-2xl max-w-3xl w-full text-center animate-fade-in border-t-4 border-t-brand-orange">
+                    <div class="mb-6 flex justify-center">
+                        <svg class="w-20 h-20 text-brand-orange animate-pulse-slow" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-green uppercase">
+                        Giải Mã Đãi Ngộ Biến Đổi
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-300 font-light mb-8 leading-relaxed tracking-wide">
+                        Lương cứng mua thời gian, nhưng <strong class="text-white">Thưởng biến đổi (Variable Comp)</strong> mới mua được kết quả. <br/>
+                        Đóng vai CEO, bạn hãy ra quyết định và học thông qua tương tác. <br>
+                        <span class="text-sm text-brand-orange block mt-2">💡 Mẹo: Nhấp vào các từ khóa có gạch chân nét đứt để mở Từ điển L&D.</span>
+                    </p>
+                    <button onclick="goToHub()" class="bg-gradient-to-r from-brand-orange to-[#e65100] text-white px-10 py-4 rounded-full font-bold text-xl uppercase tracking-widest hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,152,0,0.4)]">
+                        Bắt Đầu Mô Phỏng
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderHub() {
+            headerStats.classList.remove('hidden');
+            
+            if (state.completedPrinciples.length === gameData.length) {
+                renderEndScreen();
+                return;
+            }
+
+            let cardsHtml = gameData.map((principle, index) => {
+                const isCompleted = state.completedPrinciples.includes(principle.id);
+                const cardClass = isCompleted 
+                    ? `opacity-50 grayscale cursor-not-allowed border-gray-600 bg-gray-800` 
+                    : `cursor-pointer hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] border-${principle.borderColor.split('-')[1]}-${principle.borderColor.split('-')[2] || '500'}`;
+                
+                return `
+                    <div onclick="${isCompleted ? '' : `startPrinciple(${index})`}" class="glass-panel p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 ${cardClass} relative overflow-hidden group">
+                        ${isCompleted ? '<div class="absolute inset-0 flex items-center justify-center bg-black/60 z-10"><span class="text-2xl font-bold text-green-400 rotate-[-15deg] uppercase border-4 border-green-400 p-2 rounded">Hoàn thành</span></div>' : ''}
+                        <div class="${principle.color} mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                            ${principle.icon}
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1 uppercase tracking-wide">${principle.title}</h3>
+                        <p class="text-sm text-gray-400 font-light tracking-widest mb-4 uppercase">${principle.enTitle}</p>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light hidden md:block">
+                            ${principle.desc}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            appContainer.innerHTML = `
+                <div class="w-full max-w-6xl animate-fade-in flex flex-col items-center pb-20">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-8 uppercase tracking-widest text-center text-gray-200">
+                        Chọn Bộ Nguyên Tắc Cần Xử Lý
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full px-4">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function getComputedColor(colorClass) {
+            if(colorClass.includes('orange')) return '#FF9800';
+            if(colorClass.includes('blue')) return '#5C6BC0';
+            if(colorClass.includes('green')) return '#009688';
+            if(colorClass.includes('pink')) return '#ec4899';
+            return '#fff';
+        }
+
+        function renderScenario() {
+            const principle = gameData[state.currentPrincipleIndex];
+            const scenario = principle.scenarios[state.currentScenarioIndex];
+            const hexColor = getComputedColor(principle.color);
+
+            let optionsHtml = scenario.options.map((opt, idx) => `
+                <button onclick="handleAnswer(${opt.isCorrect}, ${idx})" class="option-card w-full text-left p-6 rounded-xl bg-[#1a237e] border border-brand-blue/30 text-white hover:text-white mb-4 relative overflow-hidden group">
+                    <div class="absolute left-0 top-0 bottom-0 w-2 ${principle.bgColor} opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="flex items-start gap-4">
+                        <span class="w-8 h-8 rounded-full border-2 border-gray-500 flex items-center justify-center shrink-0 font-bold group-hover:border-[${hexColor}] text-gray-400 group-hover:text-white transition-colors">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <p class="text-base md:text-lg font-light leading-relaxed tracking-wide pt-1">${opt.text}</p>
+                    </div>
+                </button>
+            `).join('');
+
+            appContainer.innerHTML = `
+                <div class="w-full max-w-4xl animate-slide-up pb-24">
+                    <!-- Progress Bar -->
+                    <div class="mb-8 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="${principle.color}">${principle.icon}</span>
+                            <h2 class="text-xl md:text-2xl font-bold uppercase tracking-widest" style="color: ${hexColor}">
+                                Nguyên tắc: ${principle.title}
+                            </h2>
+                        </div>
+                        <div class="text-sm text-gray-400 font-light tracking-widest uppercase border border-gray-600 px-4 py-1 rounded-full">
+                            Tình huống ${state.currentScenarioIndex + 1} / ${principle.scenarios.length}
+                        </div>
+                    </div>
+
+                    <!-- Context Card -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl mb-8 border-l-4" style="border-left-color: ${hexColor}">
+                        <h3 class="text-sm text-gray-400 uppercase tracking-widest mb-3">Bối cảnh kinh doanh</h3>
+                        <p class="text-lg md:text-xl font-normal leading-relaxed tracking-wide text-gray-100">
+                            ${scenario.context}
+                        </p>
+                    </div>
+
+                    <!-- Question & Options -->
+                    <h3 class="text-lg md:text-xl font-semibold mb-6 tracking-wide text-brand-orange uppercase">
+                        👉 ${scenario.question}
+                    </h3>
+                    <div id="options-container">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- GAME LOGIC ---
+
+        function goToHub() {
+            state.currentScreen = 'hub';
+            renderHub();
+        }
+
+        function startPrinciple(index) {
+            state.currentPrincipleIndex = index;
+            state.currentScenarioIndex = 0;
+            state.currentScreen = 'scenario';
+            renderScenario();
+        }
+
+        function handleAnswer(isCorrect, optionIdx) {
+            const principle = gameData[state.currentPrincipleIndex];
+            const scenario = principle.scenarios[state.currentScenarioIndex];
+            const selectedOption = scenario.options[optionIdx];
+
+            if (isCorrect) {
+                updateScore(100);
+            }
+
+            showFeedback(isCorrect, selectedOption.feedbackTitle, selectedOption.feedback);
+        }
+
+        function showFeedback(isCorrect, title, message) {
+            const modal = document.getElementById('feedback-modal');
+            const content = document.getElementById('feedback-content');
+            
+            const iconSvg = isCorrect 
+                ? `<svg class="w-20 h-20 text-brand-green mx-auto mb-4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`
+                : `<svg class="w-20 h-20 text-red-500 mx-auto mb-4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>`;
+
+            const titleColor = isCorrect ? 'text-brand-green' : 'text-red-500';
+            const borderColor = isCorrect ? 'border-t-brand-green' : 'border-t-red-500';
+
+            content.className = `glass-panel max-w-2xl w-full p-8 md:p-12 rounded-2xl border-t-4 ${borderColor} transform scale-95 transition-transform duration-300 text-center`;
+            
+            content.innerHTML = `
+                ${iconSvg}
+                <h2 class="text-3xl font-bold uppercase tracking-widest mb-4 ${titleColor}">${title}</h2>
+                <p class="text-lg md:text-xl font-light text-gray-200 leading-relaxed tracking-wide mb-8">
+                    ${message}
+                </p>
+                <button onclick="nextScenario()" class="bg-brand-blue hover:bg-[#4a56a0] text-white px-10 py-3 rounded-full font-bold uppercase tracking-widest transition-colors w-full md:w-auto">
+                    Tiếp tục
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function nextScenario() {
+            const principle = gameData[state.currentPrincipleIndex];
+            
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.add('hidden');
+            modal.classList.add('opacity-0');
+
+            if (state.currentScenarioIndex < principle.scenarios.length - 1) {
+                state.currentScenarioIndex++;
+                renderScenario();
+            } else {
+                state.completedPrinciples.push(principle.id);
+                goToHub();
+            }
+        }
+
+        function renderEndScreen() {
+            const maxScore = 800;
+            const percentage = (state.score / maxScore) * 100;
+            
+            let evaluation = "";
+            let medalColor = "";
+
+            if (percentage === 100) {
+                evaluation = "Chuyên Gia Thiết Kế Đãi Ngộ. Bạn đã làm chủ hoàn toàn 4 nguyên tắc và sẵn sàng cấu trúc lại hệ thống công ty!";
+                medalColor = "text-yellow-400";
+            } else if (percentage >= 75) {
+                evaluation = "Nhà Quản Lý Chiến Lược. Bạn có tư duy tốt nhưng cần cẩn trọng hơn với các rủi ro dòng tiền và đạo đức dài hạn.";
+                medalColor = "text-gray-300";
+            } else {
+                evaluation = "Bạn cần ôn tập lại. Hãy cẩn thận, các quyết định đãi ngộ sai lầm có thể làm phá sản công ty hoặc mất đi nhân tài cốt lõi.";
+                medalColor = "text-orange-700";
+            }
+
+            appContainer.innerHTML = `
+                <div class="glass-panel p-8 md:p-12 rounded-2xl max-w-3xl w-full text-center animate-fade-in border-t-4 border-t-brand-orange relative overflow-hidden pb-20">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-50 pointer-events-none"></div>
+                    
+                    <svg class="w-24 h-24 mx-auto mb-6 ${medalColor} animate-slide-up" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 19.93V2.93l7 3.11v4.96c0 4.54-2.8 8.65-7 9.93zM16 11c0-2.21-1.79-4-4-4S8 8.79 8 11s1.79 4 4 4 4-1.79 4-4zm-4 2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                    
+                    <h2 class="text-4xl font-bold mb-2 uppercase tracking-widest text-white">Báo Cáo Hoàn Thành</h2>
+                    <p class="text-lg text-gray-400 tracking-widest uppercase mb-8">Executive Summary</p>
+
+                    <div class="bg-[#12185b]/80 rounded-xl p-6 mb-8 border border-brand-blue/30">
+                        <p class="text-sm uppercase tracking-widest text-brand-orange mb-2">Điểm số Tổng quan</p>
+                        <p class="text-5xl font-bold text-white mb-4">${state.score} <span class="text-xl text-gray-500">/ 800</span></p>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mb-6">
+                            <div class="bg-gradient-to-r from-brand-orange to-brand-green h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                        <p class="text-xl font-light tracking-wide leading-relaxed text-gray-200">
+                            ${evaluation}
+                        </p>
+                    </div>
+
+                    <button onclick="location.reload()" class="bg-transparent border-2 border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest transition-all duration-300">
+                        Thử Thách Lại
+                    </button>
+                </div>
+            `;
+        }
+
+        // --- INIT ---
+        window.onload = () => {
+            buildGlossaryContent();
+            renderWelcome();
+        };
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

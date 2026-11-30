@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/nghe-thuat-ung-bien.html">
+<meta name="description" content="Luyện giao tiếp tùy biến theo từng kiểu người đối diện.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nghệ Thuật Ứng Biến - Giao Tiếp Tùy Biến | Build Talents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #312e81 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, .font-heading {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* 4 Styles Cards */
+        .style-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
+            border-radius: 12px;
+        }
+        
+        .style-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 8px; height: 100%;
+        }
+
+        .card-time::after { background-color: #f59e0b; } /* Amber */
+        .card-problem::after { background-color: #14b8a6; } /* Teal */
+        .card-emotion::after { background-color: #ec4899; } /* Pink */
+        .card-people::after { background-color: #6366f1; } /* Indigo */
+
+        .style-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        
+        @keyframes pulse-ring { 
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); } 
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } 
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } 
+        }
+        .animate-pulse-ring { animation: pulse-ring 2s infinite; }
+
+        #confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+        
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Level up arrow styling */
+        .level-up-gradient {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+        
+        /* Custom Scrollbar for Modal */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <canvas id="confetti"></canvas>
+
+    <!-- Header -->
+    <header class="w-full max-w-6xl flex justify-between items-center py-6 animate-fade-in">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold shadow-lg border border-white/20">
+                <i class="fa-solid fa-arrows-spin text-white"></i>
+            </div>
+            <div>
+                <h2 class="font-heading font-bold text-2xl tracking-wide gold-text uppercase">Build Talents</h2>
+                <p class="text-xs text-gray-400 font-heading tracking-widest uppercase">Nghệ Thuật Ứng Biến</p>
+            </div>
+        </div>
+        <div class="hidden sm:flex gap-4 text-sm font-heading tracking-wider">
+            <div class="glass-panel px-4 py-2 rounded-full text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-fire"></i> CHUỖI: <span id="streakDisplay" class="text-lg font-bold">0</span>
+            </div>
+            <div class="glass-panel px-4 py-2 rounded-full text-emerald-400 flex items-center gap-2">
+                <i class="fa-solid fa-star"></i> ĐIỂM: <span id="scoreDisplay" class="text-lg font-bold">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SCREEN 1: INTRO -->
+    <main id="introScreen" class="w-full max-w-4xl glass-panel rounded-3xl p-8 md:p-12 text-center mt-4 animate-fade-in">
+        <div class="inline-block px-4 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/50 text-indigo-300 font-heading tracking-widest uppercase mb-4 text-sm">
+            Nâng Cấp Bản Thân • Tùy Cơ Ứng Biến
+        </div>
+        <h1 class="text-5xl md:text-7xl font-heading font-bold mb-6 tracking-wide uppercase text-white">Tắc Kè Hoa <span class="gold-text">Giao Tiếp</span></h1>
+        
+        <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Biết mình là ai mới chỉ là một nửa chặng đường. Một nhà quản trị xuất chúng phải biết <strong>"thoát vai"</strong> khỏi bản năng của mình để chọn cách nói chuyện phù hợp nhất với <strong>Tình huống</strong> và <strong>Đối tượng</strong> người nghe.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 max-w-3xl mx-auto text-left">
+            <div class="bg-black/30 p-5 rounded-2xl border border-white/10">
+                <i class="fa-solid fa-crosshairs text-rose-400 text-2xl mb-2"></i>
+                <h4 class="font-heading font-bold text-lg text-white uppercase tracking-wider mb-1">Nhiệm vụ của bạn</h4>
+                <p class="text-sm text-gray-400">Đọc kỹ Bối cảnh & Đối tượng người nghe. Chọn xem bạn nên dùng Phong cách kể chuyện nào để đạt hiệu quả cao nhất.</p>
+            </div>
+            <div class="bg-black/30 p-5 rounded-2xl border border-white/10">
+                <i class="fa-solid fa-arrow-trend-up text-emerald-400 text-2xl mb-2"></i>
+                <h4 class="font-heading font-bold text-lg text-white uppercase tracking-wider mb-1">Mục tiêu phát triển</h4>
+                <p class="text-sm text-gray-400">Học cách "Shift Mindset". Biết cách kiềm chế điểm yếu của bản thân và vay mượn điểm mạnh của nhóm khác khi cần.</p>
+            </div>
+        </div>
+
+        <button onclick="startGame()" class="px-10 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-heading font-bold rounded-full text-xl uppercase tracking-wider shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all transform hover:scale-105">
+            VÀO THỰC CHIẾN <i class="fa-solid fa-bolt ml-2"></i>
+        </button>
+    </main>
+
+    <!-- SCREEN 2: GAME -->
+    <main id="gameScreen" class="w-full max-w-7xl hidden grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4">
+        
+        <!-- Left: Scenario Card -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+            
+            <div class="glass-panel rounded-3xl p-8 flex flex-col justify-center flex-grow relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+                
+                <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400">
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white uppercase tracking-wide">Tình Huống</h3>
+                    </div>
+                    <div class="text-sm text-gray-400 font-heading font-bold tracking-wider uppercase bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                        Case <span id="qCurrent" class="text-amber-400 text-lg">1</span>/<span id="qTotal">6</span>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mb-8">
+                    <p id="contextText" class="text-xl md:text-2xl font-medium text-gray-200 leading-relaxed mb-6">
+                        "Loading context..."
+                    </p>
+                    
+                    <!-- Target Audience Box -->
+                    <div class="bg-indigo-900/40 p-5 rounded-2xl border border-indigo-500/30 flex items-start gap-4">
+                        <div class="mt-1 animate-pulse-ring rounded-full w-4 h-4 bg-amber-500 flex-shrink-0"></div>
+                        <div>
+                            <h4 class="text-indigo-300 font-heading font-bold text-sm uppercase tracking-widest mb-1">Đối tượng giao tiếp</h4>
+                            <p id="targetAudienceText" class="text-white font-medium">Loading audience...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-auto text-sm text-gray-400 text-center font-heading tracking-wide uppercase bg-black/20 py-3 rounded-xl border border-white/5">
+                    Để giải quyết thành công, bạn phải dùng <strong class="text-white">phong cách kể chuyện nào</strong> bên phải? <i class="fa-solid fa-arrow-right ml-1 text-amber-400"></i>
+                </div>
+            </div>
+
+            <!-- Mobile Score -->
+            <div class="sm:hidden flex justify-between gap-4 text-sm font-heading font-bold tracking-wider">
+                <div class="glass-panel px-4 py-3 rounded-xl text-amber-400 flex-1 text-center">
+                    <i class="fa-solid fa-fire"></i> CHUỖI: <span id="streakDisplayMobile" class="text-lg">0</span>
+                </div>
+                <div class="glass-panel px-4 py-3 rounded-xl text-emerald-400 flex-1 text-center">
+                    <i class="fa-solid fa-star"></i> ĐIỂM: <span id="scoreDisplayMobile" class="text-lg">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: 4 Styles Options -->
+        <div class="lg:col-span-5 grid grid-cols-1 gap-4 content-center py-4">
+            <!-- Type 1 -->
+            <div onclick="checkAnswer('TIME')" class="style-card card-time p-5 flex items-center gap-4 group shadow-lg">
+                <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-heading font-bold text-amber-500 uppercase tracking-wider">Thời gian</h3>
+                    <p class="text-sm text-gray-600 font-bold uppercase tracking-wider mt-1">Timeline & Lớp lang</p>
+                </div>
+            </div>
+
+            <!-- Type 2 -->
+            <div onclick="checkAnswer('PROBLEM')" class="style-card card-problem p-5 flex items-center gap-4 group shadow-lg">
+                <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center text-teal-500 text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-heading font-bold text-teal-500 uppercase tracking-wider">Vấn đề</h3>
+                    <p class="text-sm text-gray-600 font-bold uppercase tracking-wider mt-1">Nguyên nhân & Số liệu</p>
+                </div>
+            </div>
+
+            <!-- Type 3 -->
+            <div onclick="checkAnswer('EMOTION')" class="style-card card-emotion p-5 flex items-center gap-4 group shadow-lg">
+                <div class="w-14 h-14 rounded-full bg-pink-100 flex items-center justify-center text-pink-500 text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-heading font-bold text-pink-500 uppercase tracking-wider">Cảm xúc</h3>
+                    <p class="text-sm text-gray-600 font-bold uppercase tracking-wider mt-1">Đồng cảm & Chữa lành</p>
+                </div>
+            </div>
+
+            <!-- Type 4 -->
+            <div onclick="checkAnswer('PEOPLE')" class="style-card card-people p-5 flex items-center gap-4 group shadow-lg">
+                <div class="w-14 h-14 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-500 text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-user-group"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-heading font-bold text-indigo-500 uppercase tracking-wider">Người</h3>
+                    <p class="text-sm text-gray-600 font-bold uppercase tracking-wider mt-1">Mối quan hệ & Ngoại giao</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCREEN 3: END GAME -->
+    <main id="endScreen" class="w-full max-w-4xl glass-panel rounded-3xl p-8 md:p-12 text-center mt-4 hidden">
+        <div class="w-24 h-24 mx-auto bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(99,102,241,0.5)]">
+            <i class="fa-solid fa-gem text-5xl text-white"></i>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mb-2 uppercase tracking-wide">Báo Cáo Năng Lực</h2>
+        <h3 class="text-2xl text-indigo-400 mb-8 font-heading font-bold uppercase tracking-widest" id="endTitle">Master of Adaptability</h3>
+        
+        <div class="grid grid-cols-2 gap-6 mb-8 max-w-md mx-auto">
+            <div class="bg-white/5 p-6 rounded-3xl border border-white/10">
+                <div class="text-sm text-gray-400 font-heading tracking-wider uppercase mb-2">Tổng điểm</div>
+                <div class="text-5xl font-heading font-bold text-white" id="finalScore">0</div>
+            </div>
+            <div class="bg-white/5 p-6 rounded-3xl border border-white/10">
+                <div class="text-sm text-gray-400 font-heading tracking-wider uppercase mb-2">Chuỗi cao nhất</div>
+                <div class="text-5xl font-heading font-bold text-white" id="finalStreak">0</div>
+            </div>
+        </div>
+
+        <div class="bg-indigo-900/40 p-8 rounded-3xl text-left border border-indigo-500/30 mb-8 relative">
+            <i class="fa-solid fa-quote-left absolute top-6 left-6 text-3xl text-indigo-400/20"></i>
+            <p class="text-gray-200 text-lg relative z-10 pl-8 leading-relaxed font-light">
+                "Khả năng vĩ đại nhất của con người không phải là thay đổi thế giới, mà là khả năng thay đổi chính mình để thích nghi. Khi bạn có thể vay mượn sự logic của Người Phân Tích, sự thấu cảm của Người Sống Sâu, tính kỷ luật của Người Tổ Chức... bạn sẽ trở thành một Lãnh Đạo toàn năng." <br><br>
+                <strong class="text-amber-400 font-heading text-xl uppercase tracking-wide">Rosie Đào Hạnh Giang</strong> - CEO Build Talents
+            </p>
+        </div>
+
+        <button onclick="location.reload()" class="px-10 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-bold uppercase tracking-wider rounded-full transition-all text-lg">
+            <i class="fa-solid fa-rotate-right mr-2"></i> Luyện Tập Lại
+        </button>
+    </main>
+
+    <!-- Feedback Modal: GROWTH & LEVEL UP DASHBOARD -->
+    <div id="feedbackModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md hidden flex-col items-center justify-center z-50 p-4 opacity-0 transition-opacity duration-300">
+        <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar glass-panel rounded-3xl transform scale-95 transition-transform duration-300 border border-white/10" id="modalContent">
+            
+            <div class="p-8 md:p-10">
+                <!-- Header of Modal -->
+                <div class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4 border-b border-white/10 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div id="feedbackIcon" class="w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-lg flex-shrink-0"></div>
+                        <div class="text-left">
+                            <h3 id="feedbackTitle" class="text-3xl font-bold font-heading uppercase tracking-wide">Chính xác!</h3>
+                            <p class="text-gray-400 text-sm mt-1" id="feedbackSubtitle">Tình huống này bắt buộc phải dùng phong cách này.</p>
+                        </div>
+                    </div>
+                    <div class="inline-block px-6 py-3 rounded-xl text-lg font-heading font-bold tracking-widest uppercase border border-white/20 shadow-inner" id="feedbackLevelName">
+                        CHỌN: NGƯỜI PHÂN TÍCH
+                    </div>
+                </div>
+
+                <!-- Explanation Box -->
+                <div class="bg-black/30 p-6 rounded-2xl border border-white/5 mb-8">
+                    <h4 class="font-heading font-bold uppercase text-amber-500 tracking-wider mb-2 flex items-center">
+                        <i class="fa-solid fa-lightbulb mr-2"></i> Tại sao lại chọn cách này?
+                    </h4>
+                    <p id="explanationText" class="text-gray-200 leading-relaxed"></p>
+                </div>
+
+                <!-- LEVEL UP SECTION -->
+                <div class="relative p-1 rounded-2xl level-up-gradient mb-8">
+                    <div class="bg-slate-900 rounded-xl p-6">
+                        <div class="flex items-center justify-center gap-3 mb-6">
+                            <i class="fa-solid fa-arrow-trend-up text-2xl text-transparent bg-clip-text level-up-gradient"></i>
+                            <h4 class="font-heading font-bold text-xl text-white uppercase tracking-widest text-center">Bí Kíp Chuyển Đổi (Shift Mindset)</h4>
+                            <i class="fa-solid fa-arrow-trend-up text-2xl text-transparent bg-clip-text level-up-gradient"></i>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="levelUpContent">
+                            <!-- Injected via JS based on selected correct style -->
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="nextQuestion()" id="nextBtn" class="w-full py-5 font-heading text-xl uppercase tracking-widest bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl shadow-lg transition-all">
+                    Tình huống tiếp theo <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CƠ SỞ DỮ LIỆU TÌNH HUỐNG VÀ ỨNG BIẾN ---
+        const db = [
+            {
+                context: "Công ty vừa trải qua một đợt sa thải nhân sự lớn (layoffs). Không khí văn phòng u ám, mọi người hoang mang, sợ hãi và mất động lực làm việc. Sếp yêu cầu bạn tổ chức một buổi họp toàn team để nói chuyện.",
+                audience: "Những nhân sự ở lại đang bị tổn thương tâm lý, hoang mang và nhạy cảm.",
+                correctStyle: "EMOTION",
+                styleName: "CẢM XÚC (Người Sống Sâu)",
+                color: "#ec4899", // Pink
+                explanation: "Trong lúc khủng hoảng tâm lý, con người KHÔNG THỂ tiếp thu số liệu logic hay kế hoạch tương lai. Họ cần được lắng nghe, thừa nhận nỗi đau và xoa dịu sự lo lắng trước. Chữa lành tâm lý là bước 1 trước khi bắt tay vào việc.",
+                levelUpTips: [
+                    { from: "Người TỔ CHỨC (Thời gian)", tip: "<strong class='text-amber-400'>Cất ngay Timeline đi.</strong> Đừng vội vạch ra kế hoạch ngày mai làm gì. Hãy dành thời gian ngồi xuống và hỏi: 'Anh/chị đang cảm thấy thế nào?'." },
+                    { from: "Người PHÂN TÍCH (Vấn đề)", tip: "<strong class='text-teal-400'>Dừng giải thích lý do số liệu.</strong> Đừng nói kiểu 'Công ty lỗ 30% nên bắt buộc phải cắt giảm'. Hãy nói: 'Tôi hiểu quyết định này mang lại sự hụt hẫng rất lớn cho mọi người'." }
+                ]
+            },
+            {
+                context: "Bạn phải thuyết trình kế hoạch kinh doanh trước Hội đồng Quản trị (Board of Directors) và các Nhà đầu tư cực kỳ sắc sảo để xin rót vốn 1 triệu USD. Họ rất ghét nghe kể lể dài dòng.",
+                audience: "Nhà đầu tư lý trí, quan tâm đến lợi nhuận, chi phí, rủi ro và các con số.",
+                correctStyle: "PROBLEM",
+                styleName: "VẤN ĐỀ (Người Phân Tích)",
+                color: "#14b8a6", // Teal
+                explanation: "Nhà đầu tư không đầu tư vào cảm xúc, họ đầu tư vào sự logic và tính khả thi. Bạn cần đi thẳng vào trọng tâm: Nỗi đau thị trường là gì? Giải pháp 3 bước là gì? CAC, LTV và điểm hòa vốn ở đâu?",
+                levelUpTips: [
+                    { from: "Người SỐNG SÂU (Cảm xúc)", tip: "<strong class='text-pink-400'>Kìm nén sự bay bổng.</strong> Thay vì nói 'Sản phẩm này là tâm huyết đời em, làm bằng tất cả đam mê', hãy chuyển thành 'Sản phẩm này giải quyết bài toán X cho tệp Y người dùng'." },
+                    { from: "Người KẾT NỐI (Mối quan hệ)", tip: "<strong class='text-indigo-400'>Tập trung vào Dữ liệu, không phải Con người.</strong> Họ không quan tâm team bạn chơi thân với nhau thế nào. Hãy dùng slide có biểu đồ, đánh số 1-2-3 rõ ràng." }
+                ]
+            },
+            {
+                context: "Bạn được giao bàn giao lại một dự án kỹ thuật cực kỳ phức tạp (nhiều giai đoạn, nhiều bên liên quan) cho một Giám đốc Vận hành (COO) mới nhậm chức. Ông ấy là người nổi tiếng khắt khe về quy trình.",
+                audience: "Người nguyên tắc, thích quy trình, sự trật tự và đo lường được rủi ro.",
+                correctStyle: "TIME",
+                styleName: "THỜI GIAN (Người Tổ Chức)",
+                color: "#f59e0b", // Amber
+                explanation: "Để làm việc với người nguyên tắc, bạn phải 'trình diễn' sự nguyên tắc. Cấu trúc trình bày theo dạng 'Quá khứ đã làm gì - Hiện tại vướng gì ở mốc nào - Tương lai ngày nào xong' sẽ khiến họ cảm thấy an tâm và tin tưởng hoàn toàn.",
+                levelUpTips: [
+                    { from: "Người SỐNG SÂU (Cảm xúc)", tip: "<strong class='text-pink-400'>Thay tính từ bằng Danh từ & Số lượng thời gian.</strong> Đừng nói 'Dự án này rất khó khăn và áp lực'. Hãy nói: 'Giai đoạn 1 đã xong vào ngày 15. Giai đoạn 2 đang trễ 3 ngày so với kế hoạch'." },
+                    { from: "Người KẾT NỐI (Mối quan hệ)", tip: "<strong class='text-indigo-400'>Bỏ qua chuyện buôn dưa lê.</strong> Đừng giải thích 'Bị trễ là do team A cãi nhau với team B'. Mở Gantt chart ra và chỉ rõ điểm ách tắc nằm ở mốc thời gian nào." }
+                ]
+            },
+            {
+                context: "Dự án quan trọng đang bị đình trệ hoàn toàn vì Trưởng phòng Marketing và Trưởng phòng Sales đang xảy ra mâu thuẫn cá nhân gay gắt, không ai chịu nhường ai và không thèm trao đổi email.",
+                audience: "Hai cá nhân có cái tôi cao đang trong tình trạng 'chiến tranh lạnh' và bế tắc giao tiếp.",
+                correctStyle: "PEOPLE",
+                styleName: "NGƯỜI (Người Kết Nối)",
+                color: "#6366f1", // Indigo
+                explanation: "Khi nút thắt nằm ở con người, mọi số liệu hay timeline đều vô nghĩa nếu mâu thuẫn cá nhân chưa được giải quyết. Bạn cần dùng sự khéo léo, kỹ năng ngoại giao để kết nối, thấu hiểu động cơ của từng bên và làm hòa giải viên.",
+                levelUpTips: [
+                    { from: "Người PHÂN TÍCH (Vấn đề)", tip: "<strong class='text-teal-400'>Bỏ tư duy Đúng/Sai.</strong> Đừng lôi bảng số liệu ra để chứng minh ai đúng ai sai toán học. Lúc này, 'Thái độ quan trọng hơn trình độ'. Hãy hẹn họ đi cà phê riêng từng người." },
+                    { from: "Người TỔ CHỨC (Thời gian)", tip: "<strong class='text-amber-400'>Uyển chuyển với kế hoạch.</strong> Đừng ép họ ký vào cam kết deadline lúc họ đang tức giận. Nhượng bộ về mặt thời gian để ưu tiên hàn gắn mối quan hệ làm việc trước." }
+                ]
+            },
+            {
+                context: "Khách hàng B2B lớn nhất của công ty gửi phàn nàn vì một lô hàng bị lỗi kỹ thuật. Họ yêu cầu họp gấp và muốn biết chính xác tại sao công ty bạn lại mắc sai lầm nghiệp dư này.",
+                audience: "Khách hàng đang tức giận, nhưng họ là doanh nghiệp lớn nên họ cần câu trả lời logic, khách quan.",
+                correctStyle: "PROBLEM",
+                styleName: "VẤN ĐỀ (Người Phân Tích)",
+                color: "#14b8a6", // Teal
+                explanation: "Trong xử lý sự cố B2B, xin lỗi suông là chưa đủ. Khách hàng cần xem bản RCA (Root Cause Analysis - Phân tích nguyên nhân gốc rễ) và phương án khắc phục phòng ngừa (CAPA).",
+                levelUpTips: [
+                    { from: "Người SỐNG SÂU (Cảm xúc)", tip: "<strong class='text-pink-400'>Đừng chỉ biết xin lỗi và than khóc.</strong> Thái độ thành khẩn là tốt, nhưng ngay sau đó phải cung cấp 3 gạch đầu dòng: Lỗi ở đâu, Hậu quả thế nào, Cách khắc phục dứt điểm là gì." },
+                    { from: "Người KẾT NỐI (Mối quan hệ)", tip: "<strong class='text-indigo-400'>Không đổ lỗi cho cá nhân cụ thể.</strong> Đừng báo cáo là 'Do cậu A bên em mới vào làm nên sơ suất'. Hãy báo cáo: 'Lỗ hổng nằm ở quy trình QC bước số 4 chưa có cơ chế check chéo'." }
+                ]
+            },
+            {
+                context: "Bạn đại diện công ty tham dự một buổi Gala tiệc tối (Networking Event) quy tụ toàn các CEO và đối tác lớn trong ngành. Mục tiêu là tìm kiếm đối tác chiến lược và xây dựng thương hiệu cá nhân.",
+                audience: "Giới thượng lưu, doanh nhân bận rộn trong một không gian mở, thư giãn và đề cao sự chân thành.",
+                correctStyle: "PEOPLE",
+                styleName: "NGƯỜI (Người Kết Nối)",
+                color: "#6366f1", // Indigo
+                explanation: "Ở các bữa tiệc networking, người ta không mua sản phẩm ngay, họ 'mua' mối quan hệ. Bắt chuyện bằng những điểm chung, khen ngợi thành tựu của họ, giới thiệu người này với người kia là chìa khóa mở ra các hợp đồng lớn sau này.",
+                levelUpTips: [
+                    { from: "Người PHÂN TÍCH (Vấn đề)", tip: "<strong class='text-teal-400'>Cất bài Pitching đi.</strong> Đừng vừa gặp ai đó ở quầy rượu đã tuôn một tràng về tính năng kỹ thuật và ROI của sản phẩm. Hãy hỏi về sở thích, quê quán, hoặc người quen chung." },
+                    { from: "Người TỔ CHỨC (Thời gian)", tip: "<strong class='text-amber-400'>Hãy thả lỏng.</strong> Không cần phải có một agenda (lịch trình) cứng nhắc cho cuộc trò chuyện. Hãy để dòng chảy giao tiếp tự nhiên đưa dẫn, hãy 'flow' theo cảm hứng của nhóm." }
+                ]
+            }
+        ];
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+
+        const screens = { intro: document.getElementById('introScreen'), game: document.getElementById('gameScreen'), end: document.getElementById('endScreen') };
+        const modal = document.getElementById('feedbackModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function startGame() {
+            questions = shuffle([...db]);
+            currentIdx = 0; score = 0; streak = 0; maxStreak = 0;
+            updateUI();
+            screens.intro.classList.add('hidden');
+            screens.game.classList.remove('hidden');
+            screens.game.classList.add('animate-fade-in');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentIdx];
+            document.getElementById('contextText').innerHTML = q.context;
+            document.getElementById('targetAudienceText').innerHTML = q.audience;
+            document.getElementById('qCurrent').innerText = currentIdx + 1;
+            document.getElementById('qTotal').innerText = questions.length;
+            
+            const qElement = document.getElementById('contextText');
+            qElement.parentElement.classList.remove('animate-fade-in');
+            void qElement.offsetWidth;
+            qElement.parentElement.classList.add('animate-fade-in');
+        }
+
+        function checkAnswer(selectedType) {
+            const q = questions[currentIdx];
+            const isCorrect = selectedType === q.correctStyle;
+
+            if (isCorrect) {
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                score += 100 + (streak * 20);
+                fireConfetti();
+            } else { streak = 0; }
+            
+            updateUI();
+            showFeedback(isCorrect, selectedType, q);
+        }
+
+        function showFeedback(isCorrect, selectedType, q) {
+            const iconWrap = document.getElementById('feedbackIcon');
+            const title = document.getElementById('feedbackTitle');
+            const subtitle = document.getElementById('feedbackSubtitle');
+            const levelTag = document.getElementById('feedbackLevelName');
+            const explanation = document.getElementById('explanationText');
+            const levelUpContainer = document.getElementById('levelUpContent');
+            const btn = document.getElementById('nextBtn');
+
+            // Force display the CORRECT logic to learn
+            levelTag.innerText = `CẦN CHỌN: ${q.styleName}`;
+            levelTag.style.backgroundColor = q.color;
+            levelTag.style.color = '#fff';
+
+            if (isCorrect) {
+                iconWrap.innerHTML = '<i class="fa-solid fa-check text-white"></i>';
+                iconWrap.className = 'w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(16,185,129,0.5)] bg-emerald-500 flex-shrink-0';
+                title.innerText = streak > 2 ? `ỨNG BIẾN ĐỈNH CAO! (x${streak})` : 'CHÍNH XÁC!';
+                title.className = 'text-3xl font-bold font-heading uppercase tracking-wide text-emerald-400';
+                subtitle.innerHTML = 'Bạn đã đọc vị đúng bối cảnh và chọn sai số rất chuẩn.';
+                btn.className = 'w-full py-5 font-heading text-xl uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-2xl shadow-lg transition-all mt-4';
+                btn.innerHTML = currentIdx === questions.length - 1 ? 'XEM BÁO CÁO NĂNG LỰC <i class="fa-solid fa-chart-pie ml-2"></i>' : 'Tình huống tiếp theo <i class="fa-solid fa-arrow-right ml-2"></i>';
+            } else {
+                iconWrap.innerHTML = '<i class="fa-solid fa-xmark text-white"></i>';
+                iconWrap.className = 'w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(244,63,94,0.5)] bg-rose-500 flex-shrink-0';
+                title.innerText = 'LẠC QUẺ RỒI!';
+                title.className = 'text-3xl font-bold font-heading uppercase tracking-wide text-rose-400';
+                subtitle.innerHTML = `Cách kể chuyện bạn chọn sẽ phản tác dụng với đối tượng này. Cần dùng phong cách ${q.styleName}!`;
+                btn.className = 'w-full py-5 font-heading text-xl uppercase tracking-widest bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl shadow-lg transition-all mt-4';
+                btn.innerHTML = currentIdx === questions.length - 1 ? 'XEM BÁO CÁO NĂNG LỰC <i class="fa-solid fa-chart-pie ml-2"></i>' : 'Đã hiểu bài học <i class="fa-solid fa-check ml-2"></i>';
+            }
+
+            explanation.innerHTML = q.explanation;
+
+            // Render Level Up tips
+            let tipsHtml = '';
+            q.levelUpTips.forEach(tipObj => {
+                tipsHtml += `
+                    <div class="bg-black/40 border border-white/5 rounded-xl p-4">
+                        <div class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-bold">Nếu bạn là: ${tipObj.from}</div>
+                        <p class="text-sm text-gray-300 leading-relaxed"><i class="fa-solid fa-turn-up text-indigo-400 mr-2"></i>${tipObj.tip}</p>
+                    </div>
+                `;
+            });
+            levelUpContainer.innerHTML = tipsHtml;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function nextQuestion() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                currentIdx++;
+                if (currentIdx < questions.length) {
+                    loadQuestion();
+                } else {
+                    showEndScreen();
+                }
+            }, 300);
+        }
+
+        function updateUI() {
+            document.getElementById('scoreDisplay').innerText = score;
+            document.getElementById('scoreDisplayMobile').innerText = score;
+            const streakEls = [document.getElementById('streakDisplay'), document.getElementById('streakDisplayMobile')];
+            streakEls.forEach(el => {
+                el.innerText = streak;
+                if (streak > 2) {
+                    el.parentElement.classList.add('text-rose-400', 'animate-pop');
+                    el.parentElement.classList.remove('text-amber-400');
+                    setTimeout(() => el.parentElement.classList.remove('animate-pop'), 300);
+                } else {
+                    el.parentElement.classList.remove('text-rose-400');
+                    el.parentElement.classList.add('text-amber-400');
+                }
+            });
+        }
+
+        function showEndScreen() {
+            screens.game.classList.add('hidden');
+            screens.end.classList.remove('hidden');
+            screens.end.classList.add('animate-fade-in');
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('finalStreak').innerText = maxStreak;
+            const titleEl = document.getElementById('endTitle');
+            if (score > 600) {
+                titleEl.innerText = "TẮC KÈ HOA LÃNH ĐẠO (MASTER CHAMELEON)";
+                titleEl.className = "text-3xl text-emerald-400 mb-8 font-heading font-bold uppercase tracking-widest";
+                fireConfetti(true);
+            } else if (score > 300) {
+                titleEl.innerText = "QUẢN LÝ LINH HOẠT (ADAPTABLE LEADER)";
+                titleEl.className = "text-3xl text-amber-400 mb-8 font-heading font-bold uppercase tracking-widest";
+            } else {
+                titleEl.innerText = "NGƯỜI ĐANG LUYỆN TẬP (ACTION LEARNER)";
+                titleEl.className = "text-3xl text-indigo-400 mb-8 font-heading font-bold uppercase tracking-widest";
+            }
+        }
+
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        function fireConfetti(intensive = false) {
+            const count = intensive ? 250 : 60;
+            const colors = ['#f59e0b', '#14b8a6', '#ec4899', '#6366f1', '#eab308'];
+            for(let i=0; i<count; i++) {
+                particles.push({
+                    x: canvas.width / 2, y: canvas.height / 2 + 100, r: Math.random() * 8 + 2,
+                    dx: Math.random() * 12 - 6, dy: Math.random() * -12 - 6,
+                    color: colors[Math.floor(Math.random() * colors.length)], life: 1, decay: Math.random() * 0.02 + 0.015
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color + Math.floor(p.life * 255).toString(16).padStart(2, '0'); ctx.fill();
+                p.x += p.dx; p.y += p.dy; p.dy += 0.4; p.life -= p.decay;
+                if(p.life <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

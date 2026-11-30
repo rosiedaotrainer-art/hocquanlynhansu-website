@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/sang-loc-cv-ai.html">
+<meta name="description" content="Dán JD và CV, AI chấm mức độ phù hợp và gợi ý câu hỏi phỏng vấn. Cần khóa Google AI Studio miễn phí của anh/chị.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Talent Strategy AI — công cụ sàng lọc & thẩm định ứng viên bằng AI của Build Talents.">
+    <meta name="color-scheme" content="light only">
+    <title>Talent Strategy AI - Build Talents</title>
+    <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF9800',
+                            teal: '#009688',
+                            blue: '#5C6BC0',
+                            navy: '#1a237e',
+                            gold: '#FFD700',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof pdfjsLib !== 'undefined') {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+        });
+    </script>
+    
+    <style>
+        body { background-color: #f0f2f5; }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FF9800;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e0e0e0; }
+        ::-webkit-scrollbar-thumb { background: #1a237e; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF9800; }
+        .gauge-circle {
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 0.3s ease-out; }
+        .modal-exit { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.95); transition: all 0.2s ease-in; }
+        @media print {
+            body { height: auto; overflow: visible; background: white; }
+            nav, .left-panel, .footer-action, .placeholder-state, .print-hidden, #guideModal, #helpModal { display: none !important; }
+            .right-panel { width: 100% !important; overflow: visible !important; }
+            .result-container { display: block !important; overflow: visible !important; padding: 0 !important; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen lg:h-screen flex flex-col overflow-y-auto lg:overflow-hidden font-sans relative">
+
+    <div id="guideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/90 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl overflow-hidden transform transition-all border border-brand-gold/30">
+            <div class="bg-brand-navy p-6 flex justify-between items-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-brand-blue/10"></div>
+                <h3 class="text-white text-xl font-bold uppercase tracking-wider relative z-10"><i class="fa-solid fa-key text-brand-orange mr-2"></i> Kích hoạt Hệ thống</h3>
+                <button onclick="toggleGuide()" aria-label="Đóng" class="text-white/70 hover:text-white transition relative z-10"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div class="p-8">
+                <div class="space-y-6">
+                    <div class="flex gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-lg shrink-0 group-hover:bg-brand-orange transition-colors">1</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg uppercase">Truy cập Google AI Studio</h4>
+                            <p class="text-gray-600 font-light mt-1">Truy cập <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-brand-orange hover:underline font-medium">aistudio.google.com</a> & đăng nhập.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-lg shrink-0 group-hover:bg-brand-orange transition-colors">2</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg uppercase">Tạo API Key</h4>
+                            <p class="text-gray-600 font-light mt-1">Nhấn nút <span class="bg-gray-100 px-2 py-0.5 rounded text-sm font-bold border border-gray-300">Create API key</span> màu xanh.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-lg shrink-0 group-hover:bg-brand-orange transition-colors">3</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg uppercase">Kích hoạt</h4>
+                            <p class="text-gray-600 font-light mt-1">Copy mã <code>AIzaSy...</code> và dán vào thanh công cụ phía trên.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-100 flex justify-end">
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="bg-brand-orange hover:bg-orange-600 text-white px-6 py-2 rounded font-bold uppercase tracking-wider transition shadow-lg mr-3 flex items-center gap-2">
+                        Lấy Key Ngay <i class="fa-solid fa-external-link-alt text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/90 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl overflow-hidden transform transition-all border border-brand-gold/30 flex flex-col max-h-[90vh]">
+            <div class="bg-brand-navy p-6 flex justify-between items-center relative overflow-hidden shrink-0">
+                <div class="absolute inset-0 bg-brand-blue/10"></div>
+                <h3 class="text-white text-xl font-bold uppercase tracking-wider relative z-10"><i class="fa-solid fa-circle-info text-brand-orange mr-2"></i> Hướng dẫn sử dụng</h3>
+                <button onclick="toggleHelp()" aria-label="Đóng" class="text-white/70 hover:text-white transition relative z-10"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div class="p-8 overflow-y-auto custom-scrollbar space-y-7">
+
+                <div>
+                    <h4 class="font-bold text-brand-navy text-base uppercase tracking-wide flex items-center gap-2 mb-2"><i class="fa-solid fa-wand-magic-sparkles text-brand-teal"></i> Ứng dụng này làm gì?</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">Sàng lọc & thẩm định ứng viên bằng AI: dán Mô tả công việc (JD) và Hồ sơ (CV), hệ thống chấm điểm mức độ phù hợp, phân tích điểm mạnh/yếu, cảnh báo rủi ro và gợi ý câu hỏi phỏng vấn — kèm báo cáo có logo để xuất PDF gửi khách.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-brand-navy text-base uppercase tracking-wide flex items-center gap-2 mb-3"><i class="fa-solid fa-list-ol text-brand-teal"></i> 3 bước sử dụng</h4>
+                    <div class="space-y-3">
+                        <div class="flex gap-3"><span class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0">1</span><p class="text-gray-600 font-light pt-0.5">Nhập <b class="font-semibold text-brand-navy">API Key</b> vào thanh trên cùng (bấm nút <i class="fa-solid fa-circle-question text-brand-orange"></i> để lấy key miễn phí).</p></div>
+                        <div class="flex gap-3"><span class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0">2</span><p class="text-gray-600 font-light pt-0.5">Dán <b class="font-semibold text-brand-navy">JD</b> và <b class="font-semibold text-brand-navy">CV</b>, hoặc bấm <b class="font-semibold text-brand-navy">Tải Tư Liệu</b> để nạp file (PDF, DOCX, TXT).</p></div>
+                        <div class="flex gap-3"><span class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0">3</span><p class="text-gray-600 font-light pt-0.5">Bấm <b class="font-semibold text-brand-navy">Kích hoạt Phân tích</b>. Xuất báo cáo PDF bằng nút <b class="font-semibold text-brand-navy">Report</b> góc trên phải.</p></div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-teal/5 border-l-4 border-brand-teal p-4 rounded-r">
+                    <h4 class="font-bold text-brand-navy text-base uppercase tracking-wide flex items-center gap-2 mb-2"><i class="fa-solid fa-lock text-brand-teal"></i> Quyền riêng tư</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">API Key và nội dung JD/CV <b class="font-semibold text-brand-navy">không được lưu trên bất kỳ máy chủ nào</b>. Chúng chỉ nằm trên trình duyệt của bạn và được gửi trực tiếp tới Google Gemini để phân tích. Mỗi người dùng dùng API Key riêng của mình.</p>
+                    <p class="text-gray-600 font-light leading-relaxed mt-3"><b class="font-semibold text-brand-navy">Dữ liệu cá nhân của ứng viên:</b> Với API Key gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện dịch vụ. Nên có sự đồng thuận của ứng viên, cân nhắc <b>ẩn danh CV</b> (bỏ tên/số điện thoại/CCCD) trước khi phân tích, hoặc dùng API Key trả phí có điều khoản không dùng dữ liệu để huấn luyện — phù hợp Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-brand-navy text-base uppercase tracking-wide flex items-center gap-2 mb-2"><i class="fa-solid fa-rotate text-brand-teal"></i> Tự động cập nhật</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">App tự chọn phiên bản model AI (Gemini Flash) mới nhất mà API Key của bạn có quyền dùng — không cần cài đặt hay cập nhật thủ công.</p>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-brand-orange p-4 rounded-r">
+                    <h4 class="font-bold text-brand-navy text-base uppercase tracking-wide flex items-center gap-2 mb-2"><i class="fa-solid fa-triangle-exclamation text-brand-orange"></i> Lưu ý quan trọng</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">Kết quả do AI tạo ra chỉ mang tính <b class="font-semibold text-brand-navy">tham khảo</b>, hỗ trợ ra quyết định. Quyết định tuyển dụng cuối cùng luôn thuộc về chuyên gia nhân sự.</p>
+                </div>
+
+            </div>
+            <div class="p-6 border-t border-gray-100 flex justify-between items-center shrink-0 bg-gray-50">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-brand-orange hover:underline font-semibold text-sm flex items-center gap-2">Lấy API Key miễn phí <i class="fa-solid fa-external-link-alt text-xs"></i></a>
+                <button onclick="toggleHelp()" class="bg-brand-navy hover:bg-brand-orange text-white px-6 py-2 rounded font-bold uppercase tracking-wider transition shadow-lg">Bắt đầu</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bg-brand-navy text-white px-6 py-4 flex flex-wrap justify-between items-center gap-y-3 shrink-0 shadow-lg z-30 border-b border-brand-blue/30 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-full bg-gradient-to-l from-brand-blue/20 to-transparent pointer-events-none"></div>
+        <div class="flex items-center gap-4 relative z-10">
+            <div class="bg-white rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)] h-14 px-3 py-1.5">
+                <img src="data:image/jpeg;base64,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" alt="Build Talents" class="h-full w-auto object-contain" />
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-widest uppercase">Talent Strategy <span class="text-brand-orange">AI</span></h1>
+                <p class="text-[10px] font-bold text-brand-teal tracking-[0.3em] uppercase">Platinum Edition</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center bg-brand-navy/80 rounded-full px-5 py-2 border border-brand-blue/50 focus-within:ring-2 focus-within:ring-brand-orange transition-all w-full lg:max-w-lg mx-0 lg:mx-6 order-last lg:order-none shadow-inner backdrop-blur-md">
+            <i class="fa-solid fa-fingerprint text-brand-teal mr-3 text-lg"></i>
+            <input type="password" id="apiKey" aria-label="API Key" autocomplete="off" spellcheck="false"
+                class="bg-transparent border-none outline-none text-sm w-full text-white placeholder-gray-400 font-light tracking-wide"
+                placeholder="NHẬP MÃ ĐỊNH DANH (API KEY)...">
+            <button onclick="toggleGuide()" class="text-brand-orange hover:text-white transition-colors ml-2 animate-pulse" title="Hướng dẫn">
+                <i class="fa-solid fa-circle-question text-lg"></i>
+            </button>
+        </div>
+        
+        <div class="flex gap-3">
+             <button onclick="toggleHelp()" class="text-sm font-bold text-white/80 hover:text-white uppercase tracking-wider px-4 py-1.5 border border-white/20 hover:border-white rounded transition">
+                <i class="fa-solid fa-circle-info mr-2"></i> Hướng dẫn
+            </button>
+             <button onclick="window.print()" class="text-sm font-bold text-white/80 hover:text-white uppercase tracking-wider px-4 py-1.5 border border-white/20 hover:border-white rounded transition">
+                <i class="fa-solid fa-print mr-2"></i> Report
+            </button>
+        </div>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row flex-1 lg:overflow-hidden relative">
+        
+        <div class="left-panel w-full lg:w-1/3 lg:min-w-[400px] bg-white border-b lg:border-b-0 lg:border-r border-gray-200 flex flex-col shadow-2xl z-20">
+            <div class="bg-gray-50 px-6 py-5 border-b border-gray-200">
+                <h2 class="text-brand-navy font-bold text-lg uppercase flex items-center gap-2 tracking-wide">
+                    <i class="fa-solid fa-database text-brand-teal"></i> Cấu trúc Tư liệu
+                </h2>
+                <p class="text-xs text-gray-500 font-light mt-1">Thiết lập tham số cho trợ lý AI phân tích</p>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1 space-y-8 custom-scrollbar bg-white">
+                
+                <div class="space-y-3 group">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-bold text-gray-400 uppercase tracking-[0.1em] group-hover:text-brand-navy transition-colors">
+                            <i class="fa-solid fa-crosshairs mr-1"></i> Mục tiêu (JD)
+                        </label>
+                        <button onclick="fillSampleJD()" class="text-[10px] text-brand-teal border border-brand-teal px-2 py-0.5 rounded hover:bg-brand-teal hover:text-white transition uppercase font-bold">Mẫu Thử</button>
+                    </div>
+                    <div class="relative group-hover:shadow-lg transition-shadow rounded-lg">
+                        <textarea id="jdInput" class="w-full h-40 p-4 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:bg-white focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition resize-none placeholder-gray-400 leading-relaxed font-light" placeholder="Đưa tư liệu JD vào khu vực này..."></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-3 flex-1 flex flex-col group">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-bold text-gray-400 uppercase tracking-[0.1em] group-hover:text-brand-navy transition-colors">
+                            <i class="fa-solid fa-user-astronaut mr-1"></i> Hồ sơ (CV)
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="file" id="fileUpload" class="hidden" accept=".pdf,.docx,.txt">
+                            <button onclick="document.getElementById('fileUpload').click()" class="text-[10px] bg-brand-navy text-white px-3 py-1 rounded hover:bg-brand-blue transition uppercase font-bold shadow-sm flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Tải Tư Liệu
+                            </button>
+                            <button onclick="fillSampleCV()" class="text-[10px] text-brand-teal border border-brand-teal px-2 py-0.5 rounded hover:bg-brand-teal hover:text-white transition uppercase font-bold">Mẫu Thử</button>
+                        </div>
+                    </div>
+                    <div class="relative flex-1 min-h-[250px] group-hover:shadow-lg transition-shadow rounded-lg">
+                        <textarea id="cvInput" class="w-full h-full p-4 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:bg-white focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition resize-none placeholder-gray-400 leading-relaxed font-light" placeholder="Chi tiết tư liệu CV sẽ hiển thị tại đây..."></textarea>
+                        
+                        <div id="fileLoader" class="hidden absolute inset-0 bg-white/95 z-10 flex flex-col items-center justify-center rounded-lg border border-brand-teal/20 backdrop-blur-sm">
+                            <div class="loader mb-3"></div>
+                            <span class="text-xs font-bold text-brand-navy animate-pulse tracking-widest" id="fileNameDisplay">ĐANG QUÉT TƯ LIỆU...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-200 bg-gray-50 footer-action">
+                <button onclick="analyzeCV()" id="analyzeBtn" class="w-full bg-gradient-to-r from-brand-navy to-brand-blue hover:from-brand-orange hover:to-orange-600 text-white font-bold text-lg py-4 rounded shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex justify-center items-center gap-3 uppercase tracking-[0.1em]">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Kích hoạt Phân tích</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="right-panel flex-1 bg-gray-100 relative overflow-visible lg:overflow-hidden flex flex-col min-h-[85vh] lg:min-h-0">
+            
+            <div id="placeholderState" class="placeholder-state absolute inset-0 flex flex-col items-center justify-center text-gray-500 px-8">
+                <div class="w-24 h-24 border-4 border-gray-200 rounded-full flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-chart-pie text-4xl text-gray-300"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-brand-navy uppercase tracking-widest">Trung tâm Chỉ huy</h3>
+                <p class="text-sm font-light mt-2 tracking-wide text-gray-400">Nạp tư liệu bên trái để xuất báo cáo thẩm định</p>
+
+                <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-100 p-6 max-w-md w-full">
+                    <div class="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4 text-center">Bắt đầu nhanh</div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xs shrink-0">1</span><span class="font-light text-gray-600 pt-0.5">Nhập API Key (bấm <i class="fa-solid fa-circle-question text-brand-orange"></i> trên thanh để lấy miễn phí)</span></div>
+                        <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xs shrink-0">2</span><span class="font-light text-gray-600 pt-0.5">Dán hoặc tải JD & CV (PDF, DOCX, TXT)</span></div>
+                        <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xs shrink-0">3</span><span class="font-light text-gray-600 pt-0.5">Bấm "Kích hoạt Phân tích"</span></div>
+                    </div>
+                    <button onclick="toggleHelp()" class="mt-5 w-full text-brand-teal border border-brand-teal hover:bg-brand-teal hover:text-white transition rounded py-2 text-xs font-bold uppercase tracking-wider">Xem hướng dẫn đầy đủ</button>
+                    <p class="mt-4 text-[11px] text-gray-400 font-light text-center leading-relaxed"><i class="fa-solid fa-lock mr-1"></i> API Key & dữ liệu không được lưu ở đâu — chỉ gửi trực tiếp tới Google. Nên ẩn danh CV & có đồng thuận của ứng viên.</p>
+                </div>
+            </div>
+
+            <div id="loadingOverlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-md z-50 flex flex-col items-center justify-center">
+                <div class="relative">
+                    <div class="w-24 h-24 border-t-4 border-b-4 border-brand-navy rounded-full animate-spin"></div>
+                    <div class="w-16 h-16 border-l-4 border-r-4 border-brand-orange rounded-full animate-spin absolute top-4 left-4" style="animation-direction: reverse; animation-duration: 2s;"></div>
+                    <i class="fa-solid fa-brain absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-brand-teal text-2xl animate-pulse"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-brand-navy uppercase tracking-wide mt-8">Đang Thẩm định Chuyên sâu</h3>
+                <p class="text-gray-500 font-light mt-2 text-sm tracking-widest">Kết nối tư liệu • Dự báo tác động</p>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden flex-1 overflow-visible lg:overflow-y-auto p-4 md:p-6 lg:p-10 custom-scrollbar scroll-smooth">
+
+                <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-gray-200">
+                    <img src="data:image/jpeg;base64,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" alt="Build Talents" class="h-12 w-auto object-contain" />
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-brand-navy uppercase tracking-widest">Báo cáo Thẩm định Ứng viên</div>
+                        <div class="text-[11px] text-gray-400 font-light" id="reportDate"></div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg border-t-4 border-brand-orange p-8 mb-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-brand-navy/5 to-transparent rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 items-start justify-between relative z-10">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <h2 id="rName" class="text-5xl font-bold text-brand-navy uppercase tracking-tight">Candidate Name</h2>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 mb-4">
+                                <span id="rSeniority" class="px-3 py-1 text-xs font-bold bg-brand-navy text-white uppercase tracking-wider rounded-sm">Senior Level</span>
+                                <span id="rArchetype" class="px-3 py-1 text-xs font-bold border border-brand-teal text-brand-teal uppercase tracking-wider rounded-sm">The Visionary</span>
+                                <span id="rConfidence" class="px-3 py-1 text-xs font-bold border border-gray-300 text-gray-500 uppercase tracking-wider rounded-sm">Độ tin cậy: --</span>
+                            </div>
+                            <p id="rOneLiner" class="text-gray-600 text-xl font-light italic border-l-4 border-brand-orange pl-6 py-2">"Một câu tóm tắt đắt giá về ứng viên..."</p>
+                        </div>
+                        
+                        <div class="flex items-center gap-10">
+                             <div class="flex flex-col items-center">
+                                <div class="relative w-32 h-32">
+                                    <svg class="w-full h-full transform -rotate-90 drop-shadow-xl">
+                                        <circle cx="64" cy="64" r="58" stroke="#f1f5f9" stroke-width="8" fill="transparent" />
+                                        <circle id="scoreCircle" cx="64" cy="64" r="58" stroke="#009688" stroke-width="8" fill="transparent" class="gauge-circle" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" />
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span id="rScore" class="text-4xl font-bold text-brand-navy">--</span>
+                                        <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest text-center leading-tight">Tín hiệu<br>Sàng lọc</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-right">
+                                <div class="text-xs text-gray-400 uppercase font-bold mb-2 tracking-widest">Khuyến nghị</div>
+                                <div id="rStatus" class="px-8 py-3 rounded font-bold text-white bg-gray-400 shadow-lg text-2xl uppercase tracking-widest inline-block">
+                                    ---
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-brand-orange/30 rounded-lg px-6 py-3 mb-8 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-brand-orange mt-0.5"></i>
+                    <p class="text-sm text-gray-600 font-light">Đây là <b class="font-semibold text-brand-navy">tín hiệu sàng lọc dựa trên bằng chứng trong CV</b> — hỗ trợ chứ không thay thế quyết định của chuyên gia tuyển dụng. Mọi nhận định cần được kiểm chứng khi phỏng vấn.</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-8 mb-8">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-6 flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-brand-teal"></i> Đối chiếu Tiêu chí JD</h4>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2 text-brand-navy"><i class="fa-solid fa-star"></i><span class="font-bold uppercase text-sm">Bắt buộc (Must-have)</span></div>
+                            <div id="mustHaveList"></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-2 text-brand-teal"><i class="fa-regular fa-star"></i><span class="font-bold uppercase text-sm">Ưu tiên (Nice-to-have)</span></div>
+                            <div id="niceHaveList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    
+                    <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center relative">
+                        <h4 class="absolute top-4 left-6 text-xs font-bold text-gray-400 uppercase tracking-widest">Bản đồ Năng lực</h4>
+                        <div class="w-full h-[300px] flex items-center justify-center">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex flex-col">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-6">Phân tách Từ khóa (Skill Gap Analysis)</h4>
+                        
+                        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <div class="flex items-center gap-2 mb-4 text-brand-teal">
+                                    <i class="fa-solid fa-link"></i>
+                                    <span class="font-bold uppercase text-sm">Điểm Khớp (Matched)</span>
+                                </div>
+                                <div id="matchedKeywords" class="flex flex-wrap gap-2 content-start"></div>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                <div class="flex items-center gap-2 mb-4 text-brand-orange">
+                                    <i class="fa-solid fa-link-slash"></i>
+                                    <span class="font-bold uppercase text-sm">Điểm Khuyết (Missing)</span>
+                                </div>
+                                <div id="missingKeywords" class="flex flex-wrap gap-2 content-start"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-white p-8 rounded-lg shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-brand-teal"></div>
+                        <h3 class="font-bold text-2xl text-brand-navy mb-6 flex items-center gap-3 uppercase">
+                            <i class="fa-solid fa-gem text-brand-teal text-xl"></i> Lợi thế Cạnh tranh
+                        </h3>
+                        <ul id="rStrengths" class="space-y-4"></ul>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-brand-orange"></div>
+                        <h3 class="font-bold text-2xl text-brand-navy mb-6 flex items-center gap-3 uppercase">
+                            <i class="fa-solid fa-shield-halved text-brand-orange text-xl"></i> Cần làm rõ & Rủi ro
+                        </h3>
+                        <ul id="rWeaknesses" class="space-y-4"></ul>
+                        
+                        <div id="redFlagsContainer" class="hidden mt-6 p-5 bg-red-50 border-l-4 border-red-500">
+                            <h4 class="text-sm font-bold text-red-800 uppercase mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation animate-pulse"></i> Cảnh báo Đỏ
+                            </h4>
+                            <ul id="rRedFlags" class="space-y-2 text-sm text-red-800 font-medium ml-4 list-disc marker:text-red-500"></ul>
+                        </div>
+
+                        <div id="missingEvidenceContainer" class="hidden mt-6 p-5 bg-blue-50 border-l-4 border-brand-blue rounded-r">
+                            <h4 class="text-sm font-bold text-brand-navy uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-circle-question"></i> Thiếu bằng chứng — cần hỏi khi phỏng vấn</h4>
+                            <ul id="rMissingEvidence" class="space-y-2 text-sm text-gray-600 font-light ml-4 list-disc marker:text-brand-blue"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-navy text-white p-10 rounded-lg shadow-xl mb-8 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-[150px] text-white/5 font-serif font-bold italic leading-none">"</div>
+                    <h3 class="font-bold text-sm text-brand-orange mb-4 uppercase tracking-[0.2em] flex items-center gap-2">
+                        <span class="w-8 h-0.5 bg-brand-orange"></span> Insight Chuyên gia
+                    </h3>
+                    <p id="rReasoning" class="text-gray-100 leading-relaxed text-justify font-light text-xl tracking-wide relative z-10"></p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 mb-8 print-hidden">
+                    <h3 class="font-bold text-xl text-center text-brand-navy uppercase tracking-widest mb-8">
+                        <span class="border-b-2 border-brand-orange pb-2">Định hướng Phỏng vấn</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-brand-navy text-white w-6 h-6 rounded flex items-center justify-center text-xs font-bold">Q</span>
+                                <span class="text-sm font-bold text-brand-navy uppercase tracking-wider">Thẩm định Chuyên môn</span>
+                            </div>
+                            <ul id="rTechQuestions" class="space-y-4"></ul>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-brand-teal text-white w-6 h-6 rounded flex items-center justify-center text-xs font-bold">Q</span>
+                                <span class="text-sm font-bold text-brand-teal uppercase tracking-wider">Thẩm định Tư duy</span>
+                            </div>
+                            <ul id="rBehaviorQuestions" class="space-y-4"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-gray-400 font-light leading-relaxed border-t border-gray-200 pt-6 mb-4">
+                    <p class="mb-1"><b class="font-semibold text-gray-500">Nguyên tắc đánh giá:</b> Kết quả dựa trên bằng chứng liên quan trực tiếp tới công việc trong CV. Hệ thống được yêu cầu bỏ qua giới tính, tuổi, tình trạng hôn nhân/gia đình, quê quán, dân tộc, tôn giáo và danh tiếng trường học khi chấm điểm — theo tinh thần tuyển dụng công bằng và Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+                    <p><b class="font-semibold text-gray-500">Giới hạn:</b> Điểm số là tín hiệu sàng lọc do AI tạo ra, có thể sai sót — không phải quyết định tuyển dụng. Chuyên gia tuyển dụng chịu trách nhiệm kiểm chứng và quyết định cuối cùng.</p>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        let radarChartInstance = null;
+
+        // ==========================================================
+        // MODEL AI — TỰ ĐỘNG CẬP NHẬT
+        // App sẽ tự hỏi Google danh sách model mà API Key có quyền dùng
+        // và chọn bản Gemini Flash MỚI NHẤT (hàm resolveModel bên dưới).
+        // GEMINI_MODEL chỉ là bản DỰ PHÒNG (dùng alias tự cập nhật) khi không tự dò được.
+        // ==========================================================
+        const GEMINI_MODEL = "gemini-flash-latest"; // dự phòng: alias Google tự trỏ tới bản Flash ổn định mới nhất
+        let RESOLVED_MODEL = null;   // model đã tự chọn (lưu tạm trong phiên)
+        let MODEL_CANDIDATES = [];  // danh sách model dự phòng đã xếp hạng
+
+        // fetch có giới hạn thời gian chờ — tránh spinner quay vô hạn khi mạng/máy chủ treo
+        function fetchWithTimeout(url, options = {}, timeoutMs = 90000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+        }
+
+        // Tự dò model Gemini Flash mới nhất mà API Key có quyền truy cập
+        async function resolveModel(apiKey) {
+            if (RESOLVED_MODEL) return RESOLVED_MODEL;
+            try {
+                const res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", {
+                    headers: { "x-goog-api-key": apiKey }
+                }, 30000);
+                if (!res.ok) throw new Error("list failed");
+                const data = await res.json();
+                const models = data.models || [];
+                const banned = ["image","tts","audio","live","embedding","vision","thinking","preview","exp","lite"];
+                const candidates = models.filter(m => {
+                    const methods = m.supportedGenerationMethods || m.supportedActions || [];
+                    if (!methods.includes("generateContent")) return false;
+                    const id = (m.name || "").replace("models/","").toLowerCase();
+                    if (!id.startsWith("gemini-") || !id.includes("flash")) return false;
+                    return !banned.some(w => id.includes(w));
+                }).map(m => {
+                    const id = m.name.replace("models/","");
+                    const vm = id.match(/gemini-(\d+)\.(\d+)/);
+                    const score = vm ? parseInt(vm[1])*100 + parseInt(vm[2]) : 0;
+                    return { id, score };
+                }).sort((a,b) => b.score - a.score);
+
+                if (candidates.length) {
+                    MODEL_CANDIDATES = candidates.map(c => c.id);
+                    RESOLVED_MODEL = candidates[0].id;
+                    console.log("[Talent Strategy AI] Model tự chọn:", RESOLVED_MODEL, "| dự phòng:", MODEL_CANDIDATES.slice(1));
+                    return RESOLVED_MODEL;
+                }
+            } catch(e) {
+                console.warn("[Talent Strategy AI] Không tự dò được model, dùng bản dự phòng:", e.message);
+            }
+            RESOLVED_MODEL = GEMINI_MODEL;
+            return RESOLVED_MODEL;
+        }
+
+        // Gọi Gemini generateContent với model chỉ định
+        function callGemini(model, apiKey, body) {
+            return fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+                body: JSON.stringify(body)
+            }, 60000);
+        }
+
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        // Gọi API thông minh: tự thử lại khi máy chủ bận (429/5xx) và tự đổi
+        // sang model dự phòng nếu model đang chọn bị quá tải hoặc bị gỡ (404).
+        async function callGeminiSmart(apiKey, body, onStatus) {
+            const primary = await resolveModel(apiKey);
+            const modelsToTry = [primary];
+            for (const m of MODEL_CANDIDATES) if (!modelsToTry.includes(m)) modelsToTry.push(m);
+            if (!modelsToTry.includes(GEMINI_MODEL)) modelsToTry.push(GEMINI_MODEL);
+            if (!modelsToTry.includes("gemini-3.6-flash")) modelsToTry.push("gemini-3.6-flash");
+            const maxModels = Math.min(modelsToTry.length, 3); // giới hạn số model để không quay vòng quá lâu
+            let lastResp = null;
+            for (let mi = 0; mi < maxModels; mi++) {
+                const model = modelsToTry[mi];
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    let resp;
+                    try { resp = await callGemini(model, apiKey, body); }
+                    catch(netErr) { if (attempt < 1) { await sleep(1000); continue; } throw new Error("Quá thời gian chờ hoặc mất kết nối tới máy chủ Google. Vui lòng kiểm tra mạng và thử lại."); }
+                    if (resp.ok) { RESOLVED_MODEL = model; return resp; }
+                    lastResp = resp;
+                    if (resp.status === 429) return resp;   // HẾT QUOTA: dùng chung cho mọi model → đổi model vô ích, báo ngay
+                    if (resp.status === 404) break;         // model không dùng được → đổi model
+                    if (resp.status >= 500) {              // quá tải: chờ ngắn rồi thử lại, hết thì đổi model
+                        if (attempt < 1) { if (onStatus) onStatus("Máy chủ đang bận, thử lại..."); await sleep(1200); continue; }
+                        break;
+                    }
+                    return resp;                            // 400/401/403... lỗi thật
+                }
+                if (mi < maxModels - 1 && onStatus) onStatus("Đang thử model khác...");
+            }
+            return lastResp;
+        }
+
+        const sampleJD = `Vị trí: Strategic Growth Director (B2B SaaS)
+Mức lương: $5000 - $8000
+Bối cảnh: Build Talents đang tìm kiếm một nhà lãnh đạo tư duy chiến lược để mở rộng thị phần tại Đông Nam Á.
+Trách nhiệm cốt lõi:
+- Xây dựng chiến lược Go-to-Market toàn diện.
+- Dẫn dắt đội ngũ Sales & Marketing (20 nhân sự) đạt mục tiêu tăng trưởng 200% ARR.
+Yêu cầu:
+- 8+ năm kinh nghiệm trong mảng B2B Sales/Growth.
+- Tư duy dữ liệu (Data-driven mindset) cực mạnh.
+- Tư duy khởi nghiệp (Entrepreneurial spirit).`;
+
+        const sampleCV = `Trần Minh Tuấn
+Email: tuan.tran@growth.co
+HỒ SƠ NĂNG LỰC
+Chuyên gia Tăng trưởng với 10 năm kinh nghiệm thực chiến.
+THÀNH TỰU NỔI BẬT:
+1. Head of Growth @ TechFlow (2020 - Nay)
+- Tăng ARR từ $1M lên $5M trong 24 tháng.
+- Xây dựng đội ngũ Sales từ 3 lên 25 người.
+KỸ NĂNG: Strategic Planning, B2B Sales, CRM (Salesforce). Leadership, Data Analysis.
+HỌC VẤN: MBA - RMIT University.`;
+
+        const fileInput = document.getElementById('fileUpload');
+        const cvTextArea = document.getElementById('cvInput');
+        const jdTextArea = document.getElementById('jdInput');
+        
+        function fillSampleJD() { jdTextArea.value = sampleJD; }
+        function fillSampleCV() { cvTextArea.value = sampleCV; document.getElementById('fileNameDisplay').textContent = ""; }
+
+        function toggleHelp() {
+            const modal = document.getElementById('helpModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                const panel = modal.querySelector('div');
+                panel.classList.remove('modal-exit', 'modal-exit-active');
+                panel.classList.add('modal-enter', 'modal-enter-active');
+                setTimeout(() => panel.classList.remove('modal-enter', 'modal-enter-active'), 300);
+            } else {
+                const panel = modal.querySelector('div');
+                panel.classList.add('modal-exit', 'modal-exit-active');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    panel.classList.remove('modal-exit', 'modal-exit-active');
+                }, 200);
+            }
+        }
+
+        function toggleGuide() {
+            const modal = document.getElementById('guideModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.querySelector('div').classList.remove('modal-exit', 'modal-exit-active');
+                modal.querySelector('div').classList.add('modal-enter', 'modal-enter-active');
+                setTimeout(() => modal.querySelector('div').classList.remove('modal-enter', 'modal-enter-active'), 300);
+            } else {
+                modal.querySelector('div').classList.add('modal-exit', 'modal-exit-active');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.querySelector('div').classList.remove('modal-exit', 'modal-exit-active');
+                }, 200);
+            }
+        }
+
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if(!file) return;
+
+            const loader = document.getElementById('fileLoader');
+            const fileName = document.getElementById('fileNameDisplay');
+            loader.classList.remove('hidden');
+            fileName.textContent = `ĐANG GIẢI MÃ: ${file.name.toUpperCase()}...`;
+
+            try {
+                let text = "";
+                const name = (file.name || "").toLowerCase();
+                // Nhận diện theo cả MIME type LẪN đuôi file, vì nhiều trình duyệt
+                // báo file.type rỗng khiến nhánh cũ đọc sai định dạng.
+                if(file.type === "application/pdf" || name.endsWith(".pdf")) {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    for(let i=1; i<=pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        text += content.items.map(item => item.str).join(' ') + "\n";
+                    }
+                } else if(file.type.includes("wordprocessing") || name.endsWith(".docx")) {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const result = await mammoth.extractRawText({ arrayBuffer });
+                    text = result.value;
+                } else {
+                    text = await file.text();
+                }
+
+                if(!text || !text.trim()) {
+                    throw new Error("Không trích xuất được nội dung. File có thể là ảnh scan hoặc rỗng.");
+                }
+
+                cvTextArea.value = text;
+                fileName.textContent = file.name.toUpperCase();
+            } catch(err) {
+                alert("Lỗi phân giải tư liệu: " + err.message);
+            } finally {
+                loader.classList.add('hidden');
+                fileInput.value = '';
+            }
+        });
+
+        async function analyzeCV() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const jd = jdTextArea.value.trim();
+            const cv = cvTextArea.value.trim();
+
+            if(!apiKey) { toggleGuide(); return; }
+            if(!jd || !cv) { alert("Thiếu tư liệu để hệ thống phân tích."); return; }
+
+            const loading = document.getElementById('loadingOverlay');
+            const placeholder = document.getElementById('placeholderState');
+            const resultDiv = document.getElementById('resultContainer');
+            const btn = document.getElementById('analyzeBtn');
+
+            loading.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            resultDiv.classList.add('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ĐANG PHÂN TÍCH...';
+
+            const loadingP = document.querySelector('#loadingOverlay p');
+            if (loadingP) loadingP.textContent = 'Kết nối tư liệu • Dự báo tác động';
+
+            const systemPrompt = `
+Bạn là chuyên gia sàng lọc tuyển dụng cao cấp, đánh giá khách quan và tuân thủ pháp luật lao động Việt Nam.
+
+NGUYÊN TẮC BẮT BUỘC:
+1. CHỈ đánh giá dựa trên bằng chứng CÓ THẬT trong CV. TUYỆT ĐỐI KHÔNG suy diễn hay bịa ra kinh nghiệm/kỹ năng/thành tích không được nêu.
+2. Mỗi nhận định (mức đạt tiêu chí, điểm mạnh, rủi ro, cảnh báo) PHẢI kèm trích dẫn NGẮN GỌN lấy trực tiếp từ CV làm bằng chứng. Nếu không có, ghi đúng chữ "Không tìm thấy trong CV".
+3. Phân biệt rõ: nếu CV KHÔNG đề cập một yêu cầu của JD thì đó là "THIẾU BẰNG CHỨNG" (đưa vào missing_evidence để hỏi khi phỏng vấn), KHÔNG được coi là điểm yếu.
+4. KHI CHẤM ĐIỂM, BỎ QUA HOÀN TOÀN: giới tính, tuổi/năm sinh, tình trạng hôn nhân/gia đình/thai sản, quê quán, dân tộc, tôn giáo, ngoại hình, danh tiếng trường học, và khoảng trống công việc chưa được giải thích. Chỉ chấm trên năng lực và kinh nghiệm liên quan TRỰC TIẾP tới công việc.
+5. Điểm số là TÍN HIỆU SÀNG LỌC hỗ trợ con người, KHÔNG phải quyết định tuyển dụng. Chấm dè dặt; nêu độ tin cậy theo lượng bằng chứng có trong CV.
+6. Tách yêu cầu JD thành tiêu chí BẮT BUỘC (must_have) và ƯU TIÊN (nice_to_have), rồi chấm từng tiêu chí.
+
+CHỈ trả về JSON THUẦN TÚY (không markdown, không giải thích ngoài JSON), đúng cấu trúc sau. radar_chart_data gồm ĐÚNG 6 số 0-100 theo thứ tự: Chuyên môn, Kinh nghiệm, Phù hợp JD, Thành tích định lượng, Tính ổn định, Độ rõ bằng chứng.
+{
+  "candidate_name": "Tên ứng viên hoặc 'Không rõ'",
+  "archetype": "Hình mẫu nghề nghiệp ngắn gọn",
+  "one_liner_summary": "Nhận định 1 câu, dựa trên bằng chứng",
+  "seniority_level": "Expert | Senior | Mid | Junior",
+  "confidence": "Cao | Trung bình | Thấp",
+  "match_score": 0,
+  "status": "ƯU TIÊN PHỎNG VẤN | CÂN NHẮC | CHƯA PHÙ HỢP",
+  "radar_chart_data": [0,0,0,0,0,0],
+  "must_have": [ { "criterion": "tiêu chí bắt buộc rút từ JD", "verdict": "Đạt | Một phần | Không đạt | Thiếu bằng chứng", "evidence": "trích dẫn từ CV hoặc 'Không tìm thấy trong CV'" } ],
+  "nice_to_have": [ { "criterion": "tiêu chí ưu tiên rút từ JD", "verdict": "Đạt | Một phần | Không đạt | Thiếu bằng chứng", "evidence": "trích dẫn hoặc 'Không tìm thấy trong CV'" } ],
+  "keywords": { "matched": ["kỹ năng JD yêu cầu VÀ có trong CV"], "missing": ["kỹ năng JD yêu cầu nhưng CV không có"] },
+  "strengths": [ { "point": "lợi thế liên quan JD", "evidence": "trích dẫn từ CV" } ],
+  "concerns": [ { "point": "khoảng cách/rủi ro CÓ bằng chứng trong CV", "evidence": "trích dẫn từ CV" } ],
+  "missing_evidence": [ "yêu cầu JD mà CV KHÔNG đề cập, cần làm rõ khi phỏng vấn" ],
+  "red_flags": [ { "flag": "cảnh báo nghiêm trọng (nếu có)", "evidence": "trích dẫn từ CV" } ],
+  "reasoning": "Phân tích tổng hợp 3-4 câu, chỉ dựa trên bằng chứng",
+  "interview_questions_tech": ["câu hỏi kiểm chứng chuyên môn hoặc làm rõ điểm còn thiếu"],
+  "interview_questions_behavior": ["câu hỏi hành vi/tư duy"]
+}`;
+
+            const userPrompt = `${systemPrompt}\n\n--- JD ---\n${jd}\n\n--- CV ---\n${cv}`;
+
+            try {
+                const requestBody = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json"
+                    }
+                };
+
+                const loadingMsg = document.querySelector('#loadingOverlay p');
+                const setMsg = (m) => { if (loadingMsg) loadingMsg.textContent = m; };
+
+                // Gọi API: tự chọn model, tự thử lại khi bận, tự đổi model dự phòng
+                let response = await callGeminiSmart(apiKey, requestBody, setMsg);
+                let activeModel = RESOLVED_MODEL;
+
+                if (!response) {
+                    throw new Error("Không nhận được phản hồi từ máy chủ. Vui lòng thử lại.");
+                }
+
+                // --- Xử lý lỗi HTTP với thông báo dễ hiểu ---
+                if(!response.ok) {
+                    let exactError = "Lỗi không xác định từ máy chủ.";
+                    try {
+                        const errorDetail = await response.json();
+                        exactError = errorDetail.error?.message || exactError;
+                    } catch(_) {}
+
+                    if (response.status === 400 && /api key|api_key/i.test(exactError)) {
+                        exactError = "API Key không hợp lệ. Vui lòng kiểm tra lại mã định danh đã nhập.";
+                    } else if (response.status === 403) {
+                        exactError = "API Key không có quyền truy cập model. Hãy tạo key mới tại Google AI Studio.";
+                    } else if (response.status === 404) {
+                        exactError = `Không tìm thấy model Gemini khả dụng cho API Key này. (Chi tiết: ${exactError})`;
+                    } else if (response.status === 429) {
+                        exactError = "Vượt hạn mức miễn phí của API Key này. Có 2 loại giới hạn: theo PHÚT (chờ ~1 phút rồi thử lại) và theo NGÀY (chờ sang ngày mới, hoặc dùng API Key khác / key trả phí).";
+                    } else if (response.status >= 500) {
+                        exactError = "Máy chủ Google đang quá tải (app đã tự thử lại nhiều lần và đổi model dự phòng). Đây là tình trạng tạm thời của Google — vui lòng thử lại sau 1-2 phút.";
+                    }
+                    throw new Error(exactError);
+                }
+
+                const data = await response.json();
+
+                // --- Trường hợp AI KHÔNG trả về nội dung (nguyên nhân crash phổ biến) ---
+                if (data.promptFeedback?.blockReason) {
+                    throw new Error(`Nội dung đầu vào bị Google chặn (lý do: ${data.promptFeedback.blockReason}). Vui lòng rà soát lại JD/CV.`);
+                }
+
+                const candidate = data.candidates?.[0];
+                if (!candidate) {
+                    throw new Error("AI không trả về kết quả. Vui lòng thử lại hoặc rút gọn tư liệu.");
+                }
+                if (candidate.finishReason === "SAFETY" || candidate.finishReason === "RECITATION") {
+                    throw new Error(`Phản hồi bị dừng (lý do: ${candidate.finishReason}). Vui lòng điều chỉnh nội dung tư liệu.`);
+                }
+
+                let rawText = (candidate.content?.parts || []).map(p => p.text || "").join("");
+                if (candidate.finishReason === "MAX_TOKENS" && !rawText.trim()) {
+                    throw new Error("Phản hồi bị cắt do quá dài. Vui lòng rút gọn CV/JD rồi thử lại.");
+                }
+                if (!rawText.trim()) {
+                    throw new Error("AI trả về dữ liệu rỗng. Vui lòng thử phân tích lại.");
+                }
+
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (jsonMatch) rawText = jsonMatch[0];
+
+                let result;
+                try {
+                    result = JSON.parse(rawText);
+                } catch(parseErr) {
+                    throw new Error("Không đọc được dữ liệu JSON từ AI. Vui lòng thử phân tích lại.");
+                }
+
+                // --- Hiển thị kết quả (đã thêm giá trị dự phòng để không hiện 'undefined') ---
+                document.getElementById('rName').textContent = result.candidate_name || "Ứng viên";
+                document.getElementById('rSeniority').textContent = result.seniority_level || "N/A";
+                document.getElementById('rArchetype').textContent = result.archetype || "N/A";
+                document.getElementById('rConfidence').textContent = "Độ tin cậy: " + (result.confidence || "N/A");
+                document.getElementById('rOneLiner').textContent = `"${result.one_liner_summary || ""}"`;
+
+                // Chuẩn hóa điểm số: chặn NaN và giới hạn 0-100
+                let score = Number(result.match_score);
+                if (!Number.isFinite(score)) score = 0;
+                score = Math.max(0, Math.min(100, Math.round(score)));
+
+                document.getElementById('rScore').textContent = score;
+                const offset = 364.4 - (364.4 * score) / 100;
+                const circle = document.getElementById('scoreCircle');
+                circle.style.strokeDashoffset = 364.4;
+                let gaugeColor = '#009688'; 
+                if (score < 50) gaugeColor = '#b71c1c';
+                else if (score < 80) gaugeColor = '#FF9800';
+                circle.setAttribute('stroke', gaugeColor);
+                setTimeout(() => { circle.style.strokeDashoffset = offset; }, 100);
+
+                const statusEl = document.getElementById('rStatus');
+                const statusText = result.status || "CÂN NHẮC";
+                statusEl.textContent = statusText;
+                const su = statusText.toUpperCase();
+                statusEl.className = `px-8 py-3 rounded font-bold text-white shadow-lg text-xl uppercase tracking-widest inline-block ${
+                    (su.includes("ƯU TIÊN") || su.includes("TUYỂN")) ? 'bg-brand-teal' : 
+                    (su.includes("CHƯA") || su.includes("KHÔNG")) ? 'bg-red-600' : 'bg-brand-orange'
+                }`;
+
+                // Chuẩn hóa dữ liệu radar về đúng 6 điểm, mỗi điểm 0-100
+                let radar = Array.isArray(result.radar_chart_data) ? result.radar_chart_data.slice(0, 6) : [];
+                while (radar.length < 6) radar.push(0);
+                radar = radar.map(v => {
+                    const n = Number(v);
+                    return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0;
+                });
+                renderRadarChart(radar);
+
+                const kw = result.keywords || {};
+                renderTags('matchedKeywords', kw.matched, 'bg-brand-teal/10 text-brand-teal border-brand-teal/30');
+                renderTags('missingKeywords', kw.missing, 'bg-red-50 text-red-600 border-red-200 border-dashed');
+
+                // Đối chiếu tiêu chí JD (kèm bằng chứng)
+                renderCriteria('mustHaveList', result.must_have);
+                renderCriteria('niceHaveList', result.nice_to_have);
+
+                // Thiếu bằng chứng (khác điểm yếu)
+                const meBox = document.getElementById('missingEvidenceContainer');
+                const meItems = Array.isArray(result.missing_evidence) ? result.missing_evidence.filter(x => x && String(x).trim()) : [];
+                if (meItems.length) {
+                    meBox.classList.remove('hidden');
+                    const meUl = document.getElementById('rMissingEvidence'); meUl.innerHTML = '';
+                    meItems.forEach(item => { const li = document.createElement('li'); li.textContent = (typeof item === 'string') ? item : (item.point || item.criterion || ''); meUl.appendChild(li); });
+                } else { meBox.classList.add('hidden'); }
+
+                // Dùng textContent cho nội dung từ AI để tránh vỡ giao diện nếu output chứa ký tự HTML
+                const createList = (id, items, iconHtml, textColor) => {
+                    const ul = document.getElementById(id);
+                    ul.innerHTML = '';
+                    if(!Array.isArray(items)) return;
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = `flex items-start gap-3 text-gray-600 leading-relaxed font-light text-lg`;
+                        const icon = document.createElement('span');
+                        icon.className = `mt-1 ${textColor}`;
+                        icon.innerHTML = iconHtml;
+                        const txt = document.createElement('span');
+                        txt.textContent = (typeof item === 'string') ? item : (item.question || item.point || '');
+                        li.appendChild(icon);
+                        li.appendChild(txt);
+                        ul.appendChild(li);
+                    });
+                };
+
+                renderEvidenceList('rStrengths', result.strengths, '<i class="fa-solid fa-check"></i>', 'text-brand-teal');
+                renderEvidenceList('rWeaknesses', result.concerns, '<i class="fa-solid fa-minus"></i>', 'text-brand-orange');
+                createList('rTechQuestions', result.interview_questions_tech, '<i class="fa-solid fa-code"></i>', 'text-brand-navy');
+                createList('rBehaviorQuestions', result.interview_questions_behavior, '<i class="fa-regular fa-comment"></i>', 'text-brand-teal');
+
+                const rfContainer = document.getElementById('redFlagsContainer');
+                const rfItems = Array.isArray(result.red_flags) ? result.red_flags : [];
+                if(rfItems.length > 0) {
+                    rfContainer.classList.remove('hidden');
+                    const rfUl = document.getElementById('rRedFlags');
+                    rfUl.innerHTML = '';
+                    rfItems.forEach(item => {
+                        const li = document.createElement('li');
+                        const flag = (typeof item === 'string') ? item : (item.flag || '');
+                        const ev = (typeof item === 'string') ? '' : (item.evidence || '');
+                        li.textContent = ev ? `${flag} — ${ev}` : flag;
+                        rfUl.appendChild(li);
+                    });
+                } else {
+                    rfContainer.classList.add('hidden');
+                }
+
+                document.getElementById('rReasoning').textContent = result.reasoning || "";
+                document.getElementById('reportDate').textContent = "Ngày phân tích: " + new Date().toLocaleDateString('vi-VN');
+                resultDiv.classList.remove('hidden');
+                resultDiv.scrollTop = 0;
+
+            } catch(e) {
+                alert("Lỗi phân tích: " + e.message);
+            } finally {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = '<i class="fa-solid fa-microchip"></i> <span>Kích hoạt Phân tích</span>';
+            }
+        }
+
+        function renderRadarChart(dataPoints) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if(radarChartInstance) radarChartInstance.destroy();
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Chuyên môn', 'Kinh nghiệm', 'Phù hợp JD', 'Thành tích', 'Ổn định', 'Bằng chứng'],
+                    datasets: [{
+                        label: 'Năng lực Ứng viên',
+                        data: dataPoints,
+                        fill: true,
+                        backgroundColor: 'rgba(0, 150, 136, 0.2)',
+                        borderColor: '#009688',
+                        pointBackgroundColor: '#FF9800',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FF9800'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            pointLabels: { font: { family: 'Oswald', size: 12 }, color: '#1a237e' },
+                            suggestedMin: 0, suggestedMax: 100,
+                            ticks: { backdropColor: 'transparent', stepSize: 20 }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function verdictBadge(verdict) {
+            const v = (verdict || '').toLowerCase();
+            if (v.includes('không đạt')) return { cls: 'bg-red-50 text-red-600 border-red-200', label: verdict };
+            if (v.includes('một phần')) return { cls: 'bg-amber-50 text-brand-orange border-orange-200', label: verdict };
+            if (v.includes('đạt')) return { cls: 'bg-brand-teal/10 text-brand-teal border-brand-teal/30', label: verdict };
+            return { cls: 'bg-gray-100 text-gray-500 border-gray-200', label: verdict || 'Thiếu bằng chứng' };
+        }
+
+        function renderCriteria(id, items) {
+            const box = document.getElementById(id);
+            box.innerHTML = '';
+            if (!Array.isArray(items) || !items.length) {
+                box.innerHTML = '<p class="text-sm text-gray-400 italic font-light py-2">Không xác định được tiêu chí từ JD.</p>';
+                return;
+            }
+            items.forEach(it => {
+                const criterion = (typeof it === 'string') ? it : (it.criterion || '');
+                const verdict = (typeof it === 'string') ? '' : (it.verdict || '');
+                const evidence = (typeof it === 'string') ? '' : (it.evidence || '');
+                const b = verdictBadge(verdict);
+                const row = document.createElement('div');
+                row.className = 'py-3 border-b border-gray-100 last:border-0';
+                const top = document.createElement('div');
+                top.className = 'flex items-start justify-between gap-3';
+                const cr = document.createElement('span');
+                cr.className = 'text-gray-700 font-light flex-1';
+                cr.textContent = criterion;
+                const bd = document.createElement('span');
+                bd.className = `shrink-0 px-2 py-0.5 rounded text-[11px] font-bold border uppercase ${b.cls}`;
+                bd.textContent = b.label;
+                top.appendChild(cr); top.appendChild(bd); row.appendChild(top);
+                if (evidence) {
+                    const ev = document.createElement('p');
+                    ev.className = 'mt-1 text-xs text-gray-400 italic font-light';
+                    const q = document.createElement('i'); q.className = 'fa-solid fa-quote-left mr-1 opacity-50';
+                    const t = document.createElement('span'); t.textContent = evidence;
+                    ev.appendChild(q); ev.appendChild(t); row.appendChild(ev);
+                }
+                box.appendChild(row);
+            });
+        }
+
+        function renderEvidenceList(id, items, iconHtml, color) {
+            const ul = document.getElementById(id);
+            ul.innerHTML = '';
+            if (!Array.isArray(items) || !items.length) {
+                ul.innerHTML = '<li class="text-sm text-gray-400 italic font-light">Không có mục nào.</li>';
+                return;
+            }
+            items.forEach(it => {
+                const point = (typeof it === 'string') ? it : (it.point || it.flag || '');
+                const evidence = (typeof it === 'string') ? '' : (it.evidence || '');
+                const li = document.createElement('li');
+                const head = document.createElement('div');
+                head.className = 'flex items-start gap-3';
+                const icon = document.createElement('span');
+                icon.className = `mt-1 ${color}`;
+                icon.innerHTML = iconHtml;
+                const txt = document.createElement('span');
+                txt.className = 'text-gray-600 font-light text-lg leading-relaxed';
+                txt.textContent = point;
+                head.appendChild(icon); head.appendChild(txt); li.appendChild(head);
+                if (evidence) {
+                    const ev = document.createElement('p');
+                    ev.className = 'ml-8 mt-1 text-sm text-gray-400 italic font-light border-l-2 border-gray-200 pl-3';
+                    ev.textContent = evidence;
+                    li.appendChild(ev);
+                }
+                ul.appendChild(li);
+            });
+        }
+
+        function renderTags(id, tags, classes) {
+            const container = document.getElementById(id);
+            container.innerHTML = '';
+            if(!Array.isArray(tags) || tags.length === 0) {
+                const span = document.createElement('span');
+                span.className = 'text-xs text-gray-400 italic font-light';
+                span.textContent = 'Không có dữ liệu';
+                container.appendChild(span);
+                return;
+            }
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = `px-3 py-1 rounded text-xs font-bold border uppercase tracking-wide ${classes}`;
+                span.textContent = tag;
+                container.appendChild(span);
+            });
+        }
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

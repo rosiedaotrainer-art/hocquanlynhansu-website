@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/ai-duoc-quyen-noi-khong-co-nang-luc.html">
+<meta name="description" content="Góc nhìn về đánh giá năng lực trong tổ chức: ai đánh giá và dựa trên bằng chứng nào.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ai được quyền nói "anh không có năng lực"? — Build Talents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════ RESET & ROOT ═══════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:       #0D0D0D;
+  --gray-900:    #1A1A1A;
+  --gray-800:    #2C2C2C;
+  --gray-700:    #3D3D3D;
+  --gray-600:    #5A5A5A;
+  --gray-400:    #9A9A96;
+  --gray-300:    #C8C8C4;
+  --gray-200:    #E2E1DC;
+  --gray-100:    #F0EFE9;
+  --gray-50:     #F8F7F3;
+  --white:       #FFFFFF;
+
+  --ink:         #B83010;   /* coral-red — brand accent */
+  --ink-bg:      #FDF2EE;
+  --indigo:      #3A36A4;
+  --indigo-bg:   #EEEDFB;
+  --sage:        #0B5E44;
+  --sage-bg:     #E3F4EE;
+  --amber:       #7A4608;
+  --amber-bg:    #FDF1D8;
+
+  --page-w:      860px;
+  --margin:      60px;
+  --col-gap:     28px;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+
+  --f-head:      'Oswald', sans-serif;
+  --f-body:      'Inter', sans-serif;
+}
+
+html { font-size: 15px; }
+
+body {
+  font-family: var(--f-body);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0;
+  background: var(--white);
+}
+
+/* ─── shared typography ─── */
+.label {
+  font-family: var(--f-head);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--gray-400);
+}
+.label-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.label-rule::after { content:''; flex:1; height:0.5px; background:var(--gray-200); }
+
+h1, h2, h3, h4 { font-family: var(--f-head); font-weight: 700; }
+
+
+/* ═══════════════════════ COVER PAGE ═══════════════════════ */
+.cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-bottom: 2px solid var(--black);
+}
+
+/* cover top bar */
+.cover-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px var(--margin);
+  border-bottom: 0.5px solid var(--gray-200);
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-name {
+  font-family: var(--f-head);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--black);
+  text-transform: uppercase;
+}
+.brand-sub {
+  font-family: var(--f-body);
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cover-tags { display: flex; gap: 8px; }
+.chip {
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 5px 11px;
+  border: 0.5px solid var(--gray-300);
+  border-radius: 3px;
+  color: var(--gray-600);
+}
+
+/* cover body */
+.cover-body {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 48px;
+  padding: 64px var(--margin) 56px;
+  align-items: center;
+}
+
+.cover-kicker {
+  font-family: var(--f-head);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cover-kicker::before { content:''; display:block; width:32px; height:2px; background:var(--ink); flex-shrink:0; }
+
+.cover h1 {
+  font-size: 58px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 30px;
+  color: var(--black);
+}
+.cover h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gray-600);
+}
+.cover-deck {
+  font-family: var(--f-body);
+  font-size: 16px;
+  color: var(--gray-700);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 440px;
+  margin-bottom: 36px;
+  border-left: 3px solid var(--gray-200);
+  padding-left: 18px;
+}
+.cover-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill {
+  font-family: var(--f-body);
+  font-size: 11px;
+  color: var(--gray-600);
+  padding: 5px 13px;
+  border: 0.5px solid var(--gray-300);
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* cover right panel */
+.cover-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.big-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.big-circle .num {
+  font-family: var(--f-head);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--black);
+}
+.big-circle .lbl {
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  text-align: center;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.cover-note {
+  font-family: var(--f-body);
+  font-size: 12px;
+  color: var(--gray-400);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 160px;
+  font-style: italic;
+}
+
+/* cover purpose box */
+.purpose-box {
+  margin: 0 var(--margin) 0;
+  padding: 28px 32px;
+  background: var(--ink-bg);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--ink);
+}
+.purpose-label {
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.purpose-label::before { content: '—'; color: var(--ink); }
+.purpose-text {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: #7A2808;
+  line-height: 1.85;
+  font-weight: 400;
+}
+.purpose-text strong { font-weight: 600; color: var(--ink); }
+
+/* cover author */
+.cover-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px var(--margin);
+  border-top: 0.5px solid var(--gray-200);
+  margin-top: 32px;
+  gap: 20px;
+}
+.author-block { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.author-info { min-width: 0; }
+.author-name {
+  font-family: var(--f-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: normal;
+  line-height: 1.3;
+}
+.author-role {
+  font-family: var(--f-body);
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+.cover-read-time {
+  font-family: var(--f-head);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  font-weight: 400;
+}
+
+/* ═══════════════════════ STAT BAR ═══════════════════════ */
+.statbar {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-bottom: 0.5px solid var(--gray-200);
+}
+.stat {
+  padding: 32px var(--margin);
+  border-right: 0.5px solid var(--gray-200);
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--f-head);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.stat-label {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.stat-sub {
+  font-family: var(--f-body);
+  font-size: 11px;
+  color: var(--gray-400);
+  font-style: italic;
+  line-height: 1.4;
+}
+.s-ink .stat-num  { color: var(--ink); }
+.s-indigo .stat-num { color: var(--indigo); }
+.s-sage .stat-num   { color: var(--sage); }
+
+/* ═══════════════════════ INNER PAGES ═══════════════════════ */
+/* shared section wrapper */
+.section {
+  padding: 56px var(--margin) 0;
+}
+.section + .section { padding-top: 48px; }
+
+.section-head { margin-bottom: 32px; }
+.section-intro {
+  font-family: var(--f-body);
+  font-size: 16px;
+  color: var(--gray-700);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 600px;
+  margin-top: 14px;
+}
+
+/* ─── story grid ─── */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--col-gap);
+}
+.story-card {
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  border: 0.5px solid var(--gray-200);
+}
+.scene-tag {
+  display: inline-block;
+  font-family: var(--f-head);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+.t-danger { background: #FDEDED; color: #8B1A1A; }
+.t-info   { background: var(--indigo-bg); color: var(--indigo); }
+.t-good   { background: var(--sage-bg); color: var(--sage); }
+.t-warn   { background: var(--amber-bg); color: var(--amber); }
+
+.story-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+.story-card p {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-700);
+  line-height: 1.85;
+}
+.blockquote {
+  margin-top: 16px;
+  padding: 13px 16px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gray-300);
+}
+.blockquote p {
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+.story-wide { margin-top: var(--col-gap); }
+.story-wide .story-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ─── insight block (inverted) ─── */
+.insight {
+  background: var(--black);
+  padding: 60px var(--margin);
+  margin-top: 56px;
+}
+.insight-eye {
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  font-weight: 400;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.insight-eye::before { content:'—'; color:rgba(255,255,255,.2); }
+.insight-quote {
+  font-family: var(--f-head);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(255,255,255,.95);
+  max-width: 680px;
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+.insight-quote strong { font-weight: 700; color: #fff; }
+.insight-body {
+  font-family: var(--f-body);
+  font-size: 15px;
+  color: rgba(255,255,255,.5);
+  line-height: 1.85;
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* ─── 3 conditions ─── */
+.rules { margin-top: 0; }
+.rule {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  padding: 32px var(--margin);
+  border-top: 0.5px solid var(--gray-200);
+  gap: 24px;
+}
+.rule:last-child { border-bottom: 0.5px solid var(--gray-200); }
+.rule-idx {
+  font-family: var(--f-head);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gray-200);
+  line-height: 1;
+  padding-top: 4px;
+}
+.rule-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.rule-title {
+  font-family: var(--f-head);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.02em;
+}
+.badge {
+  font-family: var(--f-head);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.b-red    { background:#FDEDED; color:#8B1A1A; }
+.b-amber  { background:var(--amber-bg); color:var(--amber); }
+.b-sage   { background:var(--sage-bg); color:var(--sage); }
+
+.rule-body {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.rule-example {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-600);
+  font-style: italic;
+  padding: 12px 16px;
+  border-left: 2px solid var(--gray-300);
+  background: var(--gray-50);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.75;
+}
+
+/* ─── timing grid ─── */
+.timing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--col-gap);
+}
+.timing-card {
+  border-radius: var(--radius-md);
+  padding: 28px;
+  border: 0.5px solid transparent;
+}
+.timing-card.no  { background:#FDF4F4; border-color:#F7C1C1; }
+.timing-card.yes { background:var(--sage-bg); border-color:#9FE1CB; }
+.timing-card h4 {
+  font-family: var(--f-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.timing-card.no h4  { color: #8B1A1A; }
+.timing-card.yes h4 { color: var(--sage); }
+.t-list { display: flex; flex-direction: column; gap: 12px; }
+.t-item { display: flex; gap: 12px; align-items: flex-start; }
+.t-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.timing-card.no .t-icon  { background:#F09595; color:#8B1A1A; }
+.timing-card.yes .t-icon { background:#5DCAA5; color:var(--sage); }
+.t-text {
+  font-family: var(--f-body);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.timing-card.no  .t-text { color:#5A1818; }
+.timing-card.yes .t-text { color:#063D2A; }
+.t-text strong { font-weight: 600; display: block; margin-bottom: 1px; }
+
+/* ─── matrix 2x2 ─── */
+.matrix-axis-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+.axis-lbl {
+  font-family: var(--f-head);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  text-align: center;
+  font-weight: 400;
+}
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1px;
+  background: var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 0.5px solid var(--gray-200);
+}
+.m-cell {
+  background: var(--white);
+  padding: 26px 28px;
+}
+.m-cell.hi { background: var(--indigo-bg); }
+.m-tag {
+  font-family: var(--f-head);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 8px;
+}
+.m-cell.hi .m-tag { color: var(--indigo); }
+.m-title {
+  font-family: var(--f-head);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.m-cell.hi .m-title { color: var(--indigo); }
+.m-body {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+.m-eg {
+  margin-top: 10px;
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--gray-400);
+  line-height: 1.65;
+}
+
+/* ─── 5-step framework ─── */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 0.5px solid var(--gray-100);
+  align-items: start;
+}
+.step:last-child { border-bottom: none; }
+.step-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-n {
+  font-family: var(--f-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+.step-title {
+  font-family: var(--f-head);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.step-desc {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.step-script {
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  border-left: 2px solid var(--gray-300);
+  line-height: 1.75;
+}
+.step-script strong { font-weight: 600; font-style: normal; color: var(--gray-800); display: block; margin-bottom: 6px; }
+
+/* ─── timeline ─── */
+.tl-wrap { display: flex; flex-direction: column; gap: 0; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 24px;
+}
+.tl-spine { display: flex; flex-direction: column; align-items: center; }
+.tl-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gray-300);
+  border: 1.5px solid var(--gray-300);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.d-red    { background: #C8321A; border-color: #C8321A; }
+.d-mid    { background: var(--gray-400); border-color: var(--gray-400); }
+.d-indigo { background: var(--indigo); border-color: var(--indigo); }
+.d-sage   { background: var(--sage); border-color: var(--sage); }
+.tl-line  { width: 1px; flex: 1; background: var(--gray-200); margin: 5px 0; min-height: 40px; }
+.tl-right { padding-bottom: 40px; }
+.tl-phase {
+  font-family: var(--f-head);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+.ph-red    { color: #C8321A; }
+.ph-mid    { color: var(--gray-400); }
+.ph-indigo { color: var(--indigo); }
+.ph-sage   { color: var(--sage); }
+.tl-title  {
+  font-family: var(--f-head);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+.tl-body {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.85;
+}
+.tl-infobox {
+  margin-top: 14px;
+  background: var(--gray-50);
+  border: 0.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+}
+.tl-infobox p {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+.tl-infobox strong { font-weight: 600; color: var(--gray-800); }
+
+/* ─── closing ─── */
+.closing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 60px var(--margin) 72px;
+  border-top: 2px solid var(--black);
+  margin-top: 60px;
+}
+.closing-head {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+  color: var(--black);
+}
+.closing-body {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.95;
+  font-weight: 300;
+}
+.closing-body strong { font-weight: 600; color: var(--black); }
+.takeaways { display: flex; flex-direction: column; gap: 14px; }
+.tk {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--gray-200);
+}
+.tk-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-head);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.ic-ink    { background: var(--ink-bg); color: var(--ink); }
+.ic-indigo { background: var(--indigo-bg); color: var(--indigo); }
+.ic-sage   { background: var(--sage-bg); color: var(--sage); }
+.tk-text {
+  font-family: var(--f-body);
+  font-size: 13px;
+  color: var(--gray-700);
+  line-height: 1.75;
+}
+.tk-text strong {
+  font-weight: 600;
+  color: var(--black);
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--f-head);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── footer ─── */
+.footer {
+  border-top: 0.5px solid var(--gray-200);
+  padding: 20px var(--margin);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-l { display: flex; flex-direction: column; gap: 3px; }
+.footer-brand {
+  font-family: var(--f-head);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--black);
+}
+.footer-copy {
+  font-family: var(--f-body);
+  font-size: 10px;
+  color: var(--gray-400);
+}
+.footer-tags { display: flex; gap: 8px; }
+.ft { font-family:var(--f-body); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); padding:3px 8px; border:0.5px solid var(--gray-200); border-radius:3px; }
+
+/* ─── spacer ─── */
+.sp { margin-bottom: 48px; }
+.sp-sm { margin-bottom: 28px; }
+
+/* ─── PRINT ─── */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .insight { background: #0D0D0D !important; }
+  .cover-topbar, .statbar, .closing, .rules .rule { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ════════════ COVER ════════════ -->
+<div class="cover">
+  <!-- top bar -->
+  <div class="cover-topbar">
+    <div class="brand">
+      <div class="brand-name">Build Talents</div>
+      <div class="brand-sub">Leadership Insight Series</div>
+    </div>
+    <div class="cover-tags">
+      <span class="chip">Quyền lực</span>
+      <span class="chip">Phản hồi</span>
+      <span class="chip">Năng lực</span>
+    </div>
+  </div>
+
+  <!-- hero body -->
+  <div class="cover-body">
+    <div>
+      <div class="cover-kicker">Câu hỏi đắt giá nhất trong phòng họp</div>
+      <h1>Ai được<br>quyền nói<br><em>"không có<br>năng lực"?</em></h1>
+      <p class="cover-deck">Không phải người to miệng nhất. Không phải chức danh to nhất. Và gần như không bao giờ là người vừa chứng kiến một sự cố rồi kết luận ngay tức thì.</p>
+      <div class="cover-pills">
+        <span class="pill">Đọc trong 8 phút</span>
+        <span class="pill">Dành cho quản lý</span>
+        <span class="pill">Chia sẻ nội bộ</span>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="big-circle">
+        <span class="num">3</span>
+        <span class="lbl">điều kiện<br>bắt buộc</span>
+      </div>
+      <div class="cover-note">Thiếu 1 trong 3 — bạn chưa có quyền nói</div>
+    </div>
+  </div>
+
+  <!-- purpose box -->
+  <div class="purpose-box">
+    <div class="purpose-label">Mục đích của ấn phẩm này</div>
+    <p class="purpose-text">
+      Ấn phẩm này được <strong>Build Talents</strong> biên soạn dành cho các nhà quản lý và lãnh đạo ở mọi cấp độ — những người đang đối mặt với bài toán đánh giá năng lực nhân sự trong tổ chức.<br><br>
+      Mục tiêu không phải dạy bạn cách "xử lý người yếu kém". Mục tiêu là giúp bạn <strong>phân biệt giữa quyền đánh giá và sự phán xét tùy tiện</strong> — để phản hồi trở thành công cụ phát triển con người, không phải vũ khí gây tổn thương. Một tổ chức lành mạnh không phải nơi không ai được phê bình — mà là nơi phê bình được thực hiện đúng người, đúng lúc, đúng cách.
+    </p>
+  </div>
+
+  <!-- author -->
+  <div class="cover-author">
+    <div class="author-block">
+      <div class="author-avatar">RG</div>
+      <div class="author-info">
+        <div class="author-name">Rosie Đào Hạnh Giang</div>
+        <div class="author-role">CEO · Build Talents</div>
+      </div>
+    </div>
+    <div class="cover-read-time">Insight Series 2026 · No. 04</div>
+  </div>
+</div>
+
+<!-- ════════════ STAT BAR ════════════ -->
+<div class="statbar">
+  <div class="stat s-ink">
+    <div class="stat-num">72%</div>
+    <div class="stat-label">phản hồi về năng lực sai thời điểm</div>
+    <div class="stat-sub">được đưa ra ngay khi sự cố vừa xảy ra</div>
+  </div>
+  <div class="stat s-indigo">
+    <div class="stat-num">1 câu</div>
+    <div class="stat-label">nói sai trước đám đông đủ phá vỡ lòng tin</div>
+    <div class="stat-sub">và không có cách nào lấy lại được</div>
+  </div>
+  <div class="stat s-sage">
+    <div class="stat-num">5 bước</div>
+    <div class="stat-label">trong cuộc trò chuyện 1-1 sau sự cố</div>
+    <div class="stat-sub">để phản hồi thực sự tạo ra thay đổi</div>
+  </div>
+</div>
+
+<!-- ════════════ STORY ════════════ -->
+<div class="section">
+  <div class="section-head">
+    <div class="label label-rule">Câu chuyện thực tế</div>
+    <p class="section-intro">Tháng Ba. Một công ty logistics. Sự cố giao nhầm 200 kiện hàng. Khách khiếu nại, hợp đồng bị đặt câu hỏi. Cuộc họp khẩn được triệu tập. Và trong khoảnh khắc đó — một câu nói đã thay đổi mọi thứ theo chiều hướng tệ hơn.</p>
+  </div>
+  <div class="story-grid">
+    <div class="story-card">
+      <span class="scene-tag t-danger">Cảnh thực tế</span>
+      <h3>Người không có quyền nhưng vẫn nói</h3>
+      <p>Trước khi ai kịp lên tiếng, trưởng phòng kinh doanh — người không quản lý ai trong team vận hành, không chịu trách nhiệm về quy trình giao hàng — đã mở miệng đầu tiên trước toàn bộ phòng họp.</p>
+      <div class="blockquote"><p>"Rõ ràng là team vận hành không có năng lực. Đây không phải lần đầu tiên."</p></div>
+    </div>
+    <div class="story-card">
+      <span class="scene-tag t-info">Điều thực sự xảy ra</span>
+      <h3>Im lặng không phải sự đồng ý</h3>
+      <p>Cả phòng im lặng — không vì đồng ý, mà vì không ai biết xử lý câu nói đó như thế nào. Nó không có cơ sở, không đúng thẩm quyền, không giải quyết được gì. Team vận hành mất tinh thần. Người bị ám chỉ xin nghỉ phép.</p>
+      <div class="blockquote"><p>Câu nói đó không phải đánh giá năng lực. Đó là trút bực bội có microphone và chức danh.</p></div>
+    </div>
+  </div>
+  <div class="story-wide sp">
+    <div class="story-card">
+      <div>
+        <span class="scene-tag t-warn">Hậu quả</span>
+        <h3>Điều cuộc họp không giải quyết được</h3>
+        <p>Năng lượng đổ vào sai hướng. Nguyên nhân thực sự của sự cố — một lỗ hổng trong quy trình xác nhận địa chỉ — không được phân tích. Cuộc họp kết thúc mà không có hành động cụ thể nào. Và sự cố có nguy cơ lặp lại.</p>
+      </div>
+      <div>
+        <span class="scene-tag t-good">Điều đáng học</span>
+        <h3>Người quản lý giỏi đã làm gì khác</h3>
+        <p>Giám đốc vận hành — người duy nhất có quyền đánh giá team — tổ chức riêng hai buổi: một họp team về quy trình ("điều gì đã không hoạt động?"), một gặp riêng 1-1 với người liên quan. Đó mới là cách phản hồi thực sự vận hành.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ INSIGHT INVERTED ════════════ -->
+<div class="insight">
+  <div class="insight-eye">Core insight — Build Talents</div>
+  <div class="insight-quote">Quyền đánh giá năng lực người khác không đến từ chức danh, không đến từ thâm niên, không đến từ việc bạn là người nói to nhất.<br><strong>Nó đến từ trách nhiệm, dữ liệu, và quy trình đã đi qua.</strong></div>
+  <p class="insight-body">Thiếu bất kỳ một trong ba yếu tố đó, câu nói của bạn không phải phản hồi chuyên nghiệp — đó là ý kiến cá nhân. Và trong ngữ cảnh công việc, ý kiến cá nhân về năng lực người khác thường gây hại nhiều hơn giúp ích.</p>
+</div>
+
+<!-- ════════════ 3 CONDITIONS ════════════ -->
+<div class="section sp-sm">
+  <div class="section-head">
+    <div class="label label-rule">3 điều kiện — ai được quyền nói</div>
+    <p class="section-intro">Đây không phải quy tắc cảm tính. Đây là framework để bạn tự kiểm tra trước khi đưa ra bất kỳ nhận định nào về năng lực của người khác.</p>
+  </div>
+</div>
+<div class="rules sp">
+  <div class="rule">
+    <div class="rule-idx">01</div>
+    <div>
+      <div class="rule-head">
+        <span class="rule-title">Trách nhiệm trực tiếp</span>
+        <span class="badge b-red">Bắt buộc — không thể thiếu</span>
+      </div>
+      <p class="rule-body">Bạn quản lý người đó. Bạn chịu trách nhiệm về kết quả của họ với cấp trên. Khi họ thất bại, bạn cũng bị đánh giá theo. Đó là <em>skin in the game</em> thực sự. Nếu không — bạn không có quyền kết luận. Bạn chỉ có quyền quan sát.</p>
+      <div class="rule-example">Ví dụ sai: Trưởng phòng kinh doanh kết luận team vận hành không có năng lực sau một sự cố — trong khi anh ta không quản lý ai trong đó, không hiểu quy trình, và không phải chịu hậu quả khi họ làm tốt hay kém.</div>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-idx">02</div>
+    <div>
+      <div class="rule-head">
+        <span class="rule-title">Dữ liệu đủ và đa chiều</span>
+        <span class="badge b-amber">Thường bị bỏ qua</span>
+      </div>
+      <p class="rule-body">Một sự cố, dù nghiêm trọng đến đâu, không đủ để kết luận về năng lực. Bạn cần: đủ thời gian quan sát (tối thiểu 3–6 tháng), đủ loại tình huống — cả lúc áp lực lẫn lúc bình thường — và hiểu bối cảnh: họ có đủ nguồn lực, thông tin và sự hỗ trợ không?</p>
+      <div class="rule-example">"Tôi đã quan sát người này đủ lâu và đủ đa dạng tình huống chưa? Hay tôi đang kết luận từ một ngày tệ của họ?" — câu hỏi cần hỏi bản thân trước khi nói bất cứ điều gì.</div>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-idx">03</div>
+    <div>
+      <div class="rule-head">
+        <span class="rule-title">Quy trình phản hồi đã đi qua</span>
+        <span class="badge b-sage">Không thể bỏ qua</span>
+      </div>
+      <p class="rule-body">Trước khi kết luận "không có năng lực", bạn phải trả lời được: Người đó đã biết kỳ vọng cụ thể chưa? Họ đã nhận phản hồi rõ ràng về điều cần cải thiện chưa? Họ đã được hỗ trợ và có đủ thời gian để thay đổi chưa? Nếu chưa — đây là vấn đề quản lý của bạn, không phải vấn đề năng lực của họ.</p>
+      <div class="rule-example">Kết luận "không có năng lực" mà chưa đi qua quy trình phản hồi — là kết án người chưa từng được xét xử.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TIMING ════════════ -->
+<div class="section sp-sm">
+  <div class="section-head">
+    <div class="label label-rule">Khi nào — và khi nào không — nên nói</div>
+    <p class="section-intro">Ngay cả người có đủ 3 điều kiện cũng có thể phá hỏng mọi thứ nếu nói sai lúc. Thời điểm quan trọng ngang với nội dung.</p>
+  </div>
+  <div class="timing-grid sp">
+    <div class="timing-card no">
+      <h4>Tuyệt đối không nên nói khi...</h4>
+      <div class="t-list">
+        <div class="t-item"><div class="t-icon">✕</div><div class="t-text"><strong>Ngay khi sự cố vừa xảy ra</strong>Cảm xúc đang cao nhất, dữ liệu ít nhất — đây là lúc tệ nhất để ra bất kỳ kết luận nào.</div></div>
+        <div class="t-item"><div class="t-icon">✕</div><div class="t-text"><strong>Trước mặt nhiều người</strong>Công khai hóa nhận định về năng lực cá nhân là làm nhục — không phải phản hồi.</div></div>
+        <div class="t-item"><div class="t-icon">✕</div><div class="t-text"><strong>Khi bạn đang bực bội</strong>Cảm xúc của bạn không phải bằng chứng về năng lực của người khác.</div></div>
+        <div class="t-item"><div class="t-icon">✕</div><div class="t-text"><strong>Lần đầu tiên nhắc đến vấn đề</strong>Nếu đây là lần đầu họ nghe — bạn đang thông báo, không phải đánh giá.</div></div>
+      </div>
+    </div>
+    <div class="timing-card yes">
+      <h4>Thời điểm phù hợp để nói là khi...</h4>
+      <div class="t-list">
+        <div class="t-item"><div class="t-icon">✓</div><div class="t-text"><strong>Sự cố đã được xử lý xong</strong>Đầu óc bình tĩnh, dữ liệu đủ, không còn áp lực khủng hoảng.</div></div>
+        <div class="t-item"><div class="t-icon">✓</div><div class="t-text"><strong>Trong không gian riêng tư</strong>Phòng 1-1, đủ thời gian cho cả hai phía, không có ai khác nghe.</div></div>
+        <div class="t-item"><div class="t-icon">✓</div><div class="t-text"><strong>Đã có cuộc nói chuyện trước</strong>Họ biết kỳ vọng, biết điều cần cải thiện — đây là cuộc theo dõi tiến trình.</div></div>
+        <div class="t-item"><div class="t-icon">✓</div><div class="t-text"><strong>Khi mục tiêu là giúp đỡ</strong>Không để trút bực bội, không để "xử lý" — mà để trao sự thật một cách tôn trọng.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MATRIX ════════════ -->
+<div class="section sp-sm">
+  <div class="section-head">
+    <div class="label label-rule">Ma trận quyết định — nói chung hay nói riêng</div>
+    <p class="section-intro">Tùy quy mô sự cố và đối tượng, cách xử lý sẽ khác nhau. Đây là bản đồ ra quyết định nhanh.</p>
+  </div>
+  <div class="matrix-axis-row">
+    <div class="axis-lbl">← Sự cố nhỏ / cá nhân</div>
+    <div class="axis-lbl">Sự cố lớn / ảnh hưởng team →</div>
+  </div>
+  <div class="matrix-grid sp">
+    <div class="m-cell">
+      <div class="m-tag">Nói chung · Sự cố nhỏ</div>
+      <div class="m-title">Phân tích quy trình, không phân tích con người</div>
+      <div class="m-body">Hỏi team: "Quy trình nào đã không hoạt động?" Không nêu tên cá nhân. Biến sự cố thành bài học tập thể — ai cũng học được gì đó mà không ai phải xấu hổ.</div>
+      <div class="m-eg">Kết quả: team học được điều hữu ích mà không ai bị hy sinh làm vật tế thần.</div>
+    </div>
+    <div class="m-cell hi">
+      <div class="m-tag">Nói chung · Sự cố lớn</div>
+      <div class="m-title">Kiểm soát tình huống trước — đánh giá sau</div>
+      <div class="m-body">Ổn định team, giao nhiệm vụ rõ ràng, đưa ra hướng xử lý. Tuyệt đối không đánh giá cá nhân trước đám đông dù áp lực lớn đến đâu.</div>
+      <div class="m-eg">Nguyên tắc vàng: khi nhà đang cháy không phải lúc họp rút kinh nghiệm. Dập lửa trước.</div>
+    </div>
+    <div class="m-cell">
+      <div class="m-tag">Nói riêng · Sự cố nhỏ</div>
+      <div class="m-title">Phản hồi xây dựng trong 24–48 giờ</div>
+      <div class="m-body">Gặp riêng, nêu sự việc cụ thể, hỏi trước khi kết luận, đặt kỳ vọng rõ ràng. Mục tiêu: người kia biết mình cần làm gì khác đi — không phải cảm thấy tệ.</div>
+      <div class="m-eg">Không phán xét tính cách hay động cơ. Chỉ nói về hành vi và kết quả.</div>
+    </div>
+    <div class="m-cell">
+      <div class="m-tag">Nói riêng · Sự cố lớn</div>
+      <div class="m-title">Cuộc trò chuyện thật — dùng khung 5 bước</div>
+      <div class="m-body">Đây là nơi sự thật được trao. Đủ thời gian, đủ không gian. Nếu là lần thứ 3 — nói thẳng về lộ trình và hậu quả, không để mơ hồ.</div>
+      <div class="m-eg">Đây là nơi duy nhất bạn có thể dùng cụm từ "năng lực" — nếu đủ 3 điều kiện.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ 5-STEP FRAMEWORK ════════════ -->
+<div class="section sp-sm">
+  <div class="section-head">
+    <div class="label label-rule">Khung 5 bước — cuộc trò chuyện 1-1 sau sự cố</div>
+    <p class="section-intro">Khi đã đến đúng lúc, đúng nơi — đây là cách nói để phản hồi thực sự có tác dụng, thay vì chỉ tạo ra thêm tổn thương.</p>
+  </div>
+  <div class="steps sp">
+    <div class="step">
+      <div class="step-circle"><span class="step-n">1</span></div>
+      <div>
+        <div class="step-title">Sự việc cụ thể — không phán xét tính cách</div>
+        <p class="step-desc">Mô tả chính xác điều đã xảy ra: ngày nào, tình huống nào, hành động nào. Không dùng "luôn luôn", "không bao giờ", hay nhận xét về tính cách. Chỉ nêu sự việc quan sát được, có thể kiểm chứng.</p>
+        <div class="step-script">"Trong sự cố ngày 12/3, lô hàng 200 kiện được giao đến địa chỉ A thay vì địa chỉ B theo đơn. Đây là điều tôi muốn nói chuyện cụ thể hôm nay."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-n">2</span></div>
+      <div>
+        <div class="step-title">Tác động thực tế — không phóng đại, không thu nhỏ</div>
+        <p class="step-desc">Nêu rõ hậu quả cụ thể: với khách hàng, với team, với công ty. Không dùng ngôn ngữ cảm xúc như "anh đã làm tôi thất vọng". Chỉ nêu thực tế có thể đo đếm được.</p>
+        <div class="step-script">"Sự cố này dẫn đến khiếu nại từ khách, mất 2 ngày xử lý hậu quả, và khách hàng đang cân nhắc lại hợp đồng. Đây là tác động thực tế mà chúng ta cần nhìn thẳng vào."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-n">3</span></div>
+      <div>
+        <div class="step-title">Kỳ vọng rõ ràng — đủ cụ thể để đo được</div>
+        <p class="step-desc">"Làm tốt hơn" không phải kỳ vọng — đó là ước mơ. Kỳ vọng thực sự phải đủ cụ thể để cả hai bên đều hiểu giống nhau và có thể kiểm tra lại sau.</p>
+        <div class="step-script">"Trong tình huống đơn hàng có địa chỉ bất thường, tôi kỳ vọng anh xác nhận lại với khách trước khi xuất hàng — ngay cả khi điều đó làm chậm quy trình 30 phút."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-n">4</span></div>
+      <div>
+        <div class="step-title">Hỏi và lắng nghe — trước khi kết luận</div>
+        <p class="step-desc">Sau khi chia sẻ góc nhìn của bạn, hỏi để hiểu góc nhìn của họ. Có thể có thông tin bạn chưa biết. Có thể có lý do hợp lệ. Hoặc không — nhưng bạn cần hỏi trước khi kết luận bất cứ điều gì.</p>
+        <div class="step-script">"Anh thấy điều gì đã xảy ra trong tình huống đó? Có điều gì đã cản trở anh làm theo quy trình không? Tôi có thể hỗ trợ gì để điều này không lặp lại?"</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-n">5</span></div>
+      <div>
+        <div class="step-title">Bước tiếp theo rõ ràng — và hậu quả nếu là lần thứ 3+</div>
+        <p class="step-desc">Kết thúc bằng hành động cụ thể: ai làm gì, đến khi nào. Nếu đây là sự cố lặp lại lần thứ 3 — nói thẳng về lộ trình và hậu quả. Không để mơ hồ. Sự mơ hồ không bảo vệ ai.</p>
+        <div class="step-script">
+          <strong>Lần đầu:</strong>"Chúng ta sẽ bổ sung bước xác nhận địa chỉ vào checklist. Anh chịu trách nhiệm cập nhật và gửi lại trước thứ Sáu."<br><br>
+          <strong>Lần thứ 3:</strong>"Đây là lần thứ ba chúng ta nói chuyện về vấn đề tương tự. Tôi cần nói thẳng: nếu không có thay đổi rõ ràng trong 30 ngày tới, chúng ta phải xem xét lại vị trí này."
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TIMELINE ════════════ -->
+<div class="section sp-sm">
+  <div class="section-head">
+    <div class="label label-rule">Timeline — 72 giờ sau sự cố</div>
+    <p class="section-intro">Phần lớn sai lầm trong phản hồi xảy ra vì sai thứ tự. Đây là thứ tự đúng — được thiết kế để bảo vệ cả tổ chức lẫn cá nhân liên quan.</p>
+  </div>
+  <div class="tl-wrap sp">
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot d-red"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-phase ph-red">Ngay lập tức — giờ đầu tiên</div>
+        <div class="tl-title">Dập lửa. Không phân tích ai cả.</div>
+        <div class="tl-body">Xử lý sự cố, liên hệ khách hàng, giao nhiệm vụ cho team. Đây là lúc cảm xúc cao nhất và dữ liệu ít nhất — tuyệt đối không ra bất kỳ kết luận nào về con người.</div>
+        <div class="tl-infobox"><p><strong>Không làm:</strong> Không nêu tên ai, không kết luận ai sai, không hỏi "tại sao anh làm vậy?" trước mặt cả team. Những việc đó gây hại thêm mà không giải quyết được gì.</p></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot d-mid"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-phase ph-mid">Trong 24 giờ — họp team</div>
+        <div class="tl-title">Họp chung: hỏi hệ thống, không hỏi con người</div>
+        <div class="tl-body">Triệu tập team để phân tích sự cố theo góc độ quy trình. Câu hỏi đặt ra là về hệ thống, không về cá nhân. Mục tiêu: cả team hiểu điều gì đã không hoạt động và cam kết thay đổi gì.</div>
+        <div class="tl-infobox"><p><strong>Câu hỏi đúng:</strong> "Quy trình nào đã không hoạt động? Chúng ta cần thêm bước nào? Ai cần thêm hỗ trợ gì?" — không phải "Ai đã làm sai bước nào?"</p></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot d-indigo"></div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-phase ph-indigo">48–72 giờ — gặp riêng</div>
+        <div class="tl-title">1-1: phản hồi thật, đủ thời gian, đủ không gian</div>
+        <div class="tl-body">Đây mới là nơi cuộc trò chuyện thật xảy ra. Dùng khung 5 bước. Đặt câu hỏi nhiều hơn kết luận. Lắng nghe góc nhìn của họ. Kết thúc bằng hành động cụ thể, có thể kiểm tra lại.</div>
+        <div class="tl-infobox"><p><strong>Chuẩn bị trước:</strong> Biết rõ bạn muốn nói gì. Chọn thời gian đủ — không giữa hai cuộc họp, không cuối ngày khi cả hai đều mệt và thiếu kiên nhẫn.</p></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot d-sage"></div></div>
+      <div class="tl-right">
+        <div class="tl-phase ph-sage">Nếu là lần thứ 3 trở đi</div>
+        <div class="tl-title">Cuộc trò chuyện về lộ trình — nói thẳng</div>
+        <div class="tl-body">Lúc này — và chỉ lúc này — bạn có quyền dùng ngôn ngữ về năng lực. Nói rõ pattern đã thấy, hậu quả nếu không thay đổi, và thời hạn cụ thể. Đây không phải đe dọa — đây là sự thật được trao một cách tôn trọng.</div>
+        <div class="tl-infobox"><p><strong>Mục tiêu cuối:</strong> Cho người đó cơ hội cuối cùng để thay đổi — hoặc giúp họ tìm nơi phù hợp hơn. Không phải để "xử lý" hay trừng phạt. Tổ chức lành mạnh không phải nơi không có người ra đi — mà là nơi người ra đi vì lý do đúng và theo cách tử tế.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CLOSING ════════════ -->
+<div class="closing">
+  <div>
+    <div class="closing-head">Nói đúng là nghệ thuật. Nói sai là bạo lực có chức danh.</div>
+    <p class="closing-body">Nói "anh không có năng lực" mà không đủ 3 điều kiện, không đúng thời điểm, không đúng không gian — đó là bắt nạt được bọc trong ngôn ngữ quản lý chuyên nghiệp.<br><br>Còn nếu đủ điều kiện, đúng lúc, đúng nơi, đúng cách — thì đó là <strong>món quà khó chịu nhất mà một người quản lý có thể trao: sự thật</strong>. Không phải để kết thúc ai. Mà để họ có cơ hội thực sự để thay đổi — hoặc tìm được nơi phù hợp hơn với họ.<br><br>Một tổ chức lành mạnh không phải nơi không ai bị phê bình. Mà là nơi phê bình xảy ra đúng người, đúng lúc, đúng cách — và vì mục đích đúng.</p>
+  </div>
+  <div class="takeaways">
+    <div class="tk">
+      <div class="tk-icon ic-ink">1</div>
+      <div class="tk-text"><strong>Kiểm tra 3 điều kiện</strong>Trách nhiệm trực tiếp + Dữ liệu đủ + Quy trình phản hồi đã đi qua. Thiếu 1 trong 3 — bạn chưa có quyền kết luận gì cả.</div>
+    </div>
+    <div class="tk">
+      <div class="tk-icon ic-indigo">2</div>
+      <div class="tk-text"><strong>Nói chung về hệ thống — nói riêng về con người</strong>Không bao giờ đánh giá năng lực cá nhân trước đám đông. Bao giờ cũng gặp riêng và nói chuyện một-một trước.</div>
+    </div>
+    <div class="tk">
+      <div class="tk-icon ic-sage">3</div>
+      <div class="tk-text"><strong>Dùng khung 5 bước trong cuộc 1-1</strong>Sự việc cụ thể → Tác động thực tế → Kỳ vọng rõ → Lắng nghe → Bước tiếp theo. Theo đúng thứ tự đó.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<div class="footer">
+  <div class="footer-l">
+    <div class="footer-brand">Build Talents · Leadership Insight Series</div>
+    <div class="footer-copy">Rosie Đào Hạnh Giang · CEO Build Talents · 2026 · Có thể chia sẻ nội bộ</div>
+  </div>
+  <div class="footer-tags">
+    <span class="ft">#leadership</span>
+    <span class="ft">#feedback</span>
+    <span class="ft">#management</span>
+  </div>
+</div>
+
+</div><!-- .page -->
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/giu-nguoi-ba-dong-chay.html">
+<meta name="description" content="Cẩm nang thực địa về giữ chân lao động phổ thông, với tình huống xuyên suốt và các công cụ dùng ngay.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Giữ người trong ba dòng chảy — Cẩm nang cho học viên</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          obsidian: '#0D1033',
+          indigodeep: '#11144A',
+          navy: '#1a237e',
+          ivory: '#F6F3EC',
+          gold: '#C9A24B',
+          stone: '#8A8175',
+          brorange: '#FF9800',
+          brteal: '#009688',
+          brindigo: '#5C6BC0',
+        },
+        fontFamily: {
+          display: ['Oswald', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    background:#0D1033;
+    color:#F6F3EC;
+    font-family:'Fraunces',Georgia,serif;
+    font-optical-sizing:auto;
+    font-size:18px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-display{font-family:'Oswald',sans-serif;font-weight:500;}
+  .font-300{font-weight:300 !important;} .font-400{font-weight:400 !important;}
+  .font-500{font-weight:500 !important;} .font-600{font-weight:600 !important;}
+  .font-700{font-weight:700 !important;}
+  .kicker{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.28em;text-transform:uppercase;font-size:12.5px;}
+  .measure{max-width:44rem;}
+  .measure-narrow{max-width:38rem;}
+
+  /* grain / paper texture overlay */
+  .grain::before{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* glassmorphism */
+  .glass{
+    background:linear-gradient(160deg,rgba(246,243,236,.07),rgba(246,243,236,.02));
+    border:1px solid rgba(201,162,75,.22);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 18px 50px -18px rgba(0,0,0,.55), inset 0 1px 0 rgba(246,243,236,.06);
+  }
+  .glass-ivory{
+    background:#F6F3EC;color:#0D1033;border:1px solid rgba(13,16,51,.10);
+    box-shadow:0 24px 60px -22px rgba(0,0,0,.6);
+  }
+  .hairline{border-color:rgba(201,162,75,.28);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important;transition:none;}}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#C9A24B,#FF9800);z-index:60;width:0;}
+
+  /* nav */
+  .navdot{width:9px;height:9px;border-radius:50%;background:rgba(246,243,236,.25);transition:all .3s;display:block;}
+  .navdot.active{background:#C9A24B;transform:scale(1.5);}
+
+  a.jump{color:#C9A24B;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4);}
+
+  /* currents svg */
+  .flow{fill:none;stroke-width:2.4;stroke-linecap:round;}
+  @media (prefers-reduced-motion:no-preference){
+    .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s ease forwards;}
+    .draw.d2{animation-delay:.4s;}.draw.d3{animation-delay:.8s;}
+    @keyframes draw{to{stroke-dashoffset:0;}}
+  }
+
+  /* bar chart */
+  .bar-track{background:rgba(246,243,236,.08);border-radius:3px;overflow:hidden;height:34px;}
+  .bar-fill{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);border-radius:3px;}
+  .bar-row{cursor:pointer;}
+  .bar-row:hover .bar-label{color:#fff;}
+
+  /* calendar */
+  .cal-cell{aspect-ratio:1/1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:12px;position:relative;}
+  .risk-hi{background:#FF9800;color:#0D1033;font-weight:600;}
+  .risk-mid{background:rgba(255,152,0,.28);color:#FF9800;}
+  .risk-lo{background:rgba(0,150,136,.20);color:#4db6ac;}
+  .risk-vin{background:rgba(255,152,0,.16);color:#ffb74d;}
+
+  input[type=range]{accent-color:#C9A24B;}
+  .field{background:rgba(246,243,236,.06);border:1px solid rgba(201,162,75,.3);color:#F6F3EC;border-radius:6px;padding:8px 12px;font-family:'Oswald',sans-serif;width:100%;}
+  .field:focus{outline:2px solid #C9A24B;outline-offset:1px;}
+
+  ::selection{background:#C9A24B;color:#0D1033;}
+
+  @media print{
+    #progress,#topnav,#sidenav{display:none;}
+    body{background:#fff;color:#111;font-size:11pt;}
+    .glass,.glass-ivory{box-shadow:none;background:#fff;border:1px solid #ccc;color:#111;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body class="grain">
+<div id="progress"></div>
+
+<!-- top nav -->
+<div id="topnav" class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="font-display font-600 tracking-wide text-ivory text-lg">BUILD <span class="text-gold">TALENTS</span></div>
+    <button onclick="window.print()" class="font-display text-xs tracking-widest uppercase text-ivory/70 border border-gold/40 rounded px-4 py-2 hover:bg-gold/10 hover:text-gold transition">In / Lưu PDF</button>
+  </div>
+</div>
+
+<!-- side nav dots -->
+<nav id="sidenav" class="hidden lg:flex flex-col gap-4 fixed right-8 top-1/2 -translate-y-1/2 z-50" aria-label="Điều hướng">
+  <a href="#hero" class="navdot" title="Mở đầu"></a>
+  <a href="#case" class="navdot" title="Tình huống Đông Hải"></a>
+  <a href="#luc" class="navdot" title="Ba dòng chảy"></a>
+  <a href="#nguyen-tac" class="navdot" title="Nguyên tắc gốc"></a>
+  <a href="#nut-that" class="navdot" title="Nút thắt đào tạo"></a>
+  <a href="#chan-doan" class="navdot" title="Chẩn đoán"></a>
+  <a href="#lich" class="navdot" title="Lịch lao động"></a>
+  <a href="#matran" class="navdot" title="Ma trận quyết định"></a>
+  <a href="#vitri" class="navdot" title="Theo vị trí"></a>
+  <a href="#playbook" class="navdot" title="Ba playbook"></a>
+  <a href="#chiphi" class="navdot" title="Máy tính chi phí"></a>
+  <a href="#ketqua" class="navdot" title="Kết quả"></a>
+  <a href="#lop" class="navdot" title="Đứng lớp"></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero" class="relative min-h-screen flex items-center px-6 pt-24 pb-16 overflow-hidden">
+  <div class="absolute inset-0 -z-0" style="background:radial-gradient(1200px 600px at 78% 12%,rgba(92,107,192,.28),transparent 60%),radial-gradient(900px 500px at 8% 88%,rgba(0,150,136,.16),transparent 60%);"></div>
+  <div class="max-w-6xl mx-auto w-full relative z-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="kicker text-gold mb-6">Cẩm nang thực địa · Quản trị lao động phổ thông tại Quảng Ninh</p>
+      <h1 class="font-serif font-300 leading-[.98] tracking-tight" style="font-size:clamp(44px,7vw,86px);">
+        Giữ người<br>trong <span class="italic text-gold">ba dòng chảy</span>
+      </h1>
+      <p class="font-serif text-ivory/85 mt-8 measure-narrow" style="font-size:clamp(19px,2.2vw,23px);line-height:1.5;">
+        Doanh nghiệp của bạn không mất người vì một lý do. Bạn đang đứng giữa ba dòng chảy cùng rút người đi một lúc — và mỗi dòng đòi một cách xử lý khác hẳn nhau.
+      </p>
+      <p class="font-display text-ivory/55 mt-8 text-sm tracking-wide uppercase">Dành cho học viên là các doanh nghiệp dùng nhiều lao động phổ thông</p>
+      <div class="mt-10 flex flex-wrap gap-8">
+        <div><div class="font-serif text-gold" style="font-size:44px;line-height:1;" data-count="3">0</div><div class="font-display uppercase tracking-widest text-xs text-ivory/60 mt-2">dòng chảy</div></div>
+        <div><div class="font-serif text-brorange" style="font-size:44px;line-height:1;" data-count="150" data-suffix="K">0</div><div class="font-display uppercase tracking-widest text-xs text-ivory/60 mt-2">Vin tuyển toàn quốc</div></div>
+        <div><div class="font-serif text-brteal" style="font-size:44px;line-height:1;" data-count="4">0</div><div class="font-display uppercase tracking-widest text-xs text-ivory/60 mt-2">công cụ dùng ngay</div></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 sm:p-8">
+      <svg viewBox="0 0 480 320" role="img" aria-label="Sơ đồ ba dòng chảy lao động: sóng Vin đi ít quay lại; mùa gặt và du lịch đi rồi vòng về" class="w-full h-auto">
+        <rect x="24" y="128" width="118" height="64" rx="8" fill="rgba(246,243,236,.06)" stroke="#C9A24B" stroke-width="1.4"/>
+        <text x="83" y="153" text-anchor="middle" fill="#F6F3EC" font-family="Oswald" font-size="13" font-weight="500">ĐỘI NGŨ</text>
+        <text x="83" y="173" text-anchor="middle" fill="#F6F3EC" font-family="Oswald" font-size="13" font-weight="500">LAO ĐỘNG</text>
+
+        <!-- Vin -->
+        <path class="flow draw" style="--len:420" stroke="#FF9800" d="M142 146 C 250 96, 330 74, 430 66"/>
+        <path class="flow" stroke="#FF9800" d="M416 58 L 434 66 L 416 76"/>
+        <circle cx="430" cy="40" r="4" fill="#FF9800"/>
+        <text x="454" y="45" text-anchor="end" fill="#FF9800" font-family="Oswald" font-size="14" font-weight="600">SÓNG VIN</text>
+        <text x="454" y="90" text-anchor="end" fill="#ffb74d" font-family="Oswald" font-size="11">lương cao · ít quay lại</text>
+
+        <!-- Mua gat -->
+        <path class="flow draw d2" style="--len:520" stroke="#009688" d="M142 162 C 260 172, 330 156, 424 156 C 330 144, 260 156, 150 156"/>
+        <circle cx="430" cy="156" r="4" fill="#009688"/>
+        <text x="454" y="150" text-anchor="end" fill="#4db6ac" font-family="Oswald" font-size="14" font-weight="600">MÙA GẶT</text>
+        <text x="454" y="170" text-anchor="end" fill="#4db6ac" font-family="Oswald" font-size="11">về quê · trở lại</text>
+
+        <!-- Du lich -->
+        <path class="flow draw d3" style="--len:560" stroke="#5C6BC0" d="M142 180 C 250 250, 330 262, 424 258 C 330 248, 250 236, 150 226"/>
+        <circle cx="430" cy="258" r="4" fill="#5C6BC0"/>
+        <text x="454" y="252" text-anchor="end" fill="#9fa8da" font-family="Oswald" font-size="14" font-weight="600">MÙA DU LỊCH</text>
+        <text x="454" y="272" text-anchor="end" fill="#9fa8da" font-family="Oswald" font-size="11">đi hè · về mùa thấp điểm</text>
+      </svg>
+      <p class="font-serif text-ivory/60 text-sm mt-4 italic leading-relaxed">Một dòng đi mà không về. Hai dòng đi rồi vòng lại. Đọc đúng bản chất từng dòng là bước đầu tiên của mọi chiến lược giữ người.</p>
+    </div>
+  </div>
+</header>
+
+<main class="relative z-10">
+
+<!-- ============ CASE INTRO ============ -->
+<section id="case" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal grid lg:grid-cols-[1fr_1.3fr] gap-12 items-start">
+      <div>
+        <p class="kicker text-brteal mb-4">Tình huống xuyên suốt</p>
+        <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(30px,4vw,46px);">Công ty Đông Hải,<br>cụm cảng Cái Lân</h2>
+        <p class="text-ivory/75 mt-6 measure-narrow">Xuyên suốt cẩm nang này, chúng ta sẽ theo chân một doanh nghiệp cụ thể để mỗi khái niệm đều có chỗ bám. Với mỗi công cụ, bạn sẽ thấy đủ bốn nhịp: <span class="text-gold">bối cảnh</span> nào dẫn tới nó, <span class="text-gold">vấn đề</span> nó giải quyết, <span class="text-gold">cách dùng</span> công cụ, và <span class="text-gold">kết quả</span> thu được.</p>
+        <p class="text-ivory/45 text-sm mt-6 italic measure-narrow">Đông Hải là tình huống tổng hợp, hư cấu dựa trên các mẫu hình có thật ở Quảng Ninh — không phải một doanh nghiệp cụ thể. Số liệu dùng để minh họa phương pháp.</p>
+      </div>
+      <div class="glass rounded-2xl p-8">
+        <p class="kicker text-gold mb-6">Hồ sơ doanh nghiệp</p>
+        <div class="grid grid-cols-3 gap-6 text-center">
+          <div><div class="font-serif text-ivory" style="font-size:40px;line-height:1;" data-count="118">0</div><div class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2">lao động phổ thông</div></div>
+          <div><div class="font-serif text-ivory" style="font-size:40px;line-height:1;" data-count="28">0</div><div class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2">tài xế</div></div>
+          <div><div class="font-serif text-ivory" style="font-size:40px;line-height:1;" data-count="16">0</div><div class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2">nhân viên kho</div></div>
+        </div>
+        <div class="h-px bg-gold/20 my-7"></div>
+        <p class="text-ivory/75 text-[16px] leading-relaxed">Doanh nghiệp vận tải và kho vận gần cảng Cái Lân, TP Hạ Long. 74 công nhân bốc xếp — đóng gói — kho, trong đó phần lớn đến từ các huyện miền núi Bình Liêu, Ba Chẽ, Tiên Yên. Lương công nhân 8–11 triệu, tài xế 12–16 triệu, thủ kho 10–13 triệu. Vận hành phụ thuộc mùa hàng qua cảng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. BA DÒNG CHẢY ============ -->
+<section id="luc" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-14">
+      <p class="kicker text-gold mb-4">Phần 1 — Chẩn bệnh</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(30px,4.4vw,50px);">Ba dòng chảy đang rút người</h2>
+      <p class="text-ivory/75 mt-6">Hầu hết học viên đến lớp với một câu hỏi: "Làm sao giữ người khi Vin về?". Nếu chỉ nhìn thấy Vin, họ sẽ chữa sai bệnh. Ở Quảng Ninh lúc này có ba lực kéo người lao động ra khỏi doanh nghiệp cùng lúc, vận hành theo ba logic khác nhau.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Vin -->
+      <div class="reveal glass rounded-xl p-7" style="border-color:rgba(255,152,0,.35);">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-brorange"></span>
+          <span class="font-display uppercase tracking-widest text-sm text-brorange">Dòng 1 · Sóng Vin</span>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Hệ sinh thái xây dựng Vingroup tuyển khoảng <strong class="text-brorange">150.000</strong> lao động toàn quốc, thu nhập công bố tới <strong class="text-brorange">47 triệu/tháng</strong>. Riêng tuyến đường sắt Hà Nội – Quảng Ninh cần ngay <strong class="text-brorange">25.000</strong> người; 5 tháng đầu 2026 đã tuyển 60.000. Nhưng đây là việc dự án: hết công trình là hết việc, thu nhập bấp bênh theo sản lượng, lao động nặng, xa nhà.</p>
+        <p class="font-display uppercase tracking-widest text-xs text-brorange/80 mt-5">Bản chất: cú sốc lương cấu trúc</p>
+      </div>
+      <!-- Mua gat -->
+      <div class="reveal glass rounded-xl p-7" style="border-color:rgba(0,150,136,.35);">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-brteal"></span>
+          <span class="font-display uppercase tracking-widest text-sm text-brteal">Dòng 2 · Mùa gặt</span>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Phần lớn lao động phổ thông đến từ vùng cao. Họ làm vài tháng rồi về quê mùa gặt. Đây không phải "nhảy việc vì lương" — mà là nghĩa vụ với ruộng nương và gia đình, gắn với lịch nông nghiệp từng vùng. Bạn không giữ được bằng tiền, vì thứ kéo họ về không phải tiền.</p>
+        <p class="font-display uppercase tracking-widest text-xs text-brteal/80 mt-5">Bản chất: vắng mặt theo chu kỳ</p>
+      </div>
+      <!-- Du lich -->
+      <div class="reveal glass rounded-xl p-7" style="border-color:rgba(92,107,192,.4);">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-brindigo"></span>
+          <span class="font-display uppercase tracking-widest text-sm text-brindigo">Dòng 3 · Du lịch</span>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Quảng Ninh là thủ phủ du lịch. Mỗi mùa cao điểm, ngành dịch vụ trả lương vọt lên và hút mạnh lao động; hết mùa họ mới quay lại làm việc khác. Trong mắt nhóm này, doanh nghiệp của bạn dễ trở thành "chỗ làm tạm của mùa thấp điểm".</p>
+        <p class="font-display uppercase tracking-widest text-xs text-brindigo/80 mt-5">Bản chất: cạnh tranh mùa vụ</p>
+      </div>
+    </div>
+
+    <!-- methodology -->
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#C9A24B;">
+      <p class="kicker text-gold mb-3">Cơ sở phương pháp luận</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed"><strong>Mô hình "cú sốc" trong nghỉ việc</strong> (Unfolding Model of Turnover — Lee &amp; Mitchell, 1994) cho thấy người lao động thường rời đi sau một <em>cú sốc</em> cụ thể, chứ không chỉ do bất mãn tích tụ. Vin về là một cú sốc như thế. Hệ quả thực tiễn: đừng vội kết luận "họ đi vì lương thấp" — cú sốc chỉ là ngòi nổ, còn ngòi đó có phát hay không phụ thuộc gốc rễ bên trong doanh nghiệp. Về kinh tế lao động, một nhà tuyển dụng lớn tràn vào thị trường sẽ nâng mặt bằng lương, biến doanh nghiệp nhỏ thành "người chấp nhận giá" — nên đối đầu bằng lương là thế trận thua từ đầu.</p>
+    </div>
+
+    <!-- case beat -->
+    <div class="reveal mt-8">
+      <div class="glass-ivory rounded-xl overflow-hidden measure">
+        <div class="grid sm:grid-cols-[130px_1fr]">
+          <div class="bg-obsidian p-5 flex sm:flex-col items-center sm:items-start justify-center gap-2">
+            <span class="font-display uppercase tracking-widest text-xs text-gold">Đông Hải</span>
+            <span class="font-serif italic text-ivory/70 text-sm">Vấn đề</span>
+          </div>
+          <div class="p-6">
+            <p class="text-obsidian/90 text-[16px] leading-relaxed">Sáu tháng đầu 2026, Đông Hải mất <strong>34/118</strong> người — tỷ lệ nghỉ nửa năm gần <strong>29%</strong>. Giám đốc định phản ứng bằng cách tăng lương toàn bộ 15%. Nhưng khi ngồi lại, chưa ai biết chắc trong 34 người đó, thật sự bao nhiêu người đi vì Vin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. NGUYÊN TẮC GỐC ============ -->
+<section id="nguyen-tac" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-gold mb-4">Phần 2 — Đổi cách nhìn</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(30px,4.4vw,50px);">Từ "giữ người" sang<br>"quản trị dòng chảy"</h2>
+      <p class="text-ivory/75 mt-6">Phản xạ quen thuộc coi mọi biến động nhân sự là thất bại cần triệt tiêu, và công cụ mặc định là tăng lương. Với bức tranh Quảng Ninh, phản xạ đó vừa tốn tiền vừa vô ích. Một phần lớn dòng chảy lao động ở đây là <span class="text-gold">có quy luật</span> — mà cái gì có quy luật thì quản trị được như một cái lịch.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal glass rounded-xl p-7">
+        <div class="font-serif text-gold" style="font-size:34px;">01</div>
+        <h3 class="font-display uppercase tracking-wide text-lg text-ivory mt-3 mb-3">Đừng đấu thứ chắc thua</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Không chạy đua lương với Vin, cũng không với du lịch mùa cao điểm. Cạnh tranh trên thứ đối thủ không có: ổn định, gần nhà, đều đặn, an toàn, có tương lai.</p>
+      </div>
+      <div class="reveal glass rounded-xl p-7">
+        <div class="font-serif text-gold" style="font-size:34px;">02</div>
+        <h3 class="font-display uppercase tracking-wide text-lg text-ivory mt-3 mb-3">Thiết kế quanh chu kỳ</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Mùa gặt sẽ đến dù bạn muốn hay không. Việc của bạn không phải ngăn nó, mà là sắp xếp sản xuất, hợp đồng và nguồn nhân lực để đợt vắng mặt đó không làm sập vận hành.</p>
+      </div>
+      <div class="reveal glass rounded-xl p-7">
+        <div class="font-serif text-gold" style="font-size:34px;">03</div>
+        <h3 class="font-display uppercase tracking-wide text-lg text-ivory mt-3 mb-3">Tách "mất hẳn" với "vắng rồi về"</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Người theo Vin thường đi luôn. Người về mùa gặt hay đi du lịch sẽ quay lại — nếu bạn giữ đúng cửa. Hai loại này cần hai chiến lược ngược nhau.</p>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#C9A24B;">
+      <p class="kicker text-gold mb-3">Cơ sở phương pháp luận</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed"><strong>Nghỉ việc chức năng và phi chức năng</strong> (Dalton, Todor &amp; Krackhardt, 1982) chỉ ra một điều nhiều nhà quản lý bỏ qua: không phải mọi cuộc ra đi đều xấu. Mất một người dễ thay thế là <em>nghỉ việc chức năng</em> — vô hại, đôi khi có lợi. Mất một người khó thay và tạo giá trị cao mới là <em>nghỉ việc phi chức năng</em> — thứ phải chặn. Vì vậy chỉ số turnover gộp gần như vô nghĩa; hãy đo tỷ lệ quay lại của nhóm mùa vụ, độ phủ nhân lực tháng cao điểm, và chi phí thay thế mỗi vị trí khó thay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2B. NÚT THẮT — CHI PHÍ ĐÀO TẠO ============ -->
+<section id="nut-that" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-brorange mb-4">Nút thắt · Ràng buộc quyết định tất cả</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Khi mất một người là đốt một tháng đào tạo</h2>
+      <p class="text-ivory/75 mt-6">Những công việc này cần người toàn thời gian, và phải mất ít nhất một tháng đào tạo mới làm được. Đây không phải nhân công casual dùng rồi thay. Ràng buộc đó lật lại ba điều tưởng như đã chốt ở phần trước.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal glass rounded-xl p-7">
+        <span class="font-display uppercase tracking-widest text-sm text-brorange">Lật điểm 1</span>
+        <h3 class="font-serif font-500 text-xl text-ivory mt-3 mb-3">Giữ người đắt giá hơn ta tưởng</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Mỗi lần mất người trong vai trò đã đào tạo là đốt trọn một tháng đầu tư cộng năng suất tụt khi người mới còn xanh. Điều này củng cố — không làm yếu đi — lý do phải đầu tư giữ nhóm đã đào tạo.</p>
+      </div>
+      <div class="reveal glass rounded-xl p-7">
+        <span class="font-display uppercase tracking-widest text-sm text-brorange">Lật điểm 2</span>
+        <h3 class="font-serif font-500 text-xl text-ivory mt-3 mb-3">Nguồn quay về, không phải cửa quay vòng</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Không thể tráo lao động mùa vụ như nhân công casual, vì mỗi người mới lại tốn một tháng. Nhóm thời vụ phải là cùng những gương mặt đã đào tạo, đi rồi quay lại. Cam kết nhận lại giờ là trụ cột, không phải điểm cộng.</p>
+      </div>
+      <div class="reveal glass rounded-xl p-7">
+        <span class="font-display uppercase tracking-widest text-sm text-brorange">Lật điểm 3</span>
+        <h3 class="font-serif font-500 text-xl text-ivory mt-3 mb-3">Lao động mùa vụ hết còn "dễ thay"</h3>
+        <p class="text-ivory/75 text-[15px] leading-relaxed">Một lao động miền núi đã qua đào tạo và chắc chắn quay lại phải được kéo lên trục "khó thay thế" trong ma trận — chuyển từ ô <em>buông</em> sang ô <em>giữ để họ quay về</em>. Đây là đính chính so với phần trước.</p>
+      </div>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-2 gap-6 mt-8">
+      <div class="glass rounded-xl p-7" style="border-top:3px solid #C9A24B;">
+        <p class="kicker text-gold mb-3">Đòn bẩy mới 1 · Đa năng hóa đội lõi</p>
+        <p class="text-ivory/80 text-[15px] leading-relaxed">Khi tuyển-mới-thay-thế đắt như vậy, đừng giữ một lớp vành đai đông mà rẻ (không còn rẻ nữa). Hãy huấn luyện đội ổn định làm được nhiều việc, để một đội nhỏ hơn nhưng giữ chắc tự hấp thụ khoảng trống mùa vụ mà không phải tuyển người xanh mỗi đợt. Đây là cánh tay <em>linh hoạt chức năng</em> trong mô hình Atkinson mà phần trước mới dùng một nửa.</p>
+      </div>
+      <div class="glass rounded-xl p-7" style="border-top:3px solid #C9A24B;">
+        <p class="kicker text-gold mb-3">Đòn bẩy mới 2 · Rút ngắn chính tháng đào tạo</p>
+        <p class="text-ivory/80 text-[15px] leading-relaxed">Một tháng ramp-up không phải hằng số. Chia việc thành phần "làm được ngay" và phần "cần tay nghề"; chuẩn hóa quy trình thành checklist; kèm cặp một–một; làm tài liệu dễ hiểu, kể cả bằng hình ảnh cho lao động miền núi. Mỗi ngày cắt bớt là tiền tiết kiệm trên <em>mọi</em> lần tuyển và tái tuyển.</p>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#FF9800;">
+      <p class="kicker text-brorange mb-3">⚠ Về hợp đồng đào tạo ràng buộc</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed">Bộ luật Lao động 2019 cho phép thỏa thuận hoàn trả chi phí đào tạo nếu có hợp đồng đào tạo nghề. Nhưng với khóa đào tạo tại chỗ một tháng, ràng buộc kiểu này vừa khó áp dụng về pháp lý vừa dễ làm hỏng thiện chí. Giữ người bằng sự gắn kết và đối xử tử tế bền hơn giữ bằng điều khoản phạt — đừng dùng nó làm công cụ chính.</p>
+    </div>
+
+    <div class="reveal mt-8">
+      <div class="glass-ivory rounded-xl overflow-hidden measure">
+        <div class="grid sm:grid-cols-[130px_1fr]">
+          <div class="bg-obsidian p-5 flex sm:flex-col items-center sm:items-start justify-center gap-2">
+            <span class="font-display uppercase tracking-widest text-xs text-gold">Đông Hải</span>
+            <span class="font-serif italic text-ivory/70 text-sm">Mảnh còn thiếu</span>
+          </div>
+          <div class="p-6">
+            <p class="text-obsidian/90 text-[16px] leading-relaxed">Khi 9 công nhân miền núi về mùa gặt và Đông Hải tuyển 9 người mới thay, họ đã âm thầm trả <strong>9 tháng đào tạo</strong> cộng năng suất tụt khi người mới còn xanh — một khoản không ai ghi vào sổ. Sửa đúng chỗ này bằng cách cam kết nhận lại đúng 9 người đó thì mùa gặt sau gần như không phải đào tạo ai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CÔNG CỤ 1 — CHẨN ĐOÁN ============ -->
+<section id="chan-doan" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-brteal mb-4">Công cụ 1 · Chẩn đoán lý do thật</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Ai đang đi — và đi vì lý do gì thật?</h2>
+      <p class="text-ivory/75 mt-6">Trước khi bàn giải pháp, buộc học viên nhìn vào dữ liệu của chính họ. Với mỗi người nghỉ, ghi lại vị trí, độ tuổi, quê quán, và <em>lý do thật</em>. Bấm vào từng thanh dưới đây để thấy insight.</p>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-[1.2fr_1fr] gap-10 items-start">
+      <div class="glass rounded-2xl p-8">
+        <div class="flex items-baseline justify-between mb-6">
+          <p class="font-display uppercase tracking-widest text-sm text-ivory/70">34 người nghỉ · 6 tháng đầu 2026</p>
+          <p class="font-serif text-gold text-sm italic">Đông Hải</p>
+        </div>
+        <div id="reasonChart" class="space-y-5"></div>
+      </div>
+      <div class="glass-ivory rounded-2xl p-8">
+        <p class="kicker text-brteal mb-3">Insight</p>
+        <p id="reasonInsight" class="text-obsidian/85 text-[16px] leading-relaxed min-h-[120px]">Bấm vào một thanh để đọc phân tích cho từng nhóm lý do nghỉ việc.</p>
+        <div class="h-px bg-obsidian/10 my-6"></div>
+        <p class="font-serif italic text-obsidian" style="font-size:22px;line-height:1.4;">Chỉ <span class="text-brorange not-italic font-500">12/34</span> người thật sự đi vì Vin. 22 người còn lại xử lý được mà không cần đấu lương.</p>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#C9A24B;">
+      <p class="kicker text-gold mb-3">Cơ sở phương pháp luận</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed">Nhóm "lý do nội bộ" phản ánh <strong>các yếu tố duy trì</strong> trong thuyết hai yếu tố của Herzberg (1968): lương trả trễ, tăng ca tính không rõ, quản lý thiếu tôn trọng. Chúng không tạo động lực khi có, nhưng khi thiếu thì đủ để đẩy người ta đi — và khi thị trường căng, mọi thiếu sót âm ỉ đều biến thành lý do nghỉ. Bịt những lỗ hổng này gần như không tốn thêm tiền mà hiệu quả hơn tăng lương 10%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CÔNG CỤ 2 — LỊCH LAO ĐỘNG ============ -->
+<section id="lich" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-brindigo mb-4">Công cụ 2 · Lịch lao động 12 tháng</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Biến cái đoán được thành cái lên lịch được</h2>
+      <p class="text-ivory/75 mt-6">Đánh dấu, theo từng tháng, mức rủi ro mất người của mỗi dòng chảy dựa trên bản đồ mùa vụ và mùa du lịch của chính doanh nghiệp. Khi ba hàng nằm cạnh nhau, điểm nóng lộ ra ngay.</p>
+    </div>
+
+    <div class="reveal glass rounded-2xl p-6 sm:p-8">
+      <div id="calGrid"></div>
+      <div class="flex flex-wrap gap-6 mt-6 font-display uppercase tracking-widest text-[11px] text-ivory/70">
+        <span class="flex items-center gap-2"><span class="w-4 h-4 rounded risk-hi"></span> Rủi ro cao — chuẩn bị trước</span>
+        <span class="flex items-center gap-2"><span class="w-4 h-4 rounded risk-mid"></span> Rủi ro vừa</span>
+        <span class="flex items-center gap-2"><span class="w-4 h-4 rounded risk-lo"></span> Ổn định</span>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mt-8">
+      <div class="reveal glass rounded-xl p-7 border-l-4" style="border-left-color:#C9A24B;">
+        <p class="kicker text-gold mb-3">Cơ sở phương pháp luận</p>
+        <p class="text-ivory/80 text-[16px] leading-relaxed"><strong>Mô hình "doanh nghiệp linh hoạt"</strong> (Atkinson, 1984) phân tách lực lượng lao động thành <em>lõi</em> ổn định và <em>vành đai</em> co giãn. Doanh nghiệp không nên đặt toàn bộ vận hành lên nhóm có chu kỳ vắng mặt cố định. Lịch 12 tháng chính là công cụ để thiết kế lớp vành đai đó — và để nhận ra một điều quý: nhóm rảnh của chu kỳ này (du lịch mùa đông) có thể lấp đúng lúc nhóm kia biến động (miền núi mùa gặt). Ghép các chu kỳ lệch pha lại để san phẳng nhân lực cả năm.</p>
+      </div>
+      <div class="reveal glass-ivory rounded-xl overflow-hidden self-start">
+        <div class="grid sm:grid-cols-[130px_1fr]">
+          <div class="bg-brindigo p-5 flex sm:flex-col items-center sm:items-start justify-center gap-2">
+            <span class="font-display uppercase tracking-widest text-xs text-white">Đông Hải</span>
+            <span class="font-serif italic text-white/85 text-sm">Công cụ + Kết quả</span>
+          </div>
+          <div class="p-6">
+            <p class="text-obsidian/90 text-[16px] leading-relaxed">Vẽ lịch xong, Đông Hải thấy tháng 5–6 (đỉnh gặt) và tháng 6–8 (đỉnh du lịch) chồng lên nhau — đúng lúc mùa hàng qua cảng cao. Họ dời một phần đơn hàng linh hoạt sang tháng thấp điểm và dùng nhóm lao động du lịch rảnh mùa đông để bù. <strong>Kết quả: không còn phải từ chối đơn hàng</strong> trong tháng đỉnh như quý trước.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CÔNG CỤ 3 — MA TRẬN ============ -->
+<section id="matran" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-brteal mb-4">Công cụ 3 · Ma trận quyết định</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Giữ, buông, hay đầu tư có chọn lọc</h2>
+      <p class="text-ivory/75 mt-6">Cố giữ tất cả là cách nhanh nhất để vừa cạn tiền vừa mất đúng người đáng giữ. Xếp mỗi cá nhân theo hai trục: mức độ khó thay thế và nguy cơ ra đi. Vị trí trên ma trận quyết định cách ứng xử.</p>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+      <div class="glass rounded-2xl p-6 sm:p-8">
+        <svg viewBox="0 0 420 380" class="w-full h-auto" role="img" aria-label="Ma trận hai trục: khó thay thế và nguy cơ ra đi, với các vị trí lao động được đặt vào bốn ô">
+          <!-- quadrant backgrounds -->
+          <rect x="60" y="30" width="150" height="150" fill="rgba(0,150,136,.10)"/>
+          <rect x="210" y="30" width="150" height="150" fill="rgba(201,162,75,.14)"/>
+          <rect x="60" y="180" width="150" height="150" fill="rgba(246,243,236,.04)"/>
+          <rect x="210" y="180" width="150" height="150" fill="rgba(255,152,0,.10)"/>
+          <!-- axes -->
+          <line x1="60" y1="30" x2="60" y2="330" stroke="#C9A24B" stroke-width="1.4"/>
+          <line x1="60" y1="330" x2="360" y2="330" stroke="#C9A24B" stroke-width="1.4"/>
+          <!-- labels -->
+          <text x="210" y="358" text-anchor="middle" fill="#F6F3EC" font-family="Oswald" font-size="12" letter-spacing="1">NGUY CƠ RA ĐI  →</text>
+          <text x="30" y="180" text-anchor="middle" fill="#F6F3EC" font-family="Oswald" font-size="12" letter-spacing="1" transform="rotate(-90 30 180)">KHÓ THAY THẾ  →</text>
+          <!-- quadrant titles -->
+          <text x="135" y="50" text-anchor="middle" fill="#4db6ac" font-family="Oswald" font-size="11" font-weight="600">BẢO VỆ NHÓM LÕI</text>
+          <text x="285" y="50" text-anchor="middle" fill="#C9A24B" font-family="Oswald" font-size="11" font-weight="600">ĐẦU TƯ CHỌN LỌC</text>
+          <text x="135" y="320" text-anchor="middle" fill="#8A8175" font-family="Oswald" font-size="11" font-weight="600">DUY TRÌ NHẸ</text>
+          <text x="285" y="320" text-anchor="middle" fill="#FF9800" font-family="Oswald" font-size="11" font-weight="600">BUÔNG HÒA KHÍ</text>
+          <!-- points -->
+          <g font-family="Oswald" font-size="11">
+            <circle cx="270" cy="95" r="7" fill="#C9A24B"/><text x="282" y="99" fill="#F6F3EC">Thủ kho hệ thống</text>
+            <circle cx="245" cy="130" r="7" fill="#C9A24B"/><text x="257" y="134" fill="#F6F3EC">Tài xế tuyến chính</text>
+            <circle cx="120" cy="120" r="7" fill="#4db6ac"/><text x="132" y="124" fill="#F6F3EC">Công nhân neo địa phương</text>
+            <circle cx="300" cy="250" r="7" fill="#FF9800"/><text x="200" y="254" fill="#F6F3EC" text-anchor="end">Công nhân trẻ cơ động</text>
+            <circle cx="285" cy="285" r="7" fill="#FF9800"/><text x="200" y="289" fill="#F6F3EC" text-anchor="end">Lao động mùa vụ</text>
+          </g>
+        </svg>
+      </div>
+      <div class="space-y-4">
+        <div class="reveal glass rounded-xl p-5" style="border-color:rgba(201,162,75,.4)">
+          <p class="font-display uppercase tracking-widest text-sm text-gold mb-1">Đầu tư có chọn lọc</p>
+          <p class="text-ivory/75 text-[15px]">Khó thay + dễ mất: thủ kho hệ thống, tài xế nắm tuyến. Lộ trình rõ, ghi nhận, điều chỉnh lương nhắm trúng người. Đồng tiền đáng giá nhất ở đây.</p>
+        </div>
+        <div class="reveal glass rounded-xl p-5" style="border-color:rgba(0,150,136,.4)">
+          <p class="font-display uppercase tracking-widest text-sm text-brteal mb-1">Bảo vệ nhóm lõi</p>
+          <p class="text-ivory/75 text-[15px]">Neo đậu địa phương, coi trọng ổn định. Họ ở lại vì lý do sống, không chỉ vì lương — hãy củng cố đúng những lý do đó.</p>
+        </div>
+        <div class="reveal glass rounded-xl p-5" style="border-color:rgba(255,152,0,.4)">
+          <p class="font-display uppercase tracking-widest text-sm text-brorange mb-1">Buông trong hòa khí</p>
+          <p class="text-ivory/75 text-[15px]">Chủ yếu là nhóm trẻ, cơ động chạy theo Vin và không quay lại. Lưu ý: khi việc cần một tháng đào tạo, lao động mùa vụ <em>đã qua đào tạo</em> không còn thuộc ô này — họ trượt lên ô "đầu tư để họ quay về" (xem phần Nút thắt).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#C9A24B;">
+      <p class="kicker text-gold mb-3">Cơ sở phương pháp luận</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed"><strong>Thuyết gắn kết công việc</strong> (Job Embeddedness — Mitchell, Holtom, Lee &amp; cộng sự, 2001) giải thích vì sao nhóm lõi ở lại: họ có nhiều <em>mối ràng buộc</em> (gia đình, cộng đồng, đồng nghiệp), <em>độ phù hợp</em> cao, và sẽ mất nhiều thứ nếu rời đi. Chính "gắn kết với cộng đồng" — nhà cửa, người thân ở địa phương — vừa giải thích vì sao nhóm neo đậu khó bị hút đi, vừa giải thích vì sao lao động miền núi bị kéo về quê. Cùng một lý thuyết, hai chiều tác dụng ngược nhau.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. THEO VỊ TRÍ ============ -->
+<section id="vitri" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-gold mb-4">Phần 6 — Theo vị trí</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Tài xế, công nhân, thủ kho</h2>
+      <p class="text-ivory/75 mt-6">Mỗi vị trí chịu ba dòng chảy ở mức khác nhau, nên cách giữ cũng khác. Màu và nhãn dưới đây cho biết mức độ bị hút của từng lực.</p>
+    </div>
+
+    <div class="reveal space-y-5">
+      <!-- Tai xe -->
+      <div class="glass rounded-xl p-7 grid lg:grid-cols-[200px_1fr] gap-6 items-center">
+        <div>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-ivory">Tài xế</h3>
+          <div class="flex flex-wrap gap-2 mt-3 font-display text-[11px] uppercase tracking-wider">
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(255,152,0,.2);color:#FF9800;">Vin: cao</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(0,150,136,.18);color:#4db6ac;">Gặt: thấp</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(92,107,192,.2);color:#9fa8da;">Du lịch: vừa</span>
+          </div>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Vin hút mạnh vì công trình cần rất nhiều lái xe, lái máy. Nhưng tài xế công trình chạy trong công trường, xa nhà; tài xế của bạn chạy tuyến quen, về nhà mỗi ngày, biết đường biết mối. Giữ họ bằng: <strong>tuyến ổn định, được về nhà mỗi ngày, xe bảo dưỡng tử tế, phụ cấp và tăng ca minh bạch, được tôn trọng.</strong> Nhiều tài xế bỏ việc không vì lương thấp mà vì bị đối xử thiếu tôn trọng và thu nhập tù mù.</p>
+      </div>
+      <!-- Cong nhan -->
+      <div class="glass rounded-xl p-7 grid lg:grid-cols-[200px_1fr] gap-6 items-center">
+        <div>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-ivory">Công nhân</h3>
+          <div class="flex flex-wrap gap-2 mt-3 font-display text-[11px] uppercase tracking-wider">
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(255,152,0,.2);color:#FF9800;">Vin: cao</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(0,150,136,.2);color:#4db6ac;">Gặt: cao</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(92,107,192,.24);color:#9fa8da;">Du lịch: cao</span>
+          </div>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Nhóm khó nhất — chính họ là "lao động phổ thông" mà cả ba dòng chảy đều nhắm tới, và có khoảng cách lương lớn nhất so với Vin. Bán sự khác biệt bản chất: <strong>việc trong nhà có mái che, ca kíp đều đặn, năm nào cũng có việc, nhẹ hơn công trường, gần nhà.</strong> Kèm phúc lợi rẻ mà níu chân: ăn ca tử tế, thưởng chuyên cần, và đặc biệt là chính sách giới thiệu người quen — để công nhân tự kéo người nhà, người làng vào là kênh tuyển rẻ và bền nhất.</p>
+      </div>
+      <!-- Thu kho -->
+      <div class="glass rounded-xl p-7 grid lg:grid-cols-[200px_1fr] gap-6 items-center">
+        <div>
+          <h3 class="font-display uppercase tracking-wide text-2xl text-ivory">Thủ kho</h3>
+          <div class="flex flex-wrap gap-2 mt-3 font-display text-[11px] uppercase tracking-wider">
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(0,150,136,.18);color:#4db6ac;">Vin: thấp</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(0,150,136,.18);color:#4db6ac;">Gặt: thấp</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:rgba(0,150,136,.18);color:#4db6ac;">Du lịch: thấp</span>
+          </div>
+        </div>
+        <p class="text-ivory/80 text-[16px] leading-relaxed">Ít bị cả ba dòng chảy hút trực tiếp nhất, vì cần sự tin cậy và am hiểu hệ thống — không phải nghề tuyển ồ ạt. Rủi ro là họ đi vì con số lương, còn cái giá thay thế thì rất đắt: kiểm kê sai, thất thoát, gián đoạn kéo dài nhiều tháng. Giữ bằng <strong>lộ trình lên trưởng kho, sự ghi nhận, và một mức điều chỉnh khiêm tốn có chủ đích.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. BA PLAYBOOK ============ -->
+<section id="playbook" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-gold mb-4">Phần 7 — Ba playbook ứng phó</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Mỗi dòng chảy, một cách đánh</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Vin -->
+      <div class="reveal glass rounded-xl p-7 flex flex-col" style="border-top:3px solid #FF9800;">
+        <span class="font-display uppercase tracking-widest text-sm text-brorange mb-4">Ứng phó Sóng Vin</span>
+        <ul class="space-y-3 text-ivory/80 text-[15px] leading-relaxed flex-1">
+          <li>◆ Không đấu lương trực diện — tăng 15% vẫn thua, mà khi sóng rút lại kẹt ở mặt bằng lương mới.</li>
+          <li>◆ Đánh vào điểm yếu công trình: bấp bênh, xa nhà, nặng, hết dự án là hết việc.</li>
+          <li>◆ Bán "ổn định · gần nhà · đều đặn · an toàn · có tương lai".</li>
+          <li>◆ Điều chỉnh lương chọn lọc, chỉ cho nhóm lõi và khó thay.</li>
+        </ul>
+        <div class="mt-5 pt-5 border-t border-gold/15">
+          <p class="kicker text-gold mb-2">Cơ sở</p>
+          <p class="text-ivory/65 text-[14px] leading-relaxed">Lý thuyết <em>chênh lệch bù trừ</em> (compensating differentials — Adam Smith): lương cao của Vin một phần là để bù cho điều kiện khắc nghiệt. Việc êm hơn thì không cần trả bằng.</p>
+        </div>
+      </div>
+      <!-- Mua gat -->
+      <div class="reveal glass rounded-xl p-7 flex flex-col" style="border-top:3px solid #009688;">
+        <span class="font-display uppercase tracking-widest text-sm text-brteal mb-4">Ứng phó Mùa gặt</span>
+        <ul class="space-y-3 text-ivory/80 text-[15px] leading-relaxed flex-1">
+          <li>◆ Lập bản đồ mùa vụ theo quê quán từng nhóm (hỏi thực tế, đừng đoán).</li>
+          <li>◆ Hợp đồng thời vụ có điều khoản nghỉ gặt + cam kết nhận lại.</li>
+          <li>◆ Dồn đơn hàng nặng ra ngoài đỉnh gặt; xây hai lớp lõi và co giãn.</li>
+          <li>◆ Giữ quan hệ với đầu mối nhóm đồng hương — họ đi cả nhóm, về cả nhóm.</li>
+        </ul>
+        <div class="mt-5 pt-5 border-t border-gold/15">
+          <p class="kicker text-gold mb-2">Cơ sở</p>
+          <p class="text-ivory/65 text-[14px] leading-relaxed">Gắn kết cộng đồng (community embeddedness) kéo người lao động về quê mạnh hơn bất kỳ khoản lương nào giữ được — nên đừng chống, hãy thiết kế quanh nó.</p>
+        </div>
+      </div>
+      <!-- Du lich -->
+      <div class="reveal glass rounded-xl p-7 flex flex-col" style="border-top:3px solid #5C6BC0;">
+        <span class="font-display uppercase tracking-widest text-sm text-brindigo mb-4">Ứng phó Du lịch</span>
+        <ul class="space-y-3 text-ivory/80 text-[15px] leading-relaxed flex-1">
+          <li>◆ Chọn vai: hoặc làm "nhà tuyển dụng mùa thấp điểm" và tuyển ngược chu kỳ.</li>
+          <li>◆ Hoặc giữ nhóm lõi bằng phi-lương: việc quanh năm mà du lịch không có.</li>
+          <li>◆ Cho người lao động thấy tổng thu nhập cả năm, không chỉ đỉnh mùa hè.</li>
+          <li>◆ Ghép chu kỳ lệch pha: nhóm du lịch rảnh mùa đông lấp lúc nhóm gặt vắng.</li>
+        </ul>
+        <div class="mt-5 pt-5 border-t border-gold/15">
+          <p class="kicker text-gold mb-2">Cơ sở</p>
+          <p class="text-ivory/65 text-[14px] leading-relaxed">Nghề du lịch cao điểm rất cao nhưng mùa thấp gần như không thu nhập; cộng cả năm chưa chắc hơn việc đều đặn. Đây là lập luận giữ người mạnh nhất.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CÔNG CỤ 4 — MÁY TÍNH CHI PHÍ ============ -->
+<section id="chiphi" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-gold mb-4">Công cụ 4 · Máy tính chi phí</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Giữ một người rẻ hay đắt hơn thay?</h2>
+      <p class="text-ivory/75 mt-6">Ra quyết định bằng con số thay vì cảm xúc. Với công việc cần một tháng đào tạo, khối "số tháng năng suất thấp" dưới đây chính là cái tháng đó — và nó thường lớn hơn cả chi phí tuyển. Điều chỉnh các thông số cho một vị trí cụ thể; máy tính so sánh chi phí giữ một năm với chi phí thay thế. Mặc định là tình huống thủ kho của Đông Hải.</p>
+    </div>
+
+    <div class="reveal grid lg:grid-cols-2 gap-8 items-start">
+      <div class="glass rounded-2xl p-8 space-y-6">
+        <div>
+          <label class="font-display uppercase tracking-wider text-xs text-ivory/70 flex justify-between"><span>Điều chỉnh lương để giữ (triệu/tháng)</span><span id="v_bump" class="text-gold">1.5</span></label>
+          <input type="range" id="bump" min="0" max="6" step="0.5" value="1.5" class="w-full mt-2">
+        </div>
+        <div>
+          <label class="font-display uppercase tracking-wider text-xs text-ivory/70 flex justify-between"><span>Chi phí tuyển + đào tạo người mới (triệu)</span><span id="v_hire" class="text-gold">18</span></label>
+          <input type="range" id="hire" min="0" max="60" step="1" value="18" class="w-full mt-2">
+        </div>
+        <div>
+          <label class="font-display uppercase tracking-wider text-xs text-ivory/70 flex justify-between"><span>Số tháng năng suất thấp khi thay người</span><span id="v_months" class="text-gold">4</span></label>
+          <input type="range" id="months" min="0" max="12" step="1" value="4" class="w-full mt-2">
+        </div>
+        <div>
+          <label class="font-display uppercase tracking-wider text-xs text-ivory/70 flex justify-between"><span>Thiệt hại vận hành ước tính mỗi tháng đó (triệu)</span><span id="v_loss" class="text-gold">9</span></label>
+          <input type="range" id="loss" min="0" max="40" step="1" value="9" class="w-full mt-2">
+        </div>
+        <p class="text-ivory/45 text-sm italic">Với thủ kho: thiệt hại vận hành gồm kiểm kê sai, thất thoát, gián đoạn — thường bị đánh giá thấp hơn thực tế.</p>
+      </div>
+
+      <div class="glass-ivory rounded-2xl p-8">
+        <div class="grid grid-cols-2 gap-6 text-center">
+          <div class="rounded-xl p-5" style="background:rgba(0,150,136,.10);">
+            <p class="font-display uppercase tracking-widest text-xs text-brteal mb-2">Chi phí giữ / năm</p>
+            <div class="font-serif text-brteal" style="font-size:44px;line-height:1;"><span id="keepCost">18</span></div>
+            <p class="font-display text-xs text-obsidian/50 mt-1">triệu đồng</p>
+          </div>
+          <div class="rounded-xl p-5" style="background:rgba(255,152,0,.12);">
+            <p class="font-display uppercase tracking-widest text-xs text-brorange mb-2">Chi phí thay thế</p>
+            <div class="font-serif text-brorange" style="font-size:44px;line-height:1;"><span id="replaceCost">54</span></div>
+            <p class="font-display text-xs text-obsidian/50 mt-1">triệu đồng</p>
+          </div>
+        </div>
+        <div class="h-px bg-obsidian/10 my-6"></div>
+        <p id="verdict" class="font-serif italic text-obsidian" style="font-size:22px;line-height:1.4;"></p>
+        <div class="mt-6 pt-6 border-t border-obsidian/10">
+          <p class="kicker text-brteal mb-2" style="color:#00695c;">Cơ sở phương pháp luận</p>
+          <p class="text-obsidian/70 text-[15px] leading-relaxed">Cách tính chi phí nghỉ việc chuẩn (SHRM) gồm bốn khối: chi phí chia tay, tuyển mới, đào tạo, và năng suất thấp giai đoạn đầu. Khối thứ tư luôn bị bỏ quên — và với vị trí khó thay, nó thường lớn nhất.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#FF9800;">
+      <p class="kicker text-brorange mb-3">⚠ Sự thật cần nói thẳng</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed">Đừng để cơn hoảng loạn của một cú sốc tạm thời neo quỹ lương ở mức mới vĩnh viễn. Sóng Vin có điểm kết thúc; mùa gặt và du lịch đến rồi đi mỗi năm. Cấu trúc chi phí của doanh nghiệp thì ở lại rất lâu. Một phần bài toán này nằm ngoài tầm HR — nó thuộc quyết định của chủ doanh nghiệp về biên lợi nhuận. Vai trò của người làm nhân sự là làm rõ con số và lựa chọn, giảm thiệt hại và chuẩn bị nguồn thay thế, chứ không một mình chặn đứng thủy triều.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. KẾT QUẢ ============ -->
+<section id="ketqua" class="px-6 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-brteal mb-4">Kết quả tổng hợp · Đông Hải</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Sau hai quý áp dụng phương pháp</h2>
+      <p class="text-ivory/75 mt-6">Không có phép màu, và Đông Hải không giữ được 100% người. Nhưng khi chuyển từ "chống đỡ" sang "quản trị dòng chảy", bức tranh đổi khác.</p>
+    </div>
+
+    <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass rounded-xl p-7 text-center">
+        <div class="font-serif text-gold" style="font-size:52px;line-height:1;"><span data-count="29" data-suffix="%">0</span></div>
+        <p class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2 mb-3">→ 17% tỷ lệ nghỉ nửa năm</p>
+        <p class="text-ivory/70 text-sm">Giảm nhờ bịt lỗ hổng nội bộ, không phải nhờ tăng lương đại trà.</p>
+      </div>
+      <div class="glass rounded-xl p-7 text-center">
+        <div class="font-serif text-brteal" style="font-size:52px;line-height:1;"><span data-count="68" data-suffix="%">0</span></div>
+        <p class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2 mb-3">tỷ lệ quay lại nhóm mùa vụ</p>
+        <p class="text-ivory/70 text-sm">Từ ~30% lên nhờ cam kết nhận lại và thưởng quay lại đúng hẹn.</p>
+      </div>
+      <div class="glass rounded-xl p-7 text-center">
+        <div class="font-serif text-brindigo" style="font-size:52px;line-height:1;"><span data-count="0">0</span></div>
+        <p class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2 mb-3">đơn hàng phải từ chối mùa đỉnh</p>
+        <p class="text-ivory/70 text-sm">Nhờ dời đơn lệch mùa và bù chéo nhóm du lịch mùa thấp điểm.</p>
+      </div>
+      <div class="glass rounded-xl p-7 text-center">
+        <div class="font-serif text-brorange" style="font-size:52px;line-height:1;"><span data-count="9">0</span></div>
+        <p class="font-display uppercase text-[11px] tracking-widest text-ivory/55 mt-2 mb-3">người được đầu tư chọn lọc</p>
+        <p class="text-ivory/70 text-sm">Thay vì tăng lương 118 người — tiết kiệm phần lớn quỹ dự định chi.</p>
+      </div>
+    </div>
+
+    <div class="reveal glass rounded-xl p-7 mt-8 measure border-l-4" style="border-left-color:#C9A24B;">
+      <p class="kicker text-gold mb-3">Trung thực về giới hạn</p>
+      <p class="text-ivory/80 text-[16px] leading-relaxed">Nhóm trẻ theo Vin vẫn mất khoảng 10 người mỗi năm — và Đông Hải chấp nhận điều đó như "tỷ lệ mất chấp nhận được", vì đây là nghỉ việc chức năng. Đáng chú ý, khoảng 4 người trong số đã quay lại khi một giai đoạn dự án kết thúc — đúng như hiệu ứng quay về mà doanh nghiệp đã chủ động chuẩn bị bằng cách chia tay tử tế và giữ cửa mở.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. ĐỨNG LỚP ============ -->
+<section id="lop" class="px-6 py-24 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal measure mb-12">
+      <p class="kicker text-gold mb-4">Phần 10 — Dành cho giảng viên</p>
+      <h2 class="font-serif font-400 leading-tight" style="font-size:clamp(28px,4vw,44px);">Kịch bản đứng lớp 90 phút</h2>
+      <p class="text-ivory/75 mt-6">Một mạch buổi học thiết kế để chính học viên tự làm ra kết luận, thay vì nghe giảng một chiều.</p>
+    </div>
+
+    <div class="reveal measure space-y-0">
+      <div class="grid grid-cols-[64px_1fr] gap-5 border-b border-gold/15 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">10<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Mở màn — tạo cú sốc nhận thức</p><p class="text-ivory/65 text-[15px]">Đưa case Đông Hải và con số Vin. Hỏi lớp: "Ngoài Vin, còn ai đang lấy người của anh chị?" để lộ ra mùa gặt và du lịch.</p></div>
+      </div>
+      <div class="grid grid-cols-[64px_1fr] gap-5 border-b border-gold/15 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">20<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Chẩn đoán — soi vào chính mình</p><p class="text-ivory/65 text-[15px]">Học viên tự điền lịch lao động 12 tháng và bảng chẩn đoán lý do nghỉ thật cho doanh nghiệp mình.</p></div>
+      </div>
+      <div class="grid grid-cols-[64px_1fr] gap-5 border-b border-gold/15 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">15<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Nguyên tắc gốc — đổi cách nhìn</p><p class="text-ivory/65 text-[15px]">Giới thiệu chuyển dịch từ "giữ người" sang "quản trị dòng chảy"; nhấn vào tách "mất hẳn" với "vắng rồi về".</p></div>
+      </div>
+      <div class="grid grid-cols-[64px_1fr] gap-5 border-b border-gold/15 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">25<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Ba playbook — làm nhóm</p><p class="text-ivory/65 text-[15px]">Chia lớp ba nhóm, mỗi nhóm một dòng chảy, xây phương án rồi trình bày chéo.</p></div>
+      </div>
+      <div class="grid grid-cols-[64px_1fr] gap-5 border-b border-gold/15 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">10<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Ma trận + chi phí — ra quyết định</p><p class="text-ivory/65 text-[15px]">Áp ma trận giữ/buông/đầu tư và xác định tỷ lệ mất chấp nhận được cho từng vị trí.</p></div>
+      </div>
+      <div class="grid grid-cols-[64px_1fr] gap-5 py-5">
+        <div class="font-serif text-gold" style="font-size:34px;">10<span class="text-lg">′</span></div>
+        <div><p class="font-display uppercase tracking-wide text-ivory">Cam kết hành động</p><p class="text-ivory/65 text-[15px]">Mỗi học viên chọn ba việc làm trong 30 ngày, ưu tiên đòn bẩy chi phí thấp trước.</p></div>
+      </div>
+    </div>
+
+    <blockquote class="reveal measure mt-14 pl-6 border-l-2 border-gold">
+      <p class="font-serif italic text-ivory" style="font-size:clamp(22px,3vw,30px);line-height:1.4;">Việc của người làm nhân sự lúc này không phải chặn đứng thủy triều, mà là đọc được con nước — biết khi nào nó rút, khi nào nó về, và chuẩn bị cho cả hai.</p>
+    </blockquote>
+
+    <p class="reveal measure text-ivory/45 text-sm italic mt-12 leading-relaxed">Giới hạn của cẩm nang: đây là các mô hình chiến lược, mỗi doanh nghiệp cần kiểm chứng bằng dữ liệu thật. Các mốc mùa vụ và mùa du lịch chỉ là tham khảo, phải xác minh theo từng quê quán và địa bàn. Các con số về hoạt động tuyển dụng của Vingroup được dẫn từ thông tin báo chí công bố đầu năm 2026 và có thể đã thay đổi. Tình huống Đông Hải là hư cấu minh họa.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="px-6 py-12 border-t hairline">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
+    <div class="font-display text-ivory tracking-wide">BUILD <span class="text-gold">TALENTS</span></div>
+    <p class="text-ivory/55 text-sm">Học liệu cho đào tạo · tư vấn · coaching. Bản quyền thuộc Rosie Đào Hạnh Giang — CEO Build Talents.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- reveal on scroll ---------- */
+  const revs = document.querySelectorAll('.reveal');
+  const rObs = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target);}});},{threshold:.12});
+  revs.forEach(r=>rObs.observe(r));
+
+  /* ---------- count up ---------- */
+  function countUp(el){
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1300; const t0 = performance.now();
+    function step(t){
+      const p = Math.min((t-t0)/dur,1);
+      const eased = 1-Math.pow(1-p,3);
+      let val = target*eased;
+      el.textContent = (target%1===0?Math.round(val):val.toFixed(1))+suffix;
+      if(p<1) requestAnimationFrame(step); else el.textContent=(target%1===0?target:target.toFixed(1))+suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  const cObs = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cObs.unobserve(e.target);}});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+  /* ---------- progress + nav dots ---------- */
+  const prog = document.getElementById('progress');
+  const dots = Array.from(document.querySelectorAll('#sidenav a'));
+  const secs = dots.map(d=>document.querySelector(d.getAttribute('href')));
+  function onScroll(){
+    const h = document.documentElement;
+    const sc = h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.width = (sc*100)+'%';
+    let idx=0;
+    secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < window.innerHeight*0.4) idx=i; });
+    dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ---------- reasons bar chart ---------- */
+  const reasons = [
+    {label:'Theo Vin', n:12, color:'#FF9800', insight:'Cú sốc lương cấu trúc. Không đấu lại bằng tiền được. Với nhóm trẻ cơ động: buông trong hòa khí, giữ cửa mở để đón về khi công trình kết thúc.'},
+    {label:'Về mùa gặt', n:9, color:'#009688', insight:'Vắng mặt theo chu kỳ, gắn với nghĩa vụ ruộng nương. Không phải bỏ việc. Hợp đồng thời vụ + cam kết nhận lại sẽ biến "mất hẳn" thành "vắng rồi về".'},
+    {label:'Sang du lịch', n:7, color:'#5C6BC0', insight:'Cạnh tranh mùa vụ từ ngành lương cao theo mùa. Cho họ thấy tổng thu nhập cả năm và cam kết việc quanh năm — thứ du lịch không có.'},
+    {label:'Lý do nội bộ', n:6, color:'#C9A24B', insight:'Lương trễ, tăng ca mập mờ, quản lý thiếu tôn trọng, không thấy tương lai. Đây là nhóm sửa được gần như miễn phí — và phải sửa trước khi bàn đến tiền.'}
+  ];
+  const maxN = Math.max(...reasons.map(r=>r.n));
+  const chart = document.getElementById('reasonChart');
+  const insightEl = document.getElementById('reasonInsight');
+  reasons.forEach((r,i)=>{
+    const row = document.createElement('div');
+    row.className='bar-row';
+    row.innerHTML = `
+      <div class="flex justify-between items-baseline mb-1.5">
+        <span class="bar-label font-display uppercase tracking-wide text-sm text-ivory/80">${r.label}</span>
+        <span class="font-serif text-lg" style="color:${r.color}">${r.n}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" data-w="${(r.n/maxN)*100}" style="background:${r.color}"></div></div>`;
+    row.addEventListener('click',()=>{ insightEl.textContent = r.insight; });
+    chart.appendChild(row);
+  });
+  const barObs = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+    chart.querySelectorAll('.bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*140));
+    barObs.disconnect();
+  }});},{threshold:.4});
+  barObs.observe(chart);
+
+  /* ---------- 12-month calendar ---------- */
+  const months = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+  // 2=hi,1=mid,0=lo
+  const calData = {
+    'Sóng Vin':      {color:'#FF9800', vals:[1,1,1,1,1,1,1,1,1,1,1,1], note:'thường trực quanh năm'},
+    'Mùa gặt':       {color:'#009688', vals:[0,0,0,0,2,2,0,0,2,2,0,0], note:'đỉnh vụ chiêm ~T5-6, vụ mùa ~T9-10'},
+    'Mùa du lịch':   {color:'#5C6BC0', vals:[0,0,0,1,2,2,2,2,1,0,0,0], note:'cao điểm hè, hạ nhiệt cuối năm'}
+  };
+  const calGrid = document.getElementById('calGrid');
+  // header
+  let html = `<div class="grid gap-1.5" style="grid-template-columns:130px repeat(12,1fr);">`;
+  html += `<div></div>` + months.map(m=>`<div class="text-center font-display text-[11px] text-ivory/50">${m}</div>`).join('');
+  Object.entries(calData).forEach(([name,d])=>{
+    html += `<div class="flex items-center gap-2 font-display uppercase text-[11px] tracking-wide" style="color:${d.color}"><span class="w-2 h-2 rounded-full" style="background:${d.color}"></span>${name}</div>`;
+    d.vals.forEach((v,mi)=>{
+      const cls = v===2?'risk-hi':(v===1?'risk-mid':'risk-lo');
+      const lvl = v===2?'Rủi ro cao':(v===1?'Rủi ro vừa':'Ổn định');
+      html += `<div class="cal-cell ${cls}" title="${name} · ${months[mi]}: ${lvl}"></div>`;
+    });
+  });
+  html += `</div>`;
+  calGrid.innerHTML = html;
+
+  /* ---------- cost calculator ---------- */
+  const ids=['bump','hire','months','loss'];
+  const els={}; ids.forEach(i=>els[i]=document.getElementById(i));
+  function calc(){
+    const bump=parseFloat(els.bump.value), hire=parseFloat(els.hire.value), months=parseFloat(els.months.value), loss=parseFloat(els.loss.value);
+    document.getElementById('v_bump').textContent=bump;
+    document.getElementById('v_hire').textContent=hire;
+    document.getElementById('v_months').textContent=months;
+    document.getElementById('v_loss').textContent=loss;
+    const keep = bump*12;
+    const replace = hire + months*loss;
+    document.getElementById('keepCost').textContent = keep%1===0?keep:keep.toFixed(1);
+    document.getElementById('replaceCost').textContent = replace%1===0?replace:replace.toFixed(1);
+    const v=document.getElementById('verdict');
+    if(replace>keep){
+      const x=(replace/ (keep||1));
+      v.innerHTML = `Giữ người rẻ hơn thay thế khoảng <span class="text-brteal not-italic font-500">${(replace-keep).toFixed(0)} triệu/năm</span>. Đầu tư giữ là quyết định đúng.`;
+    } else if(replace<keep){
+      v.innerHTML = `Ở mức này, thay thế lại rẻ hơn giữ. Cân nhắc: vị trí này có thật sự khó thay không, hay đang trả quá tay?`;
+    } else {
+      v.innerHTML = `Hai phương án ngang nhau — quyết định dựa trên rủi ro vận hành và giá trị dài hạn của vị trí.`;
+    }
+  }
+  ids.forEach(i=>els[i].addEventListener('input',calc));
+  calc();
+</script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

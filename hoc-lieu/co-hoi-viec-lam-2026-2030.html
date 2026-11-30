@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/co-hoi-viec-lam-2026-2030.html">
+<meta name="description" content="Năm vị trí công việc ngôi sao đang lên và năng lực cần chuẩn bị.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơ hội Việc làm 2026-2030 | Build Talents Report</title>
+    
+    <!-- Fonts: Oswald -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brandOrange: '#FF9800',
+                        brandGreen: '#009688',
+                        brandBlueLight: '#5C6BC0',
+                        brandBlueDark: '#1a237e',
+                        surface: '#FFFFFF',
+                        background: '#F5F7FA',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #F5F7FA;
+            color: #1a237e;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        .chart-container-radar {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .job-card {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        .job-card:hover {
+            transform: translateY(-3px);
+            border-color: #FF9800;
+        }
+        .job-card.active {
+            border-color: #FF9800;
+            background-color: #FFF3E0;
+        }
+
+        .source-text {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 0.4rem;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.6s ease-out forwards; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Professional Stability (Dark Blue, Orange, Teal Green) -->
+    <!-- Application Structure Plan: 
+        Ứng dụng được thiết kế theo luồng câu chuyện thực tế:
+        1. HERO: Giới thiệu mục tiêu và bối cảnh (Gần gũi).
+        2. CHỈ SỐ THỊ TRƯỜNG: Những con số biết nói về vốn và kinh tế (Nguồn: GSO, MPI).
+        3. NHÓM NGHỀ TRIỂN VỌNG: Dashboard chọn lọc 5 ngành đang thiếu nhân sự.
+        4. THU NHẬP THỰC TẾ: Bảng lương tham khảo cho vị trí cấp cao.
+        5. CÔNG CỤ AI: Cách người Việt đang dùng AI hiệu quả (Nguồn: LinkedIn 2024).
+        6. LỜI KHUYÊN: Các bước cụ thể để doanh nghiệp và cá nhân phát triển.
+    -->
+    <!-- Visualization & Content Choices: 
+        - Macro: Thẻ thông số rõ ràng, ít chữ.
+        - Jobs: Radar chart để thấy rõ các kỹ năng cần bổ sung.
+        - Salary: Bar chart so sánh trực quan.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brandBlueDark text-white py-4 px-6 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-briefcase text-brandOrange"></i>
+                <span class="text-lg font-bold uppercase tracking-wider">Việc làm <span class="text-brandOrange">2026-2030</span></span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-xs font-medium uppercase">
+                <a href="#market" class="hover:text-brandOrange transition-colors">Thị trường</a>
+                <a href="#jobs" class="hover:text-brandOrange transition-colors">Công việc</a>
+                <a href="#income" class="hover:text-brandOrange transition-colors">Thu nhập</a>
+                <a href="#ai" class="hover:text-brandOrange transition-colors">Kỹ năng AI</a>
+                <a href="#action" class="hover:text-brandOrange transition-colors">Lời khuyên</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-[80vh] flex items-center justify-center pt-20 bg-brandBlueDark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brandOrange rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-64 h-64 bg-brandGreen rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <h4 class="text-brandOrange font-medium uppercase tracking-widest mb-4 animate-fade">Build Talents | Báo cáo cho nhà quản lý</h4>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 animate-fade" style="animation-delay: 0.2s">
+                TÌM KIẾM <span class="text-brandOrange italic font-light">CƠ HỘI</span> TRONG THAY ĐỔI
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 font-light animate-fade" style="animation-delay: 0.4s">
+                Thị trường lao động Việt Nam đang chuyển mình. Với nguồn vốn đầu tư lớn và sự xuất hiện của các ngành mới như Bán dẫn, AI, và Kinh tế Xanh, đây là lúc chúng ta cần xác định lại lộ trình phát triển.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 animate-fade" style="animation-delay: 0.6s">
+                <a href="#jobs" class="bg-brandOrange text-white px-10 py-4 font-bold uppercase hover:bg-orange-600 transition-all">Xem các nghề mới</a>
+                <a href="#market" class="border border-white/30 text-white px-10 py-4 font-bold uppercase hover:bg-white hover:text-brandBlueDark transition-all">Thông tin thị trường</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Market Indicators -->
+    <section id="market" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 uppercase">Những thay đổi <span class="text-brandOrange">quan trọng</span></h2>
+                    <p class="text-slate-600 mb-8">
+                        Kinh tế Việt Nam đang tiến tới mốc thu nhập trung bình cao. Việc dịch chuyển sản xuất từ các nước lân cận sang Việt Nam đang tạo ra nhu cầu lớn về nhân sự chất lượng.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-slate-50 border-l-4 border-brandOrange">
+                            <div class="text-3xl font-bold mb-1">38.5 Triệu Tỷ</div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Vốn đầu tư xã hội</p>
+                            <span class="source-text">Nguồn: Kế hoạch 5 năm Bộ KH&ĐT</span>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-l-4 border-brandGreen">
+                            <div class="text-3xl font-bold mb-1">11.6 Tỷ USD</div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Vốn FDI ngành Bán dẫn</p>
+                            <span class="source-text">Nguồn: Vietnam Semiconductor Summit</span>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-l-4 border-brandBlueLight">
+                            <div class="text-3xl font-bold mb-1">8,500 USD</div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">GDP bình quân đầu người</p>
+                            <span class="source-text">Nguồn: Dự báo Tổng cục Thống kê</span>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-l-4 border-brandBlueDark">
+                            <div class="text-3xl font-bold mb-1">1 Triệu</div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Việc làm mới tại phía Nam</p>
+                            <span class="source-text">Nguồn: Quy hoạch Vùng kinh tế trọng điểm</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-brandBlueDark p-10 text-white">
+                    <h3 class="text-2xl font-bold text-brandOrange mb-6 uppercase">Cơ cấu kinh tế 2030</h3>
+                    <p class="text-slate-300 mb-8 font-light">TP.HCM và các tỉnh lân cận đang tập trung mạnh vào mảng dịch vụ chất lượng và sản xuất sạch.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-2 uppercase">Dịch vụ & Tài chính: 70%</div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-brandOrange" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-2 uppercase">Sản xuất sạch & Công nghệ: 20%</div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-brandGreen" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="source-text mt-8">Nguồn: Định hướng phát triển kinh tế vùng</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Job Explorer -->
+    <section id="jobs" class="py-20 bg-background border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase">Những công việc <span class="text-brandOrange">đang cần người</span></h2>
+                <div class="w-20 h-1 bg-brandOrange mx-auto mb-6"></div>
+                <p class="text-slate-500 max-w-2xl mx-auto">Chọn một lĩnh vực để xem những kỹ năng cần thiết và nhiệm vụ thực tế trong công việc.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar -->
+                <div class="lg:w-1/3 space-y-3">
+                    <div id="btn-ai" class="job-card active p-6 cursor-pointer bg-white" onclick="selectJob('ai', this)">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brandBlueDark text-white flex items-center justify-center text-xl"><i class="fa-solid fa-robot"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg leading-tight">AI & Dữ liệu</h4>
+                                <span class="text-[10px] text-brandOrange font-bold uppercase">Nhu cầu tăng 30%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="btn-semiconductor" class="job-card p-6 cursor-pointer bg-white" onclick="selectJob('semiconductor', this)">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brandBlueLight text-white flex items-center justify-center text-xl"><i class="fa-solid fa-microchip"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg leading-tight">Thiết kế Vi mạch</h4>
+                                <span class="text-[10px] text-brandBlueLight font-bold uppercase">Cần 50,000 người</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="btn-supply" class="job-card p-6 cursor-pointer bg-white" onclick="selectJob('supply', this)">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brandBlueDark text-white flex items-center justify-center text-xl"><i class="fa-solid fa-truck"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg leading-tight">Chuỗi cung ứng</h4>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">Lương tăng nhanh</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="btn-esg" class="job-card p-6 cursor-pointer bg-white" onclick="selectJob('esg', this)">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brandGreen text-white flex items-center justify-center text-xl"><i class="fa-solid fa-leaf"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg leading-tight">Môi trường & ESG</h4>
+                                <span class="text-[10px] text-brandGreen font-bold uppercase">Xu hướng mới</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="btn-sales" class="job-card p-6 cursor-pointer bg-white" onclick="selectJob('sales', this)">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brandOrange text-white flex items-center justify-center text-xl"><i class="fa-solid fa-handshake"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg leading-tight">Bán hàng B2B</h4>
+                                <span class="text-[10px] text-brandOrange font-bold uppercase">Luôn cần nhân tài</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Panel -->
+                <div class="lg:w-2/3 glass-card p-8 md:p-10 shadow-xl">
+                    <div id="job-detail-content" class="transition-all duration-300">
+                        <div class="flex flex-col md:flex-row justify-between items-start mb-8 border-b border-slate-100 pb-6">
+                            <div>
+                                <h3 id="job-title" class="text-3xl md:text-4xl font-bold uppercase mb-2">AI & Dữ liệu</h3>
+                                <p id="job-subtitle" class="text-slate-400 font-light italic">Ứng dụng AI vào vận hành doanh nghiệp</p>
+                            </div>
+                            <div class="mt-4 md:mt-0 md:text-right">
+                                <div class="text-[10px] uppercase text-slate-400 font-bold mb-1">Thu nhập tham khảo</div>
+                                <div id="job-salary-range" class="text-2xl font-bold text-brandBlueDark">40M - 120M+ VNĐ/tháng</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h5 class="text-xs font-bold uppercase mb-4 flex items-center text-brandBlueDark">
+                                    <i class="fa-solid fa-chart-pie mr-2 text-brandOrange"></i> Những kỹ năng cần có
+                                </h5>
+                                <div class="chart-container-radar">
+                                    <canvas id="skillRadarChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="space-y-6">
+                                <div>
+                                    <h5 class="text-xs font-bold uppercase mb-4 flex items-center text-brandBlueDark">
+                                        <i class="fa-solid fa-tasks mr-2 text-brandOrange"></i> Công việc thực tế
+                                    </h5>
+                                    <ul id="job-traits" class="space-y-3 text-slate-600 text-sm">
+                                        <!-- Inject via JS -->
+                                    </ul>
+                                </div>
+                                <div class="p-5 bg-brandBlueDark text-white border-l-4 border-brandOrange">
+                                    <h6 class="text-[10px] font-bold text-brandOrange mb-1 uppercase">Dự báo tương lai</h6>
+                                    <p id="job-forecast" class="text-xs font-light">Dữ liệu dự báo nhu cầu sẽ tăng mạnh khi các doanh nghiệp bắt đầu áp dụng công cụ AI vào quy trình làm việc.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Salary Matrix -->
+    <section id="income" class="py-20 bg-brandBlueDark text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-8 uppercase">Thông tin <span class="text-brandOrange">Thu nhập</span></h2>
+                    <p class="text-slate-300 text-lg mb-8 font-light">
+                        Mức lương hiện nay đang chuyển dịch dựa trên giá trị thực tế bạn mang lại cho công ty. Những người biết sử dụng công nghệ để tăng năng suất đang có mức lương cao hơn hẳn.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-5 bg-white/5 border-l-4 border-brandOrange">
+                            <i class="fa-solid fa-arrow-up text-brandOrange text-2xl"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Ngành Công nghệ & AI</h4>
+                                <p class="text-slate-400 text-xs">Mức tăng lương hàng năm cao hơn mặt bằng chung từ 20-30%.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-white/5 border-l-4 border-brandGreen">
+                            <i class="fa-solid fa-check text-brandGreen text-2xl"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Lương cấp quản lý</h4>
+                                <p class="text-slate-400 text-xs">Các vị trí giám đốc mảng Nông nghiệp hoặc Chuỗi cung ứng có mức thu nhập rất tốt.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full bg-white/5 p-6 rounded-lg">
+                    <div class="chart-container h-[400px]">
+                        <canvas id="salaryBarChart"></canvas>
+                    </div>
+                    <p class="text-center text-[10px] text-slate-500 mt-6 uppercase">Mức lương tham khảo cho cấp quản lý (Triệu VNĐ/tháng). Nguồn: Navigos Group.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: AI Skills -->
+    <section id="ai" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container h-[400px]">
+                        <canvas id="aiAdoptionChart"></canvas>
+                    </div>
+                    <p class="text-center text-[10px] text-slate-400 mt-4 uppercase">Nguồn: Báo cáo Microsoft & LinkedIn 2024</p>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6 uppercase">Lao động và <span class="text-brandGreen">AI</span></h2>
+                    <p class="text-slate-600 text-lg mb-8">
+                        Người lao động Việt Nam đang rất hào hứng với AI. Tuy nhiên, thách thức lớn nhất là thiếu những quản lý hiểu cách kết nối công nghệ vào thực tế kinh doanh.
+                    </p>
+                    <div class="flex gap-4 mb-8">
+                        <div class="w-1/2 p-6 bg-brandBlueDark text-white">
+                            <div class="text-4xl font-bold text-brandOrange mb-1">83%</div>
+                            <p class="text-[10px] font-bold uppercase text-slate-400">Người Việt dùng AI trong công việc</p>
+                        </div>
+                        <div class="w-1/2 p-6 bg-brandGreen text-white">
+                            <div class="text-4xl font-bold text-white mb-1">69%</div>
+                            <p class="text-[10px] font-bold uppercase text-white/70">Tỷ lệ được tăng lương khi thạo AI</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-slate-50 border-2 border-slate-100">
+                        <h4 class="font-bold uppercase text-sm mb-2 text-brandBlueDark">Vấn đề "Thiếu nhân sự cấp trung"</h4>
+                        <p class="text-slate-500 text-sm font-light leading-relaxed">
+                            Hiện nay, chúng ta đang có nhiều người biết dùng AI cơ bản, nhưng thiếu những quản lý có thể xây dựng quy trình làm việc mới để tối ưu hóa hiệu quả cho công ty.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Section -->
+    <section id="action" class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-4xl md:text-6xl font-bold mb-16 uppercase">Lời khuyên <span class="text-brandOrange">thực tế</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-brandBlueDark text-white p-10 shadow-lg">
+                    <h3 class="text-2xl font-bold uppercase border-b border-brandOrange pb-3 mb-6">Dành cho Doanh nghiệp</h3>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandOrange"></i> Đào tạo nhân sự hiện tại cách dùng AI thay vì tuyển mới ồ ạt.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandOrange"></i> Trả lương dựa trên kết quả công việc thực tế thay vì thâm niên.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandOrange"></i> Chú trọng vào văn hóa học tập liên tục để không bị lạc hậu.</li>
+                    </ul>
+                </div>
+                <div class="bg-brandGreen text-white p-10 shadow-lg">
+                    <h3 class="text-2xl font-bold uppercase border-b border-white pb-3 mb-6">Dành cho Cá nhân</h3>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandBlueDark"></i> Hãy học cách dùng AI như một người trợ lý đắc lực.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandBlueDark"></i> Tiếng Anh là bắt buộc để bạn tiếp cận các kiến thức quốc tế.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brandBlueDark"></i> Rèn luyện kỹ năng giải quyết vấn đề và tư duy phản biện.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brandBlueDark text-white py-16 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-star text-brandOrange"></i>
+                    <span class="text-xl font-bold uppercase tracking-wider">Việc làm <span class="text-brandOrange">2026-30</span></span>
+                </div>
+                <p class="text-slate-400 font-light text-sm max-w-sm">Nghiên cứu của Build Talents. Cung cấp thông tin thực tế giúp bạn phát triển nghề nghiệp.</p>
+            </div>
+            <div class="text-left md:text-right">
+                <h4 class="text-2xl font-bold text-brandOrange mb-1 uppercase">Rosie Đào Hạnh Giang</h4>
+                <p class="text-sm font-light text-slate-300">CEO Build Talents</p>
+                <div class="mt-6 flex justify-start md:justify-end space-x-6 text-xl">
+                    <a href="#" class="hover:text-brandOrange transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-brandOrange transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-brandOrange transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 text-[10px] text-slate-500 uppercase text-center font-bold">
+            &copy; 2026 Build Talents Visual Report. Nội dung dựa trên các báo cáo uy tín.
+        </div>
+    </footer>
+
+    <script>
+        // --- DỮ LIỆU CÔNG VIỆC ---
+        const jobs = {
+            ai: {
+                title: 'AI & Dữ liệu',
+                subtitle: 'Sử dụng AI để tối ưu hóa công việc',
+                salary: '40M - 120M+ VNĐ/tháng',
+                forecast: 'Nhu cầu nhân sự hiểu biết về AI sẽ tăng 30% hàng năm. Doanh nghiệp đang cần người biết điều phối các công cụ AI vào thực tế.',
+                traits: [
+                    'Sử dụng các công cụ AI để tăng năng suất cho các phòng ban.',
+                    'Phân tích dữ liệu khách hàng để tìm ra xu hướng kinh doanh.',
+                    'Xây dựng các quy trình làm việc tự động hóa trong công ty.',
+                    'Đảm bảo an toàn và đạo đức khi sử dụng dữ liệu.'
+                ],
+                skills: [90, 85, 70, 85, 95],
+                color: '#FF9800'
+            },
+            semiconductor: {
+                title: 'Thiết kế Vi mạch',
+                subtitle: 'Ngành trọng điểm của tương lai',
+                salary: '35M - 80M+ VNĐ/tháng',
+                forecast: 'Chính phủ đang đặt mục tiêu đào tạo 50,000 nhân sự cho ngành này. Vốn đầu tư nước ngoài đang đổ mạnh vào Việt Nam.',
+                traits: [
+                    'Thiết kế sơ đồ mạch điện cho các loại chip điện tử.',
+                    'Kiểm tra và tối ưu hóa hiệu suất của các linh kiện bán dẫn.',
+                    'Phối hợp với các nhà máy sản xuất để đảm bảo chất lượng chip.',
+                    'Nghiên cứu các công nghệ mới trong ngành điện tử viễn thông.'
+                ],
+                skills: [100, 95, 40, 80, 60],
+                color: '#5C6BC0'
+            },
+            supply: {
+                title: 'Chuỗi cung ứng',
+                subtitle: 'Vận chuyển và Sản xuất hiện đại',
+                salary: '80M - 350M+ VNĐ/tháng',
+                forecast: 'Lương của quản lý chuỗi cung ứng đang tăng nhanh nhất (khoảng 15% năm). Các vị trí điều hành đang cực kỳ thiếu người.',
+                traits: [
+                    'Tổ chức và quản lý việc vận chuyển hàng hóa quốc tế.',
+                    'Áp dụng công nghệ để theo dõi kho bãi và hàng tồn kho.',
+                    'Đàm phán với các nhà cung cấp toàn cầu để có mức giá tốt.',
+                    'Tối ưu hóa quy trình sản xuất để giảm chi phí.'
+                ],
+                skills: [65, 60, 95, 100, 80],
+                color: '#1a237e'
+            },
+            esg: {
+                title: 'Môi trường & ESG',
+                subtitle: 'Đảm bảo tiêu chuẩn xuất khẩu quốc tế',
+                salary: '45M - 90M+ VNĐ/tháng',
+                forecast: 'Các công ty muốn xuất khẩu hàng sang Châu Âu bắt buộc phải có chuyên gia mảng này để đánh giá độ sạch của sản phẩm.',
+                traits: [
+                    'Đo lường mức độ phát thải carbon của nhà máy.',
+                    'Tư vấn các giải pháp tiết kiệm năng lượng và bảo vệ môi trường.',
+                    'Lập các báo cáo bền vững theo tiêu chuẩn quốc tế.',
+                    'Đảm bảo công ty tuân thủ các quy định về trách nhiệm xã hội.'
+                ],
+                skills: [50, 40, 90, 95, 80],
+                color: '#009688'
+            },
+            sales: {
+                title: 'Bán hàng B2B',
+                subtitle: 'Tìm kiếm khách hàng doanh nghiệp',
+                salary: 'Thu nhập theo doanh số (Không giới hạn)',
+                forecast: 'Gần 50% nhu cầu tuyển dụng là mảng này. Những người biết dùng dữ liệu để bán hàng đang được săn đón.',
+                traits: [
+                    'Tìm kiếm và chăm sóc khách hàng doanh nghiệp chiến lược.',
+                    'Tư vấn các giải pháp công nghệ giúp khách hàng giải quyết vấn đề.',
+                    'Đàm phán các hợp đồng thương mại trị giá hàng triệu đô.',
+                    'Phân tích thị trường để tìm kiếm cơ hội kinh doanh mới.'
+                ],
+                skills: [40, 30, 100, 80, 95],
+                color: '#FF9800'
+            }
+        };
+
+        const skillLabels = ['Công nghệ', 'Tư duy Logic', 'Tiếng Anh/Giao tiếp', 'Tư duy Hệ thống', 'Sáng tạo'];
+
+        // --- CÁC BIỂU ĐỒ ---
+        let radarChart;
+
+        function initCharts() {
+            // Biểu đồ Radar kỹ năng
+            const ctxRadar = document.getElementById('skillRadarChart').getContext('2d');
+            radarChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: skillLabels,
+                    datasets: [{
+                        label: 'Yêu cầu thực tế',
+                        data: jobs.ai.skills,
+                        backgroundColor: 'rgba(255, 152, 0, 0.2)',
+                        borderColor: '#FF9800',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#FF9800'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: { font: { family: 'Oswald', size: 10 }, color: '#1a237e' }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Biểu đồ lương Bar Chart
+            const ctxSalary = document.getElementById('salaryBarChart').getContext('2d');
+            new Chart(ctxSalary, {
+                type: 'bar',
+                data: {
+                    labels: ['Kỹ sư AI', 'Thiết kế Chip', 'CEO Nông nghiệp', 'Quản lý Cung ứng', 'Giám đốc ESG'],
+                    datasets: [{
+                        label: 'Lương trung bình cao (Tr/tháng)',
+                        data: [120, 80, 520, 350, 120],
+                        backgroundColor: ['#FF9800', '#5C6BC0', '#1a237e', '#5C6BC0', '#009688']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { font: { family: 'Oswald', size: 9 } } }
+                    }
+                }
+            });
+
+            // Biểu đồ AI Polar Area
+            const ctxAdoption = document.getElementById('aiAdoptionChart').getContext('2d');
+            new Chart(ctxAdoption, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Dùng AI (VN) 83%', 'Dùng AI (Toàn cầu) 55%', 'Được tăng lương (AI) 69%', 'Biết dùng AI tốt 45%'],
+                    datasets: [{
+                        data: [83, 55, 69, 45],
+                        backgroundColor: [
+                            'rgba(0, 150, 136, 0.7)',
+                            'rgba(92, 107, 192, 0.7)',
+                            'rgba(255, 152, 0, 0.7)',
+                            'rgba(26, 35, 126, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { ticks: { display: false } } },
+                    plugins: { legend: { position: 'bottom', labels: { font: { size: 10, family: 'Oswald' } } } }
+                }
+            });
+        }
+
+        function selectJob(jobKey, element) {
+            const data = jobs[jobKey];
+            if (!data) return;
+
+            const content = document.getElementById('job-detail-content');
+            content.style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('job-title').textContent = data.title;
+                document.getElementById('job-subtitle').textContent = data.subtitle;
+                document.getElementById('job-salary-range').textContent = data.salary;
+                document.getElementById('job-forecast').textContent = data.forecast;
+                
+                const traitsList = document.getElementById('job-traits');
+                traitsList.innerHTML = data.traits.map(t => `<li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-brandOrange mt-1"></i> <span>${t}</span></li>`).join('');
+
+                if (radarChart) {
+                    radarChart.data.datasets[0].data = data.skills;
+                    radarChart.data.datasets[0].borderColor = data.color;
+                    radarChart.data.datasets[0].pointBackgroundColor = data.color;
+                    radarChart.data.datasets[0].backgroundColor = data.color + '33';
+                    radarChart.update();
+                }
+
+                content.style.opacity = '1';
+            }, 200);
+
+            document.querySelectorAll('.job-card').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+        }
+
+        window.addEventListener('load', () => {
+            initCharts();
+            selectJob('ai', document.getElementById('btn-ai'));
+        });
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>

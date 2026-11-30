@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="canonical" href="https://hocquanlynhansu.com/hoc-lieu/the-cau-hoi-coaching.html">
+<meta name="description" content="Chọn chủ đề, rút thẻ và dùng ngay trong buổi đối thoại 1-1 với nhân viên.">
+<link rel="icon" type="image/png" href="../favicon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Thẻ Coaching Quyền Năng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: #1a237e;
+            color: #e2e8f0;
+        }
+        .screen {
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            width: 100%;
+        }
+        .screen.hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+        }
+        .category-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-10px);
+            background: rgba(30, 41, 59, 0.8);
+            border-color: #FF9800;
+        }
+        .btn-primary {
+            background-color: #FF9800;
+            color: #1a237e;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #F57C00;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+        /* Card Flip Animation */
+        .card-container {
+            perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #5C6BC0, #3949ab);
+        }
+        .card-back {
+            background: linear-gradient(135deg, #009688, #00796b);
+            transform: rotateY(180deg);
+        }
+        .explanation-panel {
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container" class="relative container mx-auto p-4 md:p-8 max-w-3xl">
+        
+        <!-- Categories Screen -->
+        <main id="categories-screen" class="screen">
+            <header class="text-center mb-10">
+                <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#FF9800] tracking-wider mb-2">BỘ THẺ COACHING</h1>
+                <p class="text-xl text-white/80 tracking-wide">40 CÂU HỎI QUYỀN NĂNG</p>
+            </header>
+            
+            <div class="bg-white/5 p-6 rounded-2xl mb-10 border border-white/10">
+                <h3 class="font-bold text-xl mb-2 text-amber-300">Hướng dẫn sử dụng</h3>
+                <p class="text-white/80">Coaching là nghệ thuật đặt câu hỏi để người khác tự tìm ra câu trả lời. Hãy sử dụng bộ thẻ này như một công cụ khơi gợi trong các buổi đối thoại 1-1. Chọn một chủ đề phù hợp với bối cảnh, rút một thẻ và lắng nghe sâu sắc câu trả lời của người đối diện.</p>
+            </div>
+
+            <div id="categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Categories will be injected here -->
+            </div>
+        </main>
+
+        <!-- Card Screen -->
+        <main id="card-screen" class="screen hidden">
+            <header class="text-center mb-6">
+                 <button id="back-btn" class="text-white/70 hover:text-white transition-colors">&larr; Quay lại chọn chủ đề</button>
+            </header>
+            <div class="card-container h-80 w-full max-w-lg mx-auto cursor-pointer" id="card-flipper">
+                <div class="card-inner">
+                    <div class="card-face card-front">
+                        <div id="card-front-icon" class="mb-4"></div>
+                        <h2 id="card-front-title" class="text-3xl font-bold text-center"></h2>
+                        <p class="text-white/70 mt-4">Nhấn để lật thẻ</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <p id="card-back-question" class="text-2xl md:text-3xl font-semibold text-center"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <button id="draw-again-btn" class="btn-primary font-bold py-3 px-10 text-xl rounded-full shadow-md">Rút thẻ khác</button>
+            </div>
+            
+            <div id="explanation-panel" class="explanation-panel mt-10 p-6 rounded-2xl">
+                <!-- Explanation content will be injected here -->
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-400 text-sm">
+            <p>Học Liệu cho đào tạo. Bản quyền thuộc Rosie Đào Hạnh Giang CEO Build Talents</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const questionsData = {
+            current: {
+                title: "Tình hình Hiện tại",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
+                explanation: `
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Logic Cốt lõi: 'Chúng ta đang ở đâu?'</h4>
+                        <p class="text-white/80">Giống như vẽ một tấm bản đồ chi tiết, những câu hỏi này giúp thiết lập một bức tranh rõ ràng, khách quan về tình hình đang diễn ra.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Mục tiêu Chiến lược</h4>
+                        <p class="text-white/80">Giúp người được coach tự nhận thức rõ ràng về vấn đề, tách biệt sự thật khỏi cảm xúc và xác định các yếu tố có thể kiểm soát.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-amber-300">Mẹo Ứng dụng</h4>
+                        <ul class="list-disc list-inside text-white/80 space-y-1">
+                            <li><strong>Khi nào dùng:</strong> Khi nhân viên có vẻ bế tắc, mơ hồ hoặc chỉ nói về các triệu chứng bề mặt.</li>
+                            <li><strong>Lắng nghe điều gì:</strong> Các sự kiện, dữ kiện, và những gì đã thực sự xảy ra.</li>
+                            <li><strong>Cạm bẫy cần tránh:</strong> Không đưa ra phán xét hoặc vội vàng đề xuất giải pháp ngay ở bước này.</li>
+                        </ul>
+                    </div>
+                `,
+                questions: [ "Điều gì đang thực sự diễn ra?", "Điều gì đang chiếm nhiều tâm trí của bạn nhất lúc này?", "Ai là người có liên quan trong tình huống này?", "Bạn đã làm những gì cho đến nay?", "Trở ngại lớn nhất của bạn là gì?", "Điều gì đang hoạt động tốt?", "Bạn cảm thấy thế nào về tình hình này?", "Nếu nhìn từ góc độ của người khác, họ sẽ nói gì?", "Điều gì bạn có thể kiểm soát được trong tình huống này?", "Trên thang điểm từ 1-10, mức độ nghiêm trọng của vấn đề này là bao nhiêu?" ]
+            },
+            desired: {
+                title: "Tình hình Mong muốn",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>`,
+                explanation: `
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Logic Cốt lõi: 'Chúng ta muốn đi đến đâu?'</h4>
+                        <p class="text-white/80">Chuyển hướng cuộc trò chuyện từ vấn đề sang tầm nhìn, giúp người được coach chọn một 'điểm đến' hấp dẫn và đầy cảm hứng.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Mục tiêu Chiến lược</h4>
+                        <p class="text-white/80">Khơi dậy động lực nội tại, tạo ra một hình dung tích cực về thành công, và biến mong muốn mơ hồ thành mục tiêu cụ thể.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-amber-300">Mẹo Ứng dụng</h4>
+                        <ul class="list-disc list-inside text-white/80 space-y-1">
+                            <li><strong>Khi nào dùng:</strong> Sau khi cả hai đã hiểu rõ thực tại và cần một hướng đi rõ ràng.</li>
+                            <li><strong>Lắng nghe điều gì:</strong> Các giá trị, khát vọng và nguồn năng lượng của họ.</li>
+                            <li><strong>Cạm bẫy cần tránh:</strong> Đừng để mục tiêu trở nên quá viển vông. Hãy dùng các câu hỏi tiếp nối để làm nó trở nên cụ thể hơn (SMART).</li>
+                        </ul>
+                    </div>
+                `,
+                questions: [ "Kết quả lý tưởng nhất sẽ trông như thế nào?", "Điều gì sẽ khác đi nếu vấn đề này được giải quyết?", "Thành công đối với bạn có ý nghĩa gì trong trường hợp này?", "Bạn muốn đạt được điều gì trong 3 tháng tới?", "Điều gì cần phải xảy ra để bạn cảm thấy hài lòng?", "Nếu có một cây đũa thần, bạn sẽ thay đổi điều gì?", "Mục tiêu cuối cùng của bạn là gì?", "Làm thế nào để bạn biết mình đã đạt được mục tiêu?", "Điều gì sẽ cho bạn nhiều năng lượng và động lực nhất?", "Nếu không có bất kỳ giới hạn nào, bạn sẽ làm gì?" ]
+            },
+            skills: {
+                title: "Kỹ năng & Lựa chọn",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
+                explanation: `
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Logic Cốt lõi: 'Có những con đường nào để đi từ đây đến đó?'</h4>
+                        <p class="text-white/80">Đây là giai đoạn sáng tạo và khám phá, khuyến khích tư duy đa chiều để tìm ra các phương án mà không phán xét.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Mục tiêu Chiến lược</h4>
+                        <p class="text-white/80">Trao quyền hoàn toàn cho người được coach, giúp họ nhận ra các nguồn lực sẵn có và mở rộng tư duy ra khỏi các giải pháp thông thường.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-amber-300">Mẹo Ứng dụng</h4>
+                        <ul class="list-disc list-inside text-white/80 space-y-1">
+                            <li><strong>Khi nào dùng:</strong> Khi mục tiêu đã rõ ràng nhưng con đường thực hiện còn mờ mịt.</li>
+                            <li><strong>Lắng nghe điều gì:</strong> Các ý tưởng mới, dù là điên rồ nhất. Khuyến khích số lượng hơn chất lượng ở bước này.</li>
+                            <li><strong>Cạm bẫy cần tránh:</strong> Chống lại sự thôi thúc muốn 'gợi ý' câu trả lời đúng. Vai trò của bạn là tạo không gian, không phải lấp đầy nó.</li>
+                        </ul>
+                    </div>
+                `,
+                questions: [ "Bạn có những lựa chọn nào?", "Bạn có thể làm gì khác đi?", "Điểm mạnh nào của bạn có thể giúp ích trong tình huống này?", "Bạn cần học hỏi hoặc phát triển kỹ năng gì?", "Ai có thể giúp bạn?", "Nếu một người bạn gặp vấn đề tương tự, bạn sẽ khuyên họ điều gì?", "Ưu và nhược điểm của mỗi lựa chọn là gì?", "Điều gì sẽ xảy ra nếu bạn không làm gì cả?", "Lựa chọn nào khiến bạn cảm thấy hào hứng nhất?", "Bạn có những nguồn lực nào chưa được tận dụng?" ]
+            },
+            action: {
+                title: "Kế hoạch Hành động",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+                explanation: `
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Logic Cốt lõi: 'Bạn sẽ chọn con đường nào và bước đi đầu tiên là gì?'</h4>
+                        <p class="text-white/80">Biến những ý tưởng và lựa chọn thành cam kết cụ thể, đảm bảo cuộc hội thoại tạo ra kết quả thực tế.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-bold text-lg text-amber-300">Mục tiêu Chiến lược</h4>
+                        <p class="text-white/80">Tăng tính trách nhiệm cá nhân, xác định các bước đi rõ ràng, đo lường được và có thời hạn để tối đa hóa khả năng thành công.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-amber-300">Mẹo Ứng dụng</h4>
+                        <ul class="list-disc list-inside text-white/80 space-y-1">
+                            <li><strong>Khi nào dùng:</strong> Khi đã có nhiều lựa chọn và cần chốt lại một phương án để bắt đầu.</li>
+                            <li><strong>Lắng nghe điều gì:</strong> Sự cam kết, các động từ hành động cụ thể, và các mốc thời gian.</li>
+                            <li><strong>Cạm bẫy cần tránh:</strong> Chấp nhận một câu trả lời chung chung như 'Em sẽ cố gắng'. Hãy hỏi sâu hơn: 'Cụ thể, 'cố gắng' có nghĩa là gì?'.</li>
+                        </ul>
+                    </div>
+                `,
+                questions: [ "Bước đầu tiên, dù là nhỏ nhất, bạn sẽ làm là gì?", "Bạn cam kết sẽ làm gì?", "Khi nào bạn sẽ bắt đầu?", "Làm thế nào để bạn đo lường sự tiến bộ?", "Bạn cần sự hỗ trợ gì từ tôi hoặc người khác?", "Điều gì có thể cản trở bạn và làm thế nào để vượt qua nó?", "Trên thang điểm 1-10, mức độ cam kết của bạn là bao nhiêu?", "Làm thế nào để bạn duy trì động lực?", "Bạn sẽ nói chuyện với ai về kế hoạch này?", "Hành động nào sẽ tạo ra tác động lớn nhất ngay bây giờ?" ]
+            }
+        };
+
+        // --- DOM ELEMENTS ---
+        const screens = {
+            categories: document.getElementById('categories-screen'),
+            card: document.getElementById('card-screen')
+        };
+        const categoriesContainer = document.getElementById('categories-container');
+        const cardFlipper = document.getElementById('card-flipper');
+        const cardFrontIcon = document.getElementById('card-front-icon');
+        const cardFrontTitle = document.getElementById('card-front-title');
+        const cardBackQuestion = document.getElementById('card-back-question');
+        const backBtn = document.getElementById('back-btn');
+        const drawAgainBtn = document.getElementById('draw-again-btn');
+        const explanationPanel = document.getElementById('explanation-panel');
+
+        let currentCategory = null;
+        let drawnQuestions = [];
+
+        // --- FUNCTIONS ---
+        function showScreen(screenName) {
+            Object.values(screens).forEach(s => s.classList.add('hidden'));
+            setTimeout(() => { screens[screenName].classList.remove('hidden'); }, 50);
+        }
+
+        function drawCard() {
+            if (!currentCategory) return;
+            
+            const categoryData = questionsData[currentCategory];
+            let availableQuestions = categoryData.questions.filter(q => !drawnQuestions.includes(q));
+
+            if (availableQuestions.length === 0) {
+                drawnQuestions = []; // Reset if all cards have been drawn
+                availableQuestions = categoryData.questions;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            const question = availableQuestions[randomIndex];
+            drawnQuestions.push(question);
+            
+            if (cardFlipper.classList.contains('flipped')) {
+                 cardFlipper.classList.remove('flipped');
+                 setTimeout(() => {
+                    cardBackQuestion.textContent = question;
+                 }, 400);
+            } else {
+                cardBackQuestion.textContent = question;
+            }
+        }
+
+        function selectCategory(categoryKey) {
+            currentCategory = categoryKey;
+            drawnQuestions = [];
+            const categoryData = questionsData[categoryKey];
+            
+            cardFrontTitle.textContent = categoryData.title;
+            cardFrontIcon.innerHTML = categoryData.icon;
+            explanationPanel.innerHTML = categoryData.explanation;
+            
+            drawCard();
+            showScreen('card');
+        }
+
+
+
+        function buildCategories() {
+            categoriesContainer.innerHTML = '';
+            Object.keys(questionsData).forEach(key => {
+                const category = questionsData[key];
+                const card = document.createElement('div');
+                card.className = 'category-card rounded-2xl p-8 cursor-pointer text-center';
+                card.innerHTML = `
+                    ${category.icon}
+                    <h2 class="text-3xl font-bold mt-4">${category.title}</h2>
+                `;
+                card.addEventListener('click', () => selectCategory(key));
+                categoriesContainer.appendChild(card);
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        cardFlipper.addEventListener('click', () => {
+            cardFlipper.classList.toggle('flipped');
+        });
+
+        drawAgainBtn.addEventListener('click', drawCard);
+
+        backBtn.addEventListener('click', () => {
+            showScreen('categories');
+        });
+
+        // --- INITIALIZATION ---
+        buildCategories();
+        showScreen('categories');
+
+    </script>
+<a href="../hoc-lieu.html" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:#7a1c21;color:#fff;font:600 14px/1 'Be Vietnam Pro',system-ui,Arial,sans-serif;padding:11px 16px 11px 12px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ef4f5b;color:#fff;font-weight:800">←</span>Học Quản Lý Nhân Sự</a>
+</body>
+</html>
