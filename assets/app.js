@@ -6,7 +6,7 @@ window.BT_CONFIG = Object.assign({
   // Địa chỉ nhận form (Formspree, Getform, Google Apps Script…). Để trống: form mở email soạn sẵn.
   formEndpoint: 'https://formsubmit.co/ajax/rosie@buildtalentsvn.com',
   // Mã Google tag (dạng 'G-XXXX' hoặc 'GTM-XXXX') cho hocquanlynhansu.com. Để trống: chưa đo Google Analytics.
-  ga4: '',
+  ga4: 'GTM-N3FCGMKQ',
   // Mã Meta (Facebook) Pixel – dùng chung pixel "Build Talents Website" để chạy quảng cáo chiêu sinh. Để trống: không bật.
   metaPixel: '2418316391776255'
 }, window.BT_CONFIG || {});
