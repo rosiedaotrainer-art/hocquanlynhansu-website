@@ -296,3 +296,18 @@ window.BT_CONFIG = Object.assign({
 
   for (const y of $$('[data-year]')) y.textContent = new Date().getFullYear();
 }
+
+
+/* ---------- Nút E-learning trên menu chính (06/12/2026) ---------- */
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav || nav.querySelector('.nav-elearn')) return;
+  var a = document.createElement('a');
+  a.href = 'https://hoc.hocquanlynhansu.com/';
+  a.className = 'nav-elearn';
+  a.textContent = 'E-learning';
+  a.style.fontWeight = '700';
+  a.style.color = '#F47212';
+  var cta = nav.querySelector('a.btn');
+  nav.insertBefore(a, cta || null);
+})();
