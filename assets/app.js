@@ -311,3 +311,5 @@ window.BT_CONFIG = Object.assign({
   var cta = nav.querySelector('a.btn');
   nav.insertBefore(a, cta || null);
 })();
+
+/* build 06/12/2026 */
