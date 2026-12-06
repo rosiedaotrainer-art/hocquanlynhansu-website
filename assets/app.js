@@ -347,7 +347,7 @@ window.BT_CONFIG = Object.assign({
   var css = [
     '.bt-promo{display:block;background:linear-gradient(90deg,#5e1418,#7a1c21 45%,#ef4f5b);color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1.35;padding:9px 16px;font-weight:600;letter-spacing:.1px}',
     '.bt-promo b{font-weight:800}',
-    '.bt-promo .bt-arr{display:inline-block;margin-left:6px;transition:transform .2s}',
+    '.bt-promo .bt-arr{display:inline-block;white-space:nowrap;margin-left:6px;transition:transform .2s}',
     '.bt-promo:hover .bt-arr{transform:translateX(4px)}',
     '.bt-promo .bt-s{display:none}',
     '@media(max-width:640px){.bt-promo{font-size:13px;padding:8px 12px}.bt-promo .bt-l{display:none}.bt-promo .bt-s{display:inline}}',
@@ -379,7 +379,7 @@ window.BT_CONFIG = Object.assign({
     bar.className = 'bt-promo';
     bar.href = URL_KHOA;
     bar.innerHTML = uuDai
-      ? '<span class="bt-l">Khóa mới: <b>Đọc Bàn Cờ – Business Acumen cho HR</b> · Ưu đãi <b>' + gia + '</b> đến hết 20/12</span><span class="bt-s">Khóa mới Đọc Bàn Cờ · Ưu đãi <b>' + gia + '</b> đến 20/12</span><span class="bt-arr">→</span>'
+      ? '<span class="bt-l">Khóa mới: <b>Đọc Bàn Cờ – Business Acumen cho HR</b> · Ưu đãi <b>' + gia + '</b> đến hết 20/12</span><span class="bt-s">Khóa mới Đọc Bàn Cờ · Ưu đãi <b>' + gia + '</b></span><span class="bt-arr">→</span>'
       : '<span class="bt-l">Khóa e-learning mới: <b>Đọc Bàn Cờ – Business Acumen cho HR</b> · Học phí <b>' + gia + '</b></span><span class="bt-s">Khóa mới Đọc Bàn Cờ · <b>' + gia + '</b></span><span class="bt-arr">→</span>';
     var skip = document.querySelector('a.skip');
     if (skip && skip.parentNode === document.body) skip.insertAdjacentElement('afterend', bar);
