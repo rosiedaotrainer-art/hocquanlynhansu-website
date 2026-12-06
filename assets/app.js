@@ -334,3 +334,83 @@ window.BT_CONFIG = Object.assign({
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+/* ---------- Quảng bá khóa e-learning Đọc Bàn Cờ: thanh thông báo + khối nổi bật trang chủ (06/12/2026) ----------
+   Giá tự đổi: đến hết 20/12/2026 (giờ VN) là 1.490.000đ, từ 21/12/2026 là 1.990.000đ. */
+(function () {
+  var URL_KHOA = 'https://hoc.hocquanlynhansu.com/courses/doc-ban-co-business-acumen/';
+  var ANH_BIA = 'https://hoc.hocquanlynhansu.com/wp-content/uploads/2026/12/docbanco-anh-dai-dien-khoa.jpg';
+  var HET_UU_DAI = new Date('2026-12-20T23:59:59+07:00').getTime();
+  var uuDai = Date.now() <= HET_UU_DAI;
+  var gia = uuDai ? '1.490.000đ' : '1.990.000đ';
+
+  var css = [
+    '.bt-promo{display:block;background:linear-gradient(90deg,#5e1418,#7a1c21 45%,#ef4f5b);color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1.35;padding:9px 16px;font-weight:600;letter-spacing:.1px}',
+    '.bt-promo b{font-weight:800}',
+    '.bt-promo .bt-arr{display:inline-block;margin-left:6px;transition:transform .2s}',
+    '.bt-promo:hover .bt-arr{transform:translateX(4px)}',
+    '.bt-promo .bt-s{display:none}',
+    '@media(max-width:640px){.bt-promo{font-size:13px;padding:8px 12px}.bt-promo .bt-l{display:none}.bt-promo .bt-s{display:inline}}',
+    '.bt-feat{background:var(--panel,#fcefee)}',
+    '.bt-feat .bt-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card,#fff);border:1px solid var(--line,#ecdcdb);border-radius:calc(var(--radius,14px) + 6px);padding:clamp(18px,2.6vw,32px);box-shadow:0 24px 60px -32px rgba(94,20,24,.45)}',
+    '.bt-feat .bt-img{position:relative;display:block;border-radius:var(--radius,14px);overflow:hidden;aspect-ratio:16/9;background:#0b1233}',
+    '.bt-feat .bt-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}',
+    '.bt-feat .bt-img:hover img{transform:scale(1.03)}',
+    '.bt-feat .bt-tag{position:absolute;right:14px;top:14px;background:#ef4f5b;color:#fff;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px}',
+    '.bt-feat h2{margin:.25em 0 .35em;font-size:clamp(26px,3.2vw,38px);line-height:1.12}',
+    '.bt-feat .bt-sub{color:var(--soft,#5d4c4e);margin:0 0 14px}',
+    '.bt-feat ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}',
+    '.bt-feat li{position:relative;padding-left:30px;line-height:1.5}',
+    '.bt-feat li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#7a1c21 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.5 10.5l3 3 6-7%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/14px no-repeat}',
+    '.bt-feat .bt-meta{font-size:14px;color:var(--soft,#5d4c4e);margin:0 0 18px}',
+    '.bt-feat .bt-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 0 18px;border-top:1px solid var(--line,#ecdcdb)}',
+    '.bt-feat .bt-old{text-decoration:line-through;color:var(--soft,#5d4c4e);font-size:18px}',
+    '.bt-feat .bt-new{font-size:clamp(28px,3vw,36px);font-weight:800;color:var(--coral-ink,#c8333f);white-space:nowrap}',
+    '.bt-feat .bt-dl{font-size:13.5px;font-weight:700;color:#7a1c21;background:#fcefee;border:1px solid #f3cfd1;padding:5px 10px;border-radius:999px;white-space:nowrap}',
+    '@media(max-width:860px){.bt-feat .bt-card{grid-template-columns:minmax(0,1fr)}}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* 1. Thanh thông báo trên mọi trang */
+  if (!document.querySelector('.bt-promo')) {
+    var bar = document.createElement('a');
+    bar.className = 'bt-promo';
+    bar.href = URL_KHOA;
+    bar.innerHTML = uuDai
+      ? '<span class="bt-l">Khóa mới: <b>Đọc Bàn Cờ – Business Acumen cho HR</b> · Ưu đãi <b>' + gia + '</b> đến hết 20/12</span><span class="bt-s">Khóa mới Đọc Bàn Cờ · Ưu đãi <b>' + gia + '</b> đến 20/12</span><span class="bt-arr">→</span>'
+      : '<span class="bt-l">Khóa e-learning mới: <b>Đọc Bàn Cờ – Business Acumen cho HR</b> · Học phí <b>' + gia + '</b></span><span class="bt-s">Khóa mới Đọc Bàn Cờ · <b>' + gia + '</b></span><span class="bt-arr">→</span>';
+    var skip = document.querySelector('a.skip');
+    if (skip && skip.parentNode === document.body) skip.insertAdjacentElement('afterend', bar);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  /* 2. Khối khóa nổi bật, chỉ ở trang chủ, ngay sau phần mở đầu */
+  var hero = document.querySelector('main > section.hero');
+  if (hero && !document.getElementById('khoa-moi-doc-ban-co')) {
+    var sec = document.createElement('section');
+    sec.className = 'band bt-feat';
+    sec.id = 'khoa-moi-doc-ban-co';
+    sec.innerHTML =
+      '<div class="wrap"><div class="bt-card">' +
+        '<a class="bt-img" href="' + URL_KHOA + '"><img src="' + ANH_BIA + '" alt="Khóa học Đọc Bàn Cờ: Business Acumen cho HR" loading="lazy" width="1280" height="720"><span class="bt-tag">Khóa mới · E-learning</span></a>' +
+        '<div>' +
+          '<span class="kicker">Khóa e-learning mới · Học online, chủ động giờ học</span>' +
+          '<h2>Đọc Bàn Cờ: Business Acumen cho HR</h2>' +
+          '<p class="bt-sub">Để anh/chị hiểu doanh nghiệp như CEO hiểu, và nói chuyện nhân sự bằng ngôn ngữ kinh doanh.</p>' +
+          '<ul>' +
+            '<li>Đọc được cỗ máy kiếm tiền của công ty: tiền đến từ đâu, lời nằm ở khâu nào.</li>' +
+            '<li>Tìm ra nút thắt và những vị trí then chốt đang quyết định kết quả kinh doanh.</li>' +
+            '<li>Đọc chiến lược ngầm phía sau con số, để mỗi đề xuất nhân sự sẵn sàng trình CEO.</li>' +
+          '</ul>' +
+          '<p class="bt-meta">40 bài video · 3 bộ bài tập Excel trên case thực hành · Chứng nhận song ngữ · Truy cập 12 tháng</p>' +
+          '<div class="bt-price"><span class="bt-old">2.490.000đ</span><span class="bt-new">' + gia + '</span>' +
+            (uuDai ? '<span class="bt-dl">Ưu đãi mở bán đến hết 20/12/2026</span>' : '') +
+          '</div>' +
+          '<div class="btns"><a class="btn btn-coral" href="' + URL_KHOA + '">Xem khóa học</a></div>' +
+        '</div>' +
+      '</div></div>';
+    hero.insertAdjacentElement('afterend', sec);
+  }
+})();
