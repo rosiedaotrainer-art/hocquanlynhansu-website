@@ -313,3 +313,24 @@ window.BT_CONFIG = Object.assign({
 })();
 
 /* build 06/12/2026 */
+/* Giữ menu chính trên một dòng sau khi thêm nút E-learning: thu hẹp khoảng đệm nếu bị xuống dòng (06/12/2026) */
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  function items() { return nav.querySelectorAll(':scope > a:not(.btn), :scope > .dd > a, :scope > .dd > button'); }
+  function fit() {
+    items().forEach(function (x) { x.style.paddingInline = ''; });
+    var cs = getComputedStyle(nav);
+    if (cs.display !== 'flex' || cs.flexDirection.indexOf('column') === 0) return;
+    var cta = nav.querySelector('a.btn');
+    var first = nav.firstElementChild;
+    if (!cta || !first) return;
+    for (var p = 10; p >= 5; p--) {
+      if (Math.abs(cta.getBoundingClientRect().top - first.getBoundingClientRect().top) < 30) return;
+      items().forEach(function (x) { x.style.paddingInline = p + 'px'; });
+    }
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
