@@ -1,6 +1,6 @@
 # Học Quản Lý Nhân Sự (hocquanlynhansu.com)
 
-> Học Quản Lý Nhân Sự là học viện đào tạo và coaching cho người làm nhân sự (HR, HRM, HRD) và quản lý tại Việt Nam, thuộc Build Talents. Giảng viên chính: Rosie Đào Hạnh Giang. Các khóa học nhân sự thực chiến, học từ người đang làm nghề: quản trị nhân sự nền tảng, KPI, phỏng vấn tuyển dụng, lương thưởng, coaching cho HRD, coaching 1-1 và đào tạo nội bộ doanh nghiệp.
+> Học Quản Lý Nhân Sự là nơi học và coaching cho người đang bước lên quản lý nhân sự (trưởng nhóm, HRBP, HRM, HRD) tại Việt Nam, thuộc Build Talents. Người mới vào nghề: https://hocnghehr.com. Dịch vụ cho doanh nghiệp (headhunt, tư vấn, đào tạo in-house): https://buildtalentsvn.com. Giảng viên chính: Rosie Đào Hạnh Giang. Các khóa học nhân sự thực chiến, học từ người đang làm nghề: quản trị nhân sự nền tảng, KPI, phỏng vấn tuyển dụng, lương thưởng, coaching cho HRD, coaching 1-1 và đào tạo nội bộ doanh nghiệp.
 
 ## Khóa học nhân sự và chương trình đào tạo HR
 - [HR Foundation - khóa học quản trị nhân sự nền tảng](https://hocquanlynhansu.com/hr-foundation.html)
@@ -9,7 +9,7 @@
 - [Total Rewards - lương thưởng và đãi ngộ (hệ thống lương 3P)](https://hocquanlynhansu.com/total-rewards.html)
 - [HRD Coaching - coaching chiến lược cho giám đốc nhân sự](https://hocquanlynhansu.com/hrd-coaching.html)
 - [Coaching 1-1 cho HR và quản lý](https://hocquanlynhansu.com/coaching.html)
-- [Đào tạo nhân sự cho doanh nghiệp (in-house)](https://hocquanlynhansu.com/doanh-nghiep.html)
+- [Đào tạo nhân sự cho doanh nghiệp (in-house)](https://buildtalentsvn.com/dao-tao.html)
 - [Lộ trình học cho HR, HRM, HRD](https://hocquanlynhansu.com/lo-trinh.html)
 - [Tất cả khóa học](https://hocquanlynhansu.com/khoa-hoc.html)
 - [Học liệu miễn phí](https://hocquanlynhansu.com/hoc-lieu.html)
