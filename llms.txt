@@ -27,6 +27,10 @@
   - Truy cập 12 tháng, học theo thời gian riêng; đăng ký và thanh toán chuyển khoản VietQR ngay trên trang khóa. Học phí xem tại trang khóa.
   - Phù hợp: người làm nhân sự muốn hiểu kinh doanh, đọc số liệu tài chính và nói chuyện cùng ngôn ngữ với CEO, CFO; không cần nền tảng tài chính.
 
+## Công cụ miễn phí
+- [Phòng họp CEO](https://hocnghehr.com/phong-hop-ceo/): tập trình đề xuất nhân sự với CEO và CFO do AI tạo, khoảng 3 phút, không cần đăng nhập.
+- [Tính chi phí nghỉ việc](https://hocnghehr.com/tinh-chi-phi-nghi-viec/): sáu con số ra tổng chi phí và đoạn văn để trình sếp.
+
 ## Bài viết hỏi đáp cho người làm nhân sự
 - [Business acumen là gì? Vì sao người làm HR cần](https://hocquanlynhansu.com/business-acumen-la-gi.html): định nghĩa, ba mảnh (cỗ máy kiếm tiền, nút thắt, chiến lược thật), năm dấu hiệu, kế hoạch 30 ngày.
 - [HR đọc báo cáo kết quả kinh doanh (P&L) thế nào](https://hocquanlynhansu.com/hr-doc-bao-cao-ket-qua-kinh-doanh.html): năm dòng P&L, chi phí con người nằm ở đâu, đề xuất tăng lương trên P&L, ba chỉ số nhân sự.
